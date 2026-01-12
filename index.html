@@ -1,0 +1,1348 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Speech Generating Devices: Empowering Communication | myVoice LLC</title>
+  
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:wght@400;700&family=Source+Sans+3:wght@400;500;600&display=swap" rel="stylesheet">
+  
+  <style>
+    :root {
+      /* Brand Colors - Primary */
+      --green: #6BBC6E;
+      --green-soft: #8FCD91;
+      --green-pale: #E8F5E9;
+      
+      --peach: #F9AA78;
+      --peach-soft: #FBCAA8;
+      --peach-pale: #FFF4ED;
+      
+      --blue: #7EBCE7;
+      --blue-soft: #A5D1EF;
+      --blue-pale: #EDF6FC;
+      
+      --yellow: #F6EF85;
+      --yellow-dark: #E6D66A;
+      --yellow-pale: #FFFDE7;
+      
+      /* Neutrals */
+      --text-dark: #1a1a1a;
+      --text-medium: #4a4a4a;
+      --text-light: #717171;
+      --border-light: #e8e8e8;
+      --bg-white: #FFFFFF;
+      --bg-off-white: #FAFAFA;
+      --bg-warm: #FDFCFA;
+      
+      /* Effects */
+      --shadow-subtle: 0 1px 3px rgba(0,0,0,0.04), 0 2px 8px rgba(0,0,0,0.04);
+      --shadow-card: 0 2px 8px rgba(0,0,0,0.06), 0 4px 16px rgba(0,0,0,0.04);
+      --shadow-elevated: 0 4px 12px rgba(0,0,0,0.08), 0 8px 24px rgba(0,0,0,0.06);
+      --transition: all 0.25s ease;
+    }
+    
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    
+    html {
+      scroll-behavior: smooth;
+    }
+    
+    body {
+      font-family: 'Source Sans 3', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      line-height: 1.7;
+      color: var(--text-dark);
+      background: var(--bg-white);
+      font-size: 17px;
+    }
+    
+    /* Skip Link */
+    .skip-link {
+      position: absolute;
+      top: -50px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--green);
+      color: white;
+      padding: 12px 24px;
+      border-radius: 0 0 8px 8px;
+      z-index: 10000;
+      transition: top 0.3s;
+      text-decoration: none;
+      font-weight: 600;
+    }
+    
+    .skip-link:focus {
+      top: 0;
+    }
+    
+    /* Scroll Progress - Subtle */
+    .scroll-progress {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 0%;
+      height: 3px;
+      background: var(--green);
+      z-index: 10001;
+      transition: width 0.1s;
+    }
+    
+    .container {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0 32px;
+    }
+    
+    /* Header */
+    header {
+      background: var(--bg-white);
+      border-bottom: 1px solid var(--border-light);
+      padding: 16px 0;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+    }
+    
+    .header-content {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    
+    .logo {
+      height: 50px;
+    }
+    
+    nav {
+      display: flex;
+      gap: 4px;
+    }
+    
+    nav a {
+      color: var(--text-medium);
+      text-decoration: none;
+      padding: 8px 14px;
+      border-radius: 6px;
+      font-weight: 500;
+      font-size: 15px;
+      transition: var(--transition);
+    }
+    
+    nav a:hover, nav a:focus {
+      background: var(--green-pale);
+      color: var(--text-dark);
+    }
+    
+    .contact-info {
+      text-align: right;
+    }
+    
+    .contact-info p {
+      font-size: 14px;
+      color: var(--text-light);
+    }
+    
+    .contact-info .phone {
+      font-size: 16px;
+      font-weight: 600;
+      color: var(--green);
+    }
+    
+    /* Typography */
+    h1, h2, h3 {
+      font-family: 'Libre Baskerville', Georgia, serif;
+      font-weight: 700;
+      line-height: 1.25;
+      color: var(--text-dark);
+    }
+    
+    h1 { font-size: clamp(32px, 4.5vw, 48px); margin-bottom: 16px; }
+    h2 { font-size: clamp(26px, 3.5vw, 34px); margin-bottom: 20px; }
+    h3 { font-size: clamp(18px, 2vw, 22px); margin-bottom: 12px; }
+    
+    /* Sections */
+    section {
+      padding: 80px 0;
+      scroll-margin-top: 80px;
+    }
+    
+    .section-alt {
+      background: var(--bg-off-white);
+    }
+    
+    /* Hero Section */
+    .hero {
+      text-align: center;
+      padding: 100px 0 90px;
+      background: linear-gradient(165deg, var(--green) 0%, var(--green-soft) 50%, var(--blue) 100%);
+      color: white;
+      position: relative;
+    }
+    
+    .hero h1 {
+      color: white;
+      font-size: clamp(36px, 5vw, 52px);
+      margin-bottom: 12px;
+    }
+    
+    .hero .subtitle {
+      font-size: clamp(20px, 2.5vw, 26px);
+      margin-bottom: 16px;
+      font-weight: 500;
+      opacity: 0.95;
+    }
+    
+    .hero p {
+      font-size: 17px;
+      opacity: 0.9;
+    }
+    
+    .hero .presenter {
+      font-size: 18px;
+      margin-top: 40px;
+      padding-top: 24px;
+      border-top: 1px solid rgba(255,255,255,0.25);
+      display: inline-block;
+      opacity: 0.95;
+    }
+    
+    /* Quote Section */
+    .quote-section {
+      text-align: center;
+      padding: 90px 0;
+      background: var(--bg-white);
+    }
+    
+    .quote-section blockquote {
+      font-size: clamp(28px, 4vw, 42px);
+      font-weight: 700;
+      color: var(--green);
+      font-family: 'Libre Baskerville', Georgia, serif;
+      margin: 0 auto 24px;
+      max-width: 800px;
+      font-style: italic;
+    }
+    
+    .quote-section p {
+      font-size: 18px;
+      color: var(--text-medium);
+      max-width: 640px;
+      margin: 0 auto;
+    }
+    
+    .divider {
+      height: 3px;
+      width: 80px;
+      background: var(--green);
+      margin: 24px auto;
+      border-radius: 2px;
+    }
+    
+    /* Section Headers */
+    .section-header {
+      text-align: center;
+      max-width: 680px;
+      margin: 0 auto 48px;
+    }
+    
+    .section-header p {
+      font-size: 18px;
+      color: var(--text-medium);
+      margin-top: 12px;
+    }
+    
+    /* Myth vs Reality */
+    .myth-reality-group {
+      margin: 32px 0;
+    }
+    
+    .myth-reality {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+      margin-bottom: 20px;
+    }
+    
+    .myth-card, .reality-card {
+      padding: 24px 28px;
+      border-radius: 12px;
+      border-left: 4px solid;
+    }
+    
+    .myth-card {
+      background: #FFF5F5;
+      border-left-color: #E57373;
+    }
+    
+    .reality-card {
+      background: var(--green-pale);
+      border-left-color: var(--green);
+    }
+    
+    .badge {
+      display: inline-block;
+      padding: 4px 12px;
+      border-radius: 4px;
+      font-weight: 600;
+      font-size: 11px;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+      margin-bottom: 10px;
+    }
+    
+    .myth-badge {
+      background: #E57373;
+      color: white;
+    }
+    
+    .reality-badge {
+      background: var(--green);
+      color: white;
+    }
+    
+    .myth-card h3, .reality-card h3 {
+      font-size: 18px;
+      margin-bottom: 6px;
+      font-family: 'Source Sans 3', sans-serif;
+      font-weight: 600;
+    }
+    
+    .myth-card p, .reality-card p {
+      font-size: 15px;
+      color: var(--text-medium);
+      margin-top: 8px;
+    }
+    
+    .reality-card ul {
+      margin-top: 12px;
+      padding-left: 18px;
+      font-size: 15px;
+      color: var(--text-medium);
+    }
+    
+    .reality-card li {
+      margin: 6px 0;
+    }
+    
+    /* Content Lists */
+    .content-list {
+      list-style: none;
+      margin: 24px 0;
+    }
+    
+    .content-list li {
+      padding: 14px 0;
+      font-size: 17px;
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      border-bottom: 1px solid var(--border-light);
+    }
+    
+    .content-list li:last-child {
+      border-bottom: none;
+    }
+    
+    .list-marker {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      flex-shrink: 0;
+      margin-top: 8px;
+    }
+    
+    .marker-green { background: var(--green); }
+    .marker-peach { background: var(--peach); }
+    .marker-blue { background: var(--blue); }
+    .marker-yellow { background: var(--yellow-dark); }
+    
+    /* Access Methods */
+    .access-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 20px;
+      margin: 40px 0;
+    }
+    
+    .access-card {
+      text-align: center;
+      padding: 32px 24px;
+      background: var(--bg-white);
+      border-radius: 12px;
+      border: 1px solid var(--border-light);
+      transition: var(--transition);
+    }
+    
+    .access-card:hover {
+      box-shadow: var(--shadow-card);
+      border-color: transparent;
+    }
+    
+    .access-icon {
+      width: 64px;
+      height: 64px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 16px;
+    }
+    
+    .access-icon svg {
+      width: 28px;
+      height: 28px;
+      stroke: white;
+      stroke-width: 2;
+      fill: none;
+    }
+    
+    .icon-blue { background: var(--blue); }
+    .icon-green { background: var(--green); }
+    .icon-peach { background: var(--peach); }
+    .icon-yellow { background: var(--yellow-dark); }
+    
+    .access-card h3 {
+      font-family: 'Source Sans 3', sans-serif;
+      font-weight: 600;
+      font-size: 17px;
+      margin-bottom: 8px;
+    }
+    
+    .access-card p {
+      color: var(--text-light);
+      font-size: 15px;
+      line-height: 1.5;
+    }
+    
+    /* Info Boxes */
+    .info-box {
+      padding: 28px 32px;
+      border-radius: 12px;
+      margin: 32px 0;
+    }
+    
+    .info-box-green {
+      background: var(--green-pale);
+      border-left: 4px solid var(--green);
+    }
+    
+    .info-box-blue {
+      background: var(--blue-pale);
+      border-left: 4px solid var(--blue);
+    }
+    
+    .info-box-peach {
+      background: var(--peach-pale);
+      border-left: 4px solid var(--peach);
+    }
+    
+    .info-box-yellow {
+      background: var(--yellow-pale);
+      border-left: 4px solid var(--yellow-dark);
+    }
+    
+    .info-box h3 {
+      font-family: 'Source Sans 3', sans-serif;
+      font-weight: 600;
+      font-size: 18px;
+      margin-bottom: 12px;
+    }
+    
+    .info-box p {
+      color: var(--text-medium);
+    }
+    
+    .info-box ul {
+      padding-left: 20px;
+      margin-top: 12px;
+      color: var(--text-medium);
+    }
+    
+    .info-box li {
+      margin: 8px 0;
+    }
+    
+    /* Highlight Box */
+    .highlight-box {
+      background: var(--green);
+      color: white;
+      padding: 36px 40px;
+      border-radius: 12px;
+      margin: 40px 0;
+    }
+    
+    .highlight-box h3 {
+      color: white;
+      margin-bottom: 16px;
+      font-family: 'Source Sans 3', sans-serif;
+      font-weight: 600;
+      font-size: 20px;
+    }
+    
+    .highlight-box ul {
+      list-style: none;
+    }
+    
+    .highlight-box li {
+      padding: 10px 0;
+      font-size: 17px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    
+    .highlight-box li::before {
+      content: "✓";
+      font-weight: 700;
+      opacity: 0.9;
+    }
+    
+    /* Wait Time Feature */
+    .wait-time-feature {
+      background: linear-gradient(135deg, var(--blue) 0%, var(--blue-soft) 100%);
+      color: white;
+      padding: 40px;
+      border-radius: 12px;
+      text-align: center;
+      margin: 40px 0;
+    }
+    
+    .wait-time-feature h3 {
+      color: white;
+      font-family: 'Source Sans 3', sans-serif;
+      font-weight: 600;
+      font-size: 18px;
+      margin-bottom: 8px;
+    }
+    
+    .wait-time-number {
+      font-size: 56px;
+      font-weight: 700;
+      font-family: 'Libre Baskerville', Georgia, serif;
+      display: block;
+      line-height: 1.1;
+      margin: 12px 0;
+    }
+    
+    .wait-time-feature p {
+      font-size: 16px;
+      opacity: 0.95;
+      max-width: 500px;
+      margin: 0 auto;
+    }
+    
+    /* Device Cards */
+    .device-card {
+      background: var(--bg-off-white);
+      padding: 20px 24px;
+      border-radius: 8px;
+      margin: 12px 0;
+      border-left: 3px solid var(--green);
+    }
+    
+    .device-card h3 {
+      font-family: 'Source Sans 3', sans-serif;
+      font-weight: 600;
+      font-size: 17px;
+      margin-bottom: 4px;
+    }
+    
+    .device-card p {
+      color: var(--text-medium);
+      font-size: 15px;
+    }
+    
+    /* PAS Section */
+    .pas-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 32px;
+      margin: 32px 0;
+      align-items: start;
+    }
+    
+    .pas-step {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      margin: 16px 0;
+    }
+    
+    .pas-number {
+      background: var(--peach);
+      color: white;
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 600;
+      font-size: 14px;
+      flex-shrink: 0;
+    }
+    
+    .pas-step strong {
+      display: block;
+      margin-bottom: 2px;
+    }
+    
+    .pas-step p {
+      font-size: 15px;
+      color: var(--text-medium);
+      margin: 0;
+    }
+    
+    /* Referral Section */
+    .referral-section {
+      background: var(--yellow-pale);
+      padding: 80px 0;
+    }
+    
+    .referral-header {
+      text-align: center;
+      background: var(--green);
+      color: white;
+      padding: 20px 32px;
+      border-radius: 10px;
+      margin-bottom: 36px;
+      display: inline-block;
+      width: 100%;
+    }
+    
+    .referral-header h2 {
+      color: white;
+      margin: 0;
+      font-size: clamp(22px, 3vw, 28px);
+    }
+    
+    .indicators-list {
+      list-style: none;
+      max-width: 800px;
+      margin: 0 auto;
+    }
+    
+    .indicators-list li {
+      background: var(--bg-white);
+      padding: 18px 24px;
+      margin: 10px 0;
+      border-radius: 8px;
+      border-left: 4px solid var(--peach);
+      font-size: 17px;
+      font-weight: 500;
+      box-shadow: var(--shadow-subtle);
+    }
+    
+    .referral-cta {
+      text-align: center;
+      background: var(--text-dark);
+      color: white;
+      padding: 20px 32px;
+      border-radius: 10px;
+      margin-top: 36px;
+      font-size: 20px;
+      font-weight: 600;
+    }
+    
+    /* Process Steps */
+    .process-steps {
+      max-width: 700px;
+      margin: 40px auto;
+    }
+    
+    .step {
+      display: flex;
+      gap: 20px;
+      align-items: center;
+      margin: 16px 0;
+      padding: 16px 20px;
+      background: var(--bg-white);
+      border-radius: 10px;
+      border: 1px solid var(--border-light);
+    }
+    
+    .step-number {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-weight: 600;
+      font-size: 18px;
+      flex-shrink: 0;
+    }
+    
+    .step:nth-child(1) .step-number { background: var(--green); }
+    .step:nth-child(2) .step-number { background: var(--blue); }
+    .step:nth-child(3) .step-number { background: var(--peach); }
+    .step:nth-child(4) .step-number { background: var(--yellow-dark); color: var(--text-dark); }
+    .step:nth-child(5) .step-number { background: var(--green); }
+    .step:nth-child(6) .step-number { background: var(--blue); }
+    
+    .step p {
+      font-size: 17px;
+      font-weight: 500;
+    }
+    
+    /* Multimodal */
+    .multimodal-grid {
+      display: flex;
+      justify-content: center;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin: 36px 0;
+    }
+    
+    .multimodal-item {
+      text-align: center;
+      padding: 20px 16px;
+      background: var(--bg-white);
+      border-radius: 10px;
+      border: 1px solid var(--border-light);
+      min-width: 100px;
+    }
+    
+    .multimodal-item svg {
+      width: 36px;
+      height: 36px;
+      margin-bottom: 8px;
+    }
+    
+    .multimodal-item span {
+      display: block;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--text-medium);
+    }
+    
+    /* Contact Section */
+    .contact-section {
+      text-align: center;
+      padding: 90px 0;
+      background: var(--bg-white);
+    }
+    
+    .contact-section .logo {
+      height: 100px;
+      margin-bottom: 24px;
+    }
+    
+    .contact-details {
+      max-width: 500px;
+      margin: 0 auto 24px;
+    }
+    
+    .contact-details p {
+      font-size: 18px;
+      margin: 8px 0;
+    }
+    
+    .contact-details .name {
+      font-size: 22px;
+      font-weight: 600;
+      color: var(--text-dark);
+    }
+    
+    .tagline {
+      background: var(--green-pale);
+      padding: 18px 36px;
+      border-radius: 10px;
+      display: inline-block;
+      margin-top: 20px;
+    }
+    
+    .tagline p {
+      font-size: 22px;
+      font-weight: 600;
+      color: var(--green);
+      font-style: italic;
+      font-family: 'Libre Baskerville', Georgia, serif;
+      margin: 0;
+    }
+    
+    /* Footer */
+    footer {
+      background: var(--text-dark);
+      color: white;
+      text-align: center;
+      padding: 32px 0;
+    }
+    
+    footer p {
+      color: rgba(255,255,255,0.7);
+      font-size: 14px;
+    }
+    
+    /* Research Note */
+    .research-note {
+      font-size: 14px;
+      color: var(--text-light);
+      font-style: italic;
+      margin-top: 16px;
+    }
+    
+    /* Centered Text */
+    .text-center { text-align: center; }
+    .text-green { color: var(--green); }
+    .text-blue { color: var(--blue); }
+    .text-peach { color: var(--peach); }
+    
+    /* Responsive */
+    @media (max-width: 900px) {
+      nav { display: none; }
+      .myth-reality { grid-template-columns: 1fr; }
+      .pas-grid { grid-template-columns: 1fr; }
+    }
+    
+    @media (max-width: 768px) {
+      section { padding: 60px 0; }
+      .hero { padding: 70px 0 60px; }
+      .container { padding: 0 20px; }
+      .access-grid { grid-template-columns: 1fr; gap: 16px; }
+      .wait-time-number { font-size: 44px; }
+      .multimodal-item { min-width: 80px; padding: 14px 12px; }
+    }
+  </style>
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+  <div class="scroll-progress" id="scrollProgress"></div>
+  
+  <!-- Header -->
+  <header>
+    <div class="container">
+      <div class="header-content">
+        <img src="logo_full.png" alt="myVoice LLC" class="logo">
+        <nav aria-label="Main navigation">
+          <a href="#myths">Myths</a>
+          <a href="#access">Access</a>
+          <a href="#modeling">Modeling</a>
+          <a href="#referral">Referral</a>
+          <a href="#contact">Contact</a>
+        </nav>
+        <div class="contact-info">
+          <p class="phone">567-304-3306</p>
+          <p>ryan@myvoicespeechtherapy.com</p>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <!-- Hero -->
+    <section class="hero">
+      <div class="container">
+        <h1>Speech Generating Devices</h1>
+        <p class="subtitle">Empowering Communication</p>
+        <p>Education and Implementation for Professionals and Families</p>
+        <p class="presenter">Ryan Penny M.A., CCC-SLP<br>myVoice LLC, Findlay, Ohio</p>
+      </div>
+    </section>
+
+    <!-- Quote -->
+    <section class="quote-section">
+      <div class="container">
+        <blockquote>"Every person deserves a voice"</blockquote>
+        <div class="divider"></div>
+        <p>Communication is not a privilege to be earned—it is a fundamental human right that belongs to everyone, regardless of ability.</p>
+      </div>
+    </section>
+
+    <!-- No Prerequisites -->
+    <section class="section-alt">
+      <div class="container">
+        <h2>No Prerequisites for AAC</h2>
+        <p style="font-size: 18px; color: var(--text-medium); margin-bottom: 28px;">Research consistently shows there are no skills a child must have before starting AAC. Waiting for "readiness" only delays communication access.</p>
+        
+        <div class="highlight-box">
+          <h3>Common Misconceptions Debunked</h3>
+          <ul>
+            <li>Does NOT require understanding cause and effect first</li>
+            <li>Does NOT require understanding that pictures represent objects</li>
+            <li>Does NOT require specific motor skills—alternatives exist</li>
+            <li>Does NOT require a certain cognitive level</li>
+            <li>Does NOT require consistent eye contact or attention</li>
+          </ul>
+        </div>
+        
+        <p class="research-note">AAC itself teaches these skills through meaningful use.</p>
+      </div>
+    </section>
+
+    <!-- Myth Busting -->
+    <section id="myths">
+      <div class="container">
+        <div class="section-header">
+          <h2>Myth vs. Reality</h2>
+          <p>Addressing common misconceptions that create barriers to communication access</p>
+        </div>
+        
+        <div class="myth-reality-group">
+          <div class="myth-reality">
+            <div class="myth-card">
+              <span class="badge myth-badge">Myth</span>
+              <h3>"They need to fail at speech therapy first"</h3>
+            </div>
+            <div class="reality-card">
+              <span class="badge reality-badge">Reality</span>
+              <h3>AAC supports speech development from day one</h3>
+              <p>Research shows AAC enhances all communication skills</p>
+            </div>
+          </div>
+          
+          <div class="myth-reality">
+            <div class="myth-card">
+              <span class="badge myth-badge">Myth</span>
+              <h3>"AAC will stop them from learning to speak"</h3>
+            </div>
+            <div class="reality-card">
+              <span class="badge reality-badge">Reality</span>
+              <h3>AAC actually supports speech development</h3>
+              <p>It relieves pressure and provides a backup, often accelerating verbal communication</p>
+            </div>
+          </div>
+          
+          <div class="myth-reality">
+            <div class="myth-card">
+              <span class="badge myth-badge">Myth</span>
+              <h3>"AAC is only for people who will never talk"</h3>
+            </div>
+            <div class="reality-card">
+              <span class="badge reality-badge">Reality</span>
+              <h3>Many AAC users develop speech alongside device use</h3>
+              <p>AAC provides communication now while supporting long-term goals</p>
+            </div>
+          </div>
+          
+          <div class="myth-reality">
+            <div class="myth-card">
+              <span class="badge myth-badge">Myth</span>
+              <h3>"Learning AAC is too overwhelming"</h3>
+            </div>
+            <div class="reality-card">
+              <span class="badge reality-badge">Reality</span>
+              <h3>Support systems exist at every step</h3>
+              <ul>
+                <li>SLP provides ongoing guidance</li>
+                <li>Families learn alongside their communicator</li>
+                <li>Gradual implementation based on readiness</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Benefits -->
+    <section class="section-alt">
+      <div class="container">
+        <h2>Why Early AAC Access Matters</h2>
+        <ul class="content-list">
+          <li><span class="list-marker marker-green"></span>Reduces frustration and challenging behaviors</li>
+          <li><span class="list-marker marker-peach"></span>Supports language development at critical periods</li>
+          <li><span class="list-marker marker-blue"></span>Provides consistent communication across all environments</li>
+          <li><span class="list-marker marker-yellow"></span>Builds confidence, autonomy, and self-determination</li>
+          <li><span class="list-marker marker-green"></span><strong>Does NOT prevent speech development—may enhance it</strong></li>
+          <li><span class="list-marker marker-peach"></span>Earlier access consistently leads to better outcomes</li>
+        </ul>
+        
+        <div class="info-box info-box-blue">
+          <h3>The 84-Year Reality</h3>
+          <p>An 18-month-old has experienced approximately 4,380 hours of oral language. A child receiving AAC therapy twice weekly would need <strong>84 years</strong> to reach equivalent exposure. This is why all communication partners must model throughout the day.</p>
+          <p class="research-note">— Jane Korsten, SLP</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Presuming Competence -->
+    <section>
+      <div class="container">
+        <h2 class="text-green">Presuming Competence</h2>
+        <p style="font-size: 26px; font-weight: 600; color: var(--green); margin: 24px 0; font-family: 'Libre Baskerville', Georgia, serif; font-style: italic;">"Assume ability, provide access"</p>
+        
+        <div class="info-box info-box-yellow">
+          <h3>What this looks like in practice</h3>
+          <ul>
+            <li>Offer age-appropriate vocabulary from the start</li>
+            <li>Respect ALL communication attempts</li>
+            <li>Provide tools without prerequisites</li>
+            <li>Listen to understand, not to test</li>
+            <li>Include core vocabulary and robust language systems</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Access Methods -->
+    <section id="access" class="section-alt">
+      <div class="container">
+        <div class="section-header">
+          <h2>How People Access AAC</h2>
+          <p>We match the access method to the individual—not the other way around</p>
+        </div>
+        
+        <div class="access-grid">
+          <div class="access-card">
+            <div class="access-icon icon-blue">
+              <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 5c-7 0-10 7-10 7s3 7 10 7 10-7 10-7-3-7-10-7z"/></svg>
+            </div>
+            <h3>Eye Gaze</h3>
+            <p>Infrared camera tracks where eyes look on screen to select messages</p>
+          </div>
+          
+          <div class="access-card">
+            <div class="access-icon icon-green">
+              <svg viewBox="0 0 24 24"><path d="M12 11V3m0 0L8 7m4-4l4 4"/><path d="M19 14v3a2 2 0 01-2 2H7a2 2 0 01-2-2v-3"/></svg>
+            </div>
+            <h3>Direct Select</h3>
+            <p>Touching screen, keyboard, or keyguard directly to make selections</p>
+          </div>
+          
+          <div class="access-card">
+            <div class="access-icon icon-peach">
+              <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3" fill="white"/></svg>
+            </div>
+            <h3>Switch Access</h3>
+            <p>Using switches activated by hand, head, foot, or breath to scan and select</p>
+          </div>
+          
+          <div class="access-card">
+            <div class="access-icon icon-yellow">
+              <svg viewBox="0 0 24 24"><path d="M17 8h2a2 2 0 012 2v6a2 2 0 01-2 2h-2"/><path d="M3 8h2v10H3a2 2 0 01-2-2v-6a2 2 0 012-2z"/><rect x="5" y="4" width="12" height="16" rx="1"/></svg>
+            </div>
+            <h3>Partner-Assisted Scanning</h3>
+            <p>Communication partner presents options; user signals yes/no to select</p>
+          </div>
+        </div>
+        
+        <p class="text-center" style="font-size: 18px; font-weight: 500; color: var(--green); margin-top: 32px;">Creative solutions exist for every access need</p>
+      </div>
+    </section>
+
+    <!-- Partner-Assisted Scanning -->
+    <section>
+      <div class="container">
+        <h2 class="text-peach">Partner-Assisted Scanning</h2>
+        <p style="font-size: 18px; color: var(--text-medium); margin-bottom: 24px;">An essential access method for individuals with complex motor needs who benefit from a human partner who can adapt in real-time.</p>
+        
+        <div class="pas-grid">
+          <div>
+            <h3>How It Works</h3>
+            <div class="pas-step">
+              <span class="pas-number">1</span>
+              <div>
+                <strong>Partner presents options</strong>
+                <p>Verbally, visually, or both</p>
+              </div>
+            </div>
+            <div class="pas-step">
+              <span class="pas-number">2</span>
+              <div>
+                <strong>User signals response</strong>
+                <p>Head nod/shake, eye gaze, or vocalization</p>
+              </div>
+            </div>
+            <div class="pas-step">
+              <span class="pas-number">3</span>
+              <div>
+                <strong>Partner confirms and continues</strong>
+                <p>Acknowledges and proceeds to next choice</p>
+              </div>
+            </div>
+          </div>
+          
+          <div class="info-box info-box-peach" style="margin: 0;">
+            <h3>Who Benefits</h3>
+            <ul>
+              <li>Individuals with significant motor challenges</li>
+              <li>Those with combined visual and motor differences</li>
+              <li>Users whose SGD is unavailable</li>
+              <li>Backup method for all SGD users</li>
+              <li>Individuals learning switch skills</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Device Sections -->
+    <section class="section-alt">
+      <div class="container">
+        <h2 class="text-blue">Eye Gaze Access</h2>
+        <div class="info-box info-box-blue">
+          <h3>How it works</h3>
+          <p>Infrared camera tracks eye movements—selection happens by dwelling on a target. Natural and intuitive for users with physical differences affecting hand use.</p>
+        </div>
+        
+        <h3 style="margin-top: 32px;">Tobii Dynavox Eye Gaze Range</h3>
+        <div class="device-card">
+          <h3>TD I-Series</h3>
+          <p>Robust communication device with environmental control capabilities</p>
+        </div>
+        <div class="device-card">
+          <h3>TD Pilot</h3>
+          <p>Portable, lightweight device designed for mobility</p>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="container">
+        <h2 class="text-green">Direct Select Access</h2>
+        <div class="info-box info-box-green">
+          <h3>How it works</h3>
+          <p>Touching screen, keyguard, or keyboard directly. Accommodates a wide range of motor profiles with options like keyguards for added stability.</p>
+        </div>
+        
+        <h3 style="margin-top: 32px;">PRC-Saltillo Direct Select Range</h3>
+        <div class="device-card">
+          <h3>Accent Devices</h3>
+          <p>Dedicated devices with LAMP and Unity vocabulary systems</p>
+        </div>
+        <div class="device-card">
+          <h3>TouchChat on iPad</h3>
+          <p>App-based solution with customizable vocabulary options</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-alt">
+      <div class="container">
+        <h2 class="text-peach">Switch Access and Specialized Solutions</h2>
+        <div class="info-box info-box-peach">
+          <h3>How it works</h3>
+          <p>One or more switches scan through options; user activates switch to select. Switches can be activated by hand, head, foot, cheek, breath, and more.</p>
+        </div>
+        
+        <h3 style="margin-top: 32px;">Specialized Solutions</h3>
+        <div class="device-card">
+          <h3>Ablenet</h3>
+          <p>Switches, mounting systems, and simple communication devices</p>
+        </div>
+        <div class="device-card">
+          <h3>Control Bionics</h3>
+          <p>Advanced EMG access technology for complex motor needs</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Key Principle -->
+    <section class="quote-section">
+      <div class="container">
+        <h2>We Don't Force People to Fit Devices</h2>
+        <div class="divider"></div>
+        <p style="font-size: 26px; font-weight: 600; color: var(--green);">We find the right device for each person</p>
+        <p style="font-size: 16px; color: var(--text-light); margin-top: 12px;">Comprehensive assessment determines the best match</p>
+      </div>
+    </section>
+
+    <!-- Modeling -->
+    <section id="modeling" class="section-alt">
+      <div class="container">
+        <div class="section-header">
+          <h2 class="text-green">Modeling: Learning Through Immersion</h2>
+          <p>We learn language by experiencing it around us. AAC users need to see their system used in natural contexts.</p>
+        </div>
+        
+        <div class="info-box info-box-green">
+          <h3>What is Modeling?</h3>
+          <ul>
+            <li>Using the AAC system while talking naturally</li>
+            <li>Demonstrating language, not demanding performance</li>
+            <li>Following the communicator's lead and interests</li>
+            <li>Honoring ALL communication attempts</li>
+            <li>Providing extended wait time for responses</li>
+          </ul>
+        </div>
+        
+        <div class="wait-time-feature">
+          <h3>The Power of Wait Time</h3>
+          <span class="wait-time-number">10–45</span>
+          <p><strong>seconds</strong> supports AAC users in expressing more words and taking more conversation turns</p>
+        </div>
+        
+        <h3 style="margin-top: 40px;" class="text-blue">Professional Techniques</h3>
+        <ul class="content-list">
+          <li><span class="list-marker marker-blue"></span>Aided language stimulation across all activities</li>
+          <li><span class="list-marker marker-blue"></span>Core word modeling in meaningful contexts</li>
+          <li><span class="list-marker marker-blue"></span>Following the communicator's interests and agenda</li>
+        </ul>
+        
+        <h3 style="margin-top: 32px;" class="text-green">How You Can Support</h3>
+        <ul class="content-list">
+          <li><span class="list-marker marker-green"></span>Honor ALL communication attempts</li>
+          <li><span class="list-marker marker-green"></span>Presume competence in every interaction</li>
+          <li><span class="list-marker marker-green"></span>Create opportunities, not demands</li>
+          <li><span class="list-marker marker-green"></span>Be patient—count to 10+ before prompting</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Multimodal -->
+    <section class="quote-section">
+      <div class="container">
+        <h2>Communication Happens in Many Ways</h2>
+        
+        <div class="multimodal-grid">
+          <div class="multimodal-item">
+            <svg viewBox="0 0 24 24" fill="none" stroke="var(--green)" stroke-width="2"><path d="M12 18c-4 0-7-2-9-5 2-3 5-5 9-5s7 2 9 5c-2 3-5 5-9 5z"/><circle cx="12" cy="13" r="2"/></svg>
+            <span>Eye Contact</span>
+          </div>
+          <div class="multimodal-item">
+            <svg viewBox="0 0 24 24" fill="none" stroke="var(--blue)" stroke-width="2"><path d="M18 8a6 6 0 01-9.33 5"/><path d="M12 2v4m-4 6l-4 6m10-6l4 6"/></svg>
+            <span>Gestures</span>
+          </div>
+          <div class="multimodal-item">
+            <svg viewBox="0 0 24 24" fill="none" stroke="var(--peach)" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M8 14s1.5 2 4 2 4-2 4-2"/><circle cx="9" cy="10" r="1" fill="var(--peach)"/><circle cx="15" cy="10" r="1" fill="var(--peach)"/></svg>
+            <span>Expressions</span>
+          </div>
+          <div class="multimodal-item">
+            <svg viewBox="0 0 24 24" fill="none" stroke="var(--yellow-dark)" stroke-width="2"><path d="M12 2a3 3 0 00-3 3v7a3 3 0 006 0V5a3 3 0 00-3-3z"/><path d="M19 10v2a7 7 0 01-14 0v-2m7 9v3"/></svg>
+            <span>Vocalizations</span>
+          </div>
+          <div class="multimodal-item">
+            <svg viewBox="0 0 24 24" fill="none" stroke="var(--green)" stroke-width="2"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M12 17h.01"/></svg>
+            <span>AAC Device</span>
+          </div>
+        </div>
+        
+        <p style="font-size: 20px; font-weight: 500; color: var(--green); margin-top: 16px;">All communication is valid and valued</p>
+      </div>
+    </section>
+
+    <!-- Referral Section -->
+    <section id="referral" class="referral-section">
+      <div class="container">
+        <div class="referral-header">
+          <h2>Indicators for AAC Assessment</h2>
+        </div>
+        
+        <ul class="indicators-list">
+          <li>Expressive communication doesn't meet daily needs</li>
+          <li>Speech is unclear to unfamiliar listeners</li>
+          <li>Frustration around being understood</li>
+          <li>Medical condition affecting speech production</li>
+          <li>Limited verbal output despite intervention</li>
+          <li>Behavior suggests unmet communication needs</li>
+          <li>ANY concern about communication access</li>
+        </ul>
+        
+        <div class="referral-cta">
+          When in doubt, refer early — 567-304-3306
+        </div>
+      </div>
+    </section>
+
+    <!-- Why Early -->
+    <section>
+      <div class="container">
+        <h2 class="text-blue">Why Early Matters</h2>
+        <ul class="content-list">
+          <li><span class="list-marker marker-blue"></span>AAC supports ALL communication development</li>
+          <li><span class="list-marker marker-blue"></span>Reduces frustration during critical learning periods</li>
+          <li><span class="list-marker marker-blue"></span>Provides immediate access while supporting long-term goals</li>
+          <li><span class="list-marker marker-blue"></span>Earlier access leads to better outcomes</li>
+        </ul>
+        
+        <div class="info-box info-box-blue" style="margin-top: 32px;">
+          <p style="font-size: 22px; font-weight: 600; text-align: center; margin: 0;">"There's no such thing as 'too early' for communication"</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Assessment Process -->
+    <section class="section-alt">
+      <div class="container">
+        <div class="section-header">
+          <h2>The myVoice Assessment Process</h2>
+        </div>
+        
+        <div class="process-steps">
+          <div class="step">
+            <div class="step-number">1</div>
+            <p>Initial consultation and observation</p>
+          </div>
+          <div class="step">
+            <div class="step-number">2</div>
+            <p>Comprehensive communication assessment</p>
+          </div>
+          <div class="step">
+            <div class="step-number">3</div>
+            <p>Access method evaluation</p>
+          </div>
+          <div class="step">
+            <div class="step-number">4</div>
+            <p>Device trials with family input</p>
+          </div>
+          <div class="step">
+            <div class="step-number">5</div>
+            <p>Recommendation and implementation planning</p>
+          </div>
+          <div class="step">
+            <div class="step-number">6</div>
+            <p>Ongoing support and adjustments</p>
+          </div>
+        </div>
+        
+        <p class="text-center" style="color: var(--text-light); font-style: italic;">Timeline: typically 4–8 weeks depending on funding</p>
+        <p class="text-center" style="font-size: 18px; font-weight: 500; color: var(--green); margin-top: 8px;">I partner with families every step of the way</p>
+      </div>
+    </section>
+
+    <!-- Contact -->
+    <section id="contact" class="contact-section">
+      <div class="container">
+        <img src="logo_full.png" alt="myVoice LLC" class="logo">
+        <h2>Let's Connect</h2>
+        <div class="divider"></div>
+        <div class="contact-details">
+          <p class="name">Ryan Penny M.A., CCC-SLP</p>
+          <p><strong>Phone:</strong> 567-304-3306</p>
+          <p><strong>Email:</strong> ryan@myvoicespeechtherapy.com</p>
+          <p style="color: var(--text-light); margin-top: 8px;">1787 Tiffin Avenue, Findlay, Ohio 45840</p>
+        </div>
+        <div class="tagline">
+          <p>Every voice matters</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <p>&copy; 2026 myVoice LLC. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script>
+    // Scroll Progress
+    window.addEventListener('scroll', function() {
+      const progress = document.getElementById('scrollProgress');
+      const scrollTop = document.documentElement.scrollTop;
+      const scrollHeight = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+      progress.style.width = (scrollTop / scrollHeight) * 100 + '%';
+    });
+    
+    // Smooth scroll
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', function(e) {
+        e.preventDefault();
+        const target = document.querySelector(this.getAttribute('href'));
+        if (target) {
+          target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      });
+    });
+  </script>
+</body>
+</html>
