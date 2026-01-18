@@ -232,7 +232,7 @@
 
     /* Hero Slide */
     .hero-slide {
-      background: linear-gradient(135deg, var(--green) 0%, var(--green-soft) 35%, var(--blue) 70%, var(--blue-soft) 100%);
+      background: linear-gradient(135deg, #4A9B5F 0%, var(--green) 25%, var(--green-soft) 50%, var(--blue) 75%, var(--blue-soft) 100%);
       color: white;
       text-align: center;
       position: relative;
@@ -244,9 +244,9 @@
       position: absolute;
       top: -50%;
       right: -10%;
-      width: 500px;
-      height: 500px;
-      background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, transparent 70%);
+      width: 600px;
+      height: 600px;
+      background: radial-gradient(circle, rgba(255,255,255,0.15) 0%, transparent 70%);
       border-radius: 50%;
       animation: float 20s ease-in-out infinite;
     }
@@ -256,16 +256,21 @@
       position: absolute;
       bottom: -30%;
       left: -5%;
-      width: 400px;
-      height: 400px;
-      background: radial-gradient(circle, rgba(255,255,255,0.08) 0%, transparent 70%);
+      width: 500px;
+      height: 500px;
+      background: radial-gradient(circle, rgba(255,255,255,0.12) 0%, transparent 70%);
       border-radius: 50%;
       animation: float 15s ease-in-out infinite reverse;
     }
 
     @keyframes float {
       0%, 100% { transform: translate(0, 0) scale(1); }
-      50% { transform: translate(30px, 30px) scale(1.1); }
+      50% { transform: translate(40px, 40px) scale(1.15); }
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 0.6; transform: scale(1); }
+      50% { opacity: 0.8; transform: scale(1.05); }
     }
 
     .hero-slide .slide-content {
@@ -276,35 +281,44 @@
     .hero-slide h1 {
       color: white;
       font-size: clamp(40px, 6vw, 64px);
-      margin-bottom: 16px;
+      margin-bottom: 20px;
+      text-shadow: 0 2px 12px rgba(0,0,0,0.15);
     }
 
     .hero-slide .subtitle {
-      font-size: clamp(24px, 3vw, 32px);
-      margin-bottom: 20px;
-      font-weight: 500;
-      opacity: 0.95;
+      font-size: clamp(26px, 3.5vw, 36px);
+      margin-bottom: 24px;
+      font-weight: 600;
+      opacity: 0.98;
+      background: rgba(255,255,255,0.1);
+      padding: 12px 32px;
+      border-radius: 50px;
+      display: inline-block;
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
     }
 
     .hero-slide p {
-      font-size: 19px;
-      opacity: 0.9;
-      margin: 12px 0;
+      font-size: 20px;
+      opacity: 0.92;
+      margin: 14px 0;
+      line-height: 1.6;
     }
 
     .hero-slide .presenter {
-      font-size: 20px;
-      margin-top: 50px;
-      padding-top: 28px;
-      border-top: 1px solid rgba(255,255,255,0.25);
+      font-size: 21px;
+      margin-top: 60px;
+      padding-top: 32px;
+      border-top: 2px solid rgba(255,255,255,0.3);
       display: inline-block;
       opacity: 0.95;
+      font-weight: 500;
     }
 
     /* Quote Slide */
     .quote-slide {
       text-align: center;
-      background: var(--bg-white);
+      background: linear-gradient(180deg, var(--bg-white) 0%, var(--green-pale) 100%);
     }
 
     .quote-slide blockquote {
@@ -316,6 +330,28 @@
       max-width: 900px;
       font-style: italic;
       line-height: 1.3;
+      position: relative;
+      padding: 0 40px;
+    }
+
+    .quote-slide blockquote::before,
+    .quote-slide blockquote::after {
+      content: '"';
+      font-size: 120px;
+      position: absolute;
+      opacity: 0.15;
+      font-family: Georgia, serif;
+      color: var(--green);
+    }
+
+    .quote-slide blockquote::before {
+      top: -40px;
+      left: -20px;
+    }
+
+    .quote-slide blockquote::after {
+      bottom: -80px;
+      right: -20px;
     }
 
     .quote-slide p {
@@ -327,12 +363,12 @@
     }
 
     .divider {
-      height: 4px;
-      width: 100px;
-      background: linear-gradient(90deg, var(--green) 0%, var(--green-soft) 50%, var(--green) 100%);
+      height: 5px;
+      width: 120px;
+      background: linear-gradient(90deg, var(--green) 0%, var(--blue) 50%, var(--green) 100%);
       margin: 28px auto;
       border-radius: 4px;
-      box-shadow: 0 2px 8px rgba(107, 188, 110, 0.3);
+      box-shadow: 0 4px 12px rgba(107, 188, 110, 0.4);
     }
 
     /* Myth vs Reality */
@@ -344,34 +380,64 @@
     }
 
     .myth-card, .reality-card {
-      padding: 28px 32px;
-      border-radius: 16px;
-      border-left: 5px solid;
+      padding: 32px 36px;
+      border-radius: 20px;
+      border-left: 6px solid;
       transition: var(--transition);
       box-shadow: var(--shadow-subtle);
       position: relative;
       overflow: hidden;
     }
 
+    .myth-card::before, .reality-card::before {
+      content: '';
+      position: absolute;
+      top: -50%;
+      right: -50%;
+      width: 200px;
+      height: 200px;
+      border-radius: 50%;
+      opacity: 0.1;
+      transition: var(--transition);
+    }
+
     .myth-card {
-      background: #FFF5F5;
+      background: linear-gradient(135deg, #FFF5F5 0%, #FFE8E8 100%);
       border-left-color: #E57373;
     }
 
+    .myth-card::before {
+      background: radial-gradient(circle, #E57373 0%, transparent 70%);
+    }
+
     .myth-card:hover {
-      transform: translateY(-4px);
-      box-shadow: var(--shadow-card);
+      transform: translateY(-6px) scale(1.02);
+      box-shadow: var(--shadow-elevated);
+    }
+
+    .myth-card:hover::before {
+      top: -30%;
+      right: -30%;
     }
 
     .reality-card {
-      background: var(--green-pale);
+      background: linear-gradient(135deg, var(--green-pale) 0%, #D4EED6 100%);
       border-left-color: var(--green);
     }
 
+    .reality-card::before {
+      background: radial-gradient(circle, var(--green) 0%, transparent 70%);
+    }
+
     .reality-card:hover {
-      transform: translateY(-4px);
-      box-shadow: var(--shadow-card);
-      border-left-width: 7px;
+      transform: translateY(-6px) scale(1.02);
+      box-shadow: var(--shadow-elevated);
+      border-left-width: 8px;
+    }
+
+    .reality-card:hover::before {
+      top: -30%;
+      right: -30%;
     }
 
     .badge {
@@ -454,39 +520,72 @@
 
     /* Info Boxes */
     .info-box {
-      padding: 32px 36px;
-      border-radius: 16px;
+      padding: 36px 40px;
+      border-radius: 20px;
       margin: 28px 0;
-      box-shadow: var(--shadow-subtle);
+      box-shadow: var(--shadow-card);
       transition: var(--transition);
       position: relative;
       overflow: hidden;
-      border-left: 5px solid;
+      border-left: 6px solid;
+    }
+
+    .info-box::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      right: 0;
+      width: 150px;
+      height: 150px;
+      opacity: 0.08;
+      border-radius: 50%;
+      transition: var(--transition);
     }
 
     .info-box:hover {
-      box-shadow: var(--shadow-card);
-      transform: translateX(4px);
+      box-shadow: var(--shadow-elevated);
+      transform: translateX(8px) scale(1.01);
+    }
+
+    .info-box:hover::before {
+      transform: scale(1.2);
+      opacity: 0.12;
     }
 
     .info-box-green {
-      background: var(--green-pale);
+      background: linear-gradient(135deg, var(--green-pale) 0%, #D4EED6 100%);
       border-left-color: var(--green);
     }
 
+    .info-box-green::before {
+      background: radial-gradient(circle, var(--green) 0%, transparent 70%);
+    }
+
     .info-box-blue {
-      background: var(--blue-pale);
+      background: linear-gradient(135deg, var(--blue-pale) 0%, #D9EEFA 100%);
       border-left-color: var(--blue);
     }
 
+    .info-box-blue::before {
+      background: radial-gradient(circle, var(--blue) 0%, transparent 70%);
+    }
+
     .info-box-peach {
-      background: var(--peach-pale);
+      background: linear-gradient(135deg, var(--peach-pale) 0%, #FFEEE0 100%);
       border-left-color: var(--peach);
     }
 
+    .info-box-peach::before {
+      background: radial-gradient(circle, var(--peach) 0%, transparent 70%);
+    }
+
     .info-box-yellow {
-      background: var(--yellow-pale);
+      background: linear-gradient(135deg, var(--yellow-pale) 0%, #FFFACD 100%);
       border-left-color: var(--yellow-dark);
+    }
+
+    .info-box-yellow::before {
+      background: radial-gradient(circle, var(--yellow-dark) 0%, transparent 70%);
     }
 
     .info-box h3 {
@@ -568,19 +667,36 @@
 
     .access-card {
       text-align: center;
-      padding: 36px 28px;
-      background: var(--bg-white);
-      border-radius: 16px;
-      border: 2px solid var(--border-light);
+      padding: 40px 32px;
+      background: linear-gradient(135deg, var(--bg-white) 0%, var(--bg-off-white) 100%);
+      border-radius: 20px;
+      border: 3px solid var(--border-light);
       transition: var(--transition);
       position: relative;
       overflow: hidden;
     }
 
+    .access-card::before {
+      content: '';
+      position: absolute;
+      top: -50%;
+      left: -50%;
+      width: 200%;
+      height: 200%;
+      background: radial-gradient(circle, rgba(107, 188, 110, 0.05) 0%, transparent 70%);
+      opacity: 0;
+      transition: var(--transition);
+    }
+
     .access-card:hover {
       box-shadow: var(--shadow-elevated);
-      border-color: transparent;
-      transform: translateY(-8px) scale(1.02);
+      border-color: var(--green-soft);
+      transform: translateY(-12px) scale(1.05);
+    }
+
+    .access-card:hover::before {
+      opacity: 1;
+      transform: rotate(45deg);
     }
 
     .access-icon {
@@ -768,22 +884,42 @@
     }
 
     .indicators-list li {
-      background: var(--bg-white);
-      padding: 20px 28px;
-      margin: 12px 0;
-      border-radius: 12px;
-      border-left: 5px solid var(--peach);
-      font-size: 19px;
+      background: linear-gradient(135deg, var(--bg-white) 0%, var(--peach-pale) 100%);
+      padding: 22px 32px;
+      margin: 14px 0;
+      border-radius: 16px;
+      border-left: 6px solid var(--peach);
+      font-size: 20px;
       font-weight: 500;
-      box-shadow: var(--shadow-subtle);
+      box-shadow: var(--shadow-card);
+      transition: var(--transition);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .indicators-list li::before {
+      content: '✓';
+      position: absolute;
+      right: 20px;
+      top: 50%;
+      transform: translateY(-50%);
+      font-size: 28px;
+      color: var(--peach);
+      opacity: 0.2;
+      font-weight: 700;
       transition: var(--transition);
     }
 
     .indicators-list li:hover {
-      background: var(--peach-pale);
-      border-left-width: 7px;
-      box-shadow: var(--shadow-card);
-      transform: translateX(8px);
+      background: linear-gradient(135deg, var(--peach-pale) 0%, var(--bg-white) 100%);
+      border-left-width: 8px;
+      box-shadow: var(--shadow-elevated);
+      transform: translateX(12px) scale(1.02);
+    }
+
+    .indicators-list li:hover::before {
+      opacity: 0.4;
+      transform: translateY(-50%) scale(1.2);
     }
 
     .referral-cta {
@@ -806,47 +942,65 @@
 
     /* Process Steps */
     .process-steps {
-      max-width: 800px;
+      max-width: 850px;
       margin: 40px auto;
     }
 
     .step {
       display: flex;
-      gap: 20px;
+      gap: 24px;
       align-items: center;
-      margin: 18px 0;
-      padding: 18px 24px;
-      background: var(--bg-white);
-      border-radius: 12px;
-      border: 2px solid var(--border-light);
-      box-shadow: var(--shadow-subtle);
+      margin: 20px 0;
+      padding: 24px 28px;
+      background: linear-gradient(135deg, var(--bg-white) 0%, var(--bg-off-white) 100%);
+      border-radius: 16px;
+      border: 3px solid var(--border-light);
+      box-shadow: var(--shadow-card);
+      transition: var(--transition);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .step::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 0;
+      height: 100%;
+      width: 5px;
+      background: var(--green);
+      opacity: 0;
       transition: var(--transition);
     }
 
     .step:hover {
-      border-color: transparent;
-      box-shadow: var(--shadow-card);
-      transform: translateX(8px);
+      border-color: var(--green-soft);
+      box-shadow: var(--shadow-elevated);
+      transform: translateX(12px) scale(1.02);
+    }
+
+    .step:hover::before {
+      opacity: 1;
     }
 
     .step-number {
-      width: 48px;
-      height: 48px;
+      width: 56px;
+      height: 56px;
       border-radius: 50%;
       display: flex;
       align-items: center;
       justify-content: center;
       color: white;
-      font-weight: 600;
-      font-size: 20px;
+      font-weight: 700;
+      font-size: 22px;
       flex-shrink: 0;
       transition: var(--transition);
-      box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+      box-shadow: 0 4px 12px rgba(0,0,0,0.2);
     }
 
     .step:hover .step-number {
-      transform: scale(1.1) rotate(360deg);
-      box-shadow: 0 4px 12px rgba(0,0,0,0.25);
+      transform: scale(1.15) rotate(360deg);
+      box-shadow: 0 6px 16px rgba(0,0,0,0.3);
     }
 
     .step:nth-child(1) .step-number { background: var(--green); }
@@ -857,8 +1011,10 @@
     .step:nth-child(6) .step-number { background: var(--blue); }
 
     .step p {
-      font-size: 18px;
+      font-size: 19px;
       font-weight: 500;
+      color: var(--text-dark);
+      line-height: 1.5;
     }
 
     /* Multimodal Grid */
@@ -953,6 +1109,112 @@
       margin: 0;
     }
 
+    /* Stats Highlight */
+    .stats-highlight {
+      display: flex;
+      justify-content: space-around;
+      gap: 32px;
+      margin: 40px 0;
+      flex-wrap: wrap;
+    }
+
+    .stat-item {
+      text-align: center;
+      padding: 36px 32px;
+      background: linear-gradient(135deg, var(--bg-white) 0%, var(--green-pale) 100%);
+      border-radius: 24px;
+      box-shadow: var(--shadow-card);
+      flex: 1;
+      min-width: 220px;
+      transition: var(--transition);
+      border: 3px solid transparent;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .stat-item::before {
+      content: '';
+      position: absolute;
+      top: -50%;
+      right: -50%;
+      width: 200px;
+      height: 200px;
+      background: radial-gradient(circle, var(--green) 0%, transparent 70%);
+      opacity: 0.05;
+      transition: var(--transition);
+    }
+
+    .stat-item:hover {
+      transform: translateY(-10px) scale(1.06);
+      box-shadow: var(--shadow-elevated);
+      border-color: var(--green);
+    }
+
+    .stat-item:hover::before {
+      opacity: 0.1;
+      transform: scale(1.3);
+    }
+
+    .stat-number {
+      font-size: 64px;
+      font-weight: 700;
+      font-family: 'Libre Baskerville', Georgia, serif;
+      color: var(--green);
+      display: block;
+      line-height: 1;
+      margin-bottom: 16px;
+    }
+
+    .stat-label {
+      font-size: 17px;
+      color: var(--text-medium);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    .stat-description {
+      font-size: 15px;
+      color: var(--text-light);
+      margin-top: 10px;
+      font-style: italic;
+      line-height: 1.4;
+    }
+
+    /* Key Fact Callout */
+    .key-fact {
+      background: linear-gradient(135deg, var(--peach) 0%, var(--peach-dark) 100%);
+      color: white;
+      padding: 28px 36px;
+      border-radius: 16px;
+      margin: 32px 0;
+      text-align: center;
+      box-shadow: var(--shadow-card);
+      transition: var(--transition);
+      border: 3px solid rgba(255,255,255,0.3);
+    }
+
+    .key-fact:hover {
+      transform: scale(1.03);
+      box-shadow: var(--shadow-elevated);
+    }
+
+    .key-fact-title {
+      font-size: 18px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-bottom: 12px;
+      opacity: 0.95;
+    }
+
+    .key-fact-content {
+      font-size: 26px;
+      font-weight: 700;
+      font-family: 'Libre Baskerville', Georgia, serif;
+      line-height: 1.3;
+    }
+
     /* Utility Classes */
     .text-center { text-align: center; }
     .text-green { color: var(--green); }
@@ -1027,8 +1289,21 @@
     <!-- Slide 3: No Prerequisites -->
     <div class="slide">
       <div class="slide-content">
-        <h2>No Prerequisites for AAC</h2>
-        <p style="font-size: 19px; color: var(--text-medium); margin-bottom: 28px;">Research consistently shows there are no skills a child must have before starting AAC. Waiting for "readiness" only delays communication access.</p>
+        <h2 class="text-center">No Prerequisites for AAC</h2>
+        <p style="font-size: 20px; color: var(--text-medium); margin-bottom: 36px; text-align: center; max-width: 850px; margin-left: auto; margin-right: auto;">Research consistently shows there are <strong style="color: var(--green);">no skills a child must have</strong> before starting AAC. Waiting for "readiness" only delays communication access.</p>
+
+        <div class="stats-highlight">
+          <div class="stat-item">
+            <span class="stat-number">0</span>
+            <div class="stat-label">Prerequisites</div>
+            <div class="stat-description">No requirements needed to start</div>
+          </div>
+          <div class="stat-item">
+            <span class="stat-number">100%</span>
+            <div class="stat-label">Access</div>
+            <div class="stat-description">Every person deserves communication</div>
+          </div>
+        </div>
 
         <div class="highlight-box">
           <h3>Common Misconceptions Debunked</h3>
@@ -1041,7 +1316,7 @@
           </ul>
         </div>
 
-        <p class="research-note">AAC itself teaches these skills through meaningful use.</p>
+        <p class="research-note" style="text-align: center; font-size: 17px;">AAC itself teaches these skills through meaningful use.</p>
       </div>
     </div>
 
@@ -1128,7 +1403,19 @@
 
         <div class="info-box info-box-blue">
           <h3>The 84-Year Reality</h3>
-          <p>An 18-month-old has experienced approximately 4,380 hours of oral language. A child receiving AAC therapy twice weekly would need <strong>84 years</strong> to reach equivalent exposure. This is why all communication partners must model throughout the day.</p>
+          <div style="display: flex; align-items: center; gap: 32px; flex-wrap: wrap; margin: 20px 0;">
+            <div style="flex: 1; min-width: 200px;">
+              <div style="text-align: center; padding: 24px; background: rgba(255,255,255,0.5); border-radius: 16px;">
+                <div style="font-size: 48px; font-weight: 700; color: var(--blue); font-family: 'Libre Baskerville', serif;">84</div>
+                <div style="font-size: 16px; color: var(--text-medium); font-weight: 600; margin-top: 8px;">YEARS</div>
+                <div style="font-size: 13px; color: var(--text-light); margin-top: 4px;">of therapy sessions needed</div>
+              </div>
+            </div>
+            <div style="flex: 2; min-width: 300px;">
+              <p>An 18-month-old has experienced approximately <strong>4,380 hours</strong> of oral language. A child receiving AAC therapy twice weekly would need <strong>84 years</strong> to reach equivalent exposure.</p>
+              <p style="margin-top: 16px; font-weight: 600; color: var(--blue);">This is why all communication partners must model throughout the day.</p>
+            </div>
+          </div>
           <p class="research-note">— Jane Korsten, SLP</p>
         </div>
       </div>
@@ -1138,7 +1425,24 @@
     <div class="slide">
       <div class="slide-content">
         <h2 class="text-green text-center">Presuming Competence</h2>
-        <p style="font-size: 32px; font-weight: 600; color: var(--green); margin: 28px 0; font-family: 'Libre Baskerville', Georgia, serif; font-style: italic; text-align: center;">"Assume ability, provide access"</p>
+
+        <div class="key-fact" style="background: linear-gradient(135deg, var(--yellow-dark) 0%, #D4C055 100%); margin: 32px 0;">
+          <div class="key-fact-title" style="color: rgba(255,255,255,0.95);">Core Principle</div>
+          <div class="key-fact-content" style="color: white;">"Assume ability, provide access"</div>
+        </div>
+
+        <div class="stats-highlight">
+          <div class="stat-item" style="background: linear-gradient(135deg, var(--yellow-pale) 0%, var(--bg-white) 100%);">
+            <span class="stat-number" style="color: var(--yellow-dark);">∞</span>
+            <div class="stat-label" style="color: var(--text-dark);">Potential</div>
+            <div class="stat-description">When we presume competence</div>
+          </div>
+          <div class="stat-item" style="background: linear-gradient(135deg, var(--yellow-pale) 0%, var(--bg-white) 100%);">
+            <span class="stat-number" style="color: var(--yellow-dark);">100%</span>
+            <div class="stat-label" style="color: var(--text-dark);">Respect</div>
+            <div class="stat-description">For every communication attempt</div>
+          </div>
+        </div>
 
         <div class="info-box info-box-yellow">
           <h3>What this looks like in practice</h3>
@@ -1319,8 +1623,13 @@
     <!-- Slide 14: Modeling -->
     <div class="slide">
       <div class="slide-content">
-        <h2 class="text-green">Modeling: Learning Through Immersion</h2>
-        <p style="font-size: 18px; color: var(--text-medium); margin-bottom: 28px;">We learn language by experiencing it around us. AAC users need to see their system used in natural contexts.</p>
+        <h2 class="text-green text-center">Modeling: Learning Through Immersion</h2>
+        <p style="font-size: 19px; color: var(--text-medium); margin-bottom: 32px; text-align: center; max-width: 850px; margin-left: auto; margin-right: auto;">We learn language by experiencing it around us. AAC users need to see their system used in natural contexts.</p>
+
+        <div class="key-fact" style="background: linear-gradient(135deg, var(--green) 0%, var(--green-dark) 100%);">
+          <div class="key-fact-title">Essential Principle</div>
+          <div class="key-fact-content">"Model, don't test"</div>
+        </div>
 
         <div class="info-box info-box-green">
           <h3>What is Modeling?</h3>
@@ -1332,6 +1641,8 @@
             <li>Providing extended wait time for responses</li>
           </ul>
         </div>
+
+        <p style="text-align: center; font-size: 18px; color: var(--green); font-weight: 600; margin-top: 32px;">Think of it like learning a new language — immersion works best!</p>
       </div>
     </div>
 
@@ -1346,12 +1657,25 @@
           <p><strong>seconds</strong> supports AAC users in expressing more words and taking more conversation turns</p>
         </div>
 
-        <h3 style="margin-top: 40px;">How You Can Support</h3>
+        <div class="stats-highlight" style="margin-top: 40px;">
+          <div class="stat-item" style="background: linear-gradient(135deg, var(--blue-pale) 0%, var(--bg-white) 100%);">
+            <span class="stat-number" style="color: var(--blue);">2-3×</span>
+            <div class="stat-label">More Words</div>
+            <div class="stat-description">When given adequate wait time</div>
+          </div>
+          <div class="stat-item" style="background: linear-gradient(135deg, var(--blue-pale) 0%, var(--bg-white) 100%);">
+            <span class="stat-number" style="color: var(--blue);">45+</span>
+            <div class="stat-label">Seconds</div>
+            <div class="stat-description">Optimal wait time for complex messages</div>
+          </div>
+        </div>
+
+        <h3 style="margin-top: 40px; text-align: center;">How You Can Support</h3>
         <ul class="content-list">
-          <li><span class="list-marker marker-green"></span>Honor ALL communication attempts</li>
-          <li><span class="list-marker marker-green"></span>Presume competence in every interaction</li>
-          <li><span class="list-marker marker-green"></span>Create opportunities, not demands</li>
-          <li><span class="list-marker marker-green"></span>Be patient—count to 10+ before prompting</li>
+          <li><span class="list-marker marker-blue"></span>Honor ALL communication attempts</li>
+          <li><span class="list-marker marker-blue"></span>Presume competence in every interaction</li>
+          <li><span class="list-marker marker-blue"></span>Create opportunities, not demands</li>
+          <li><span class="list-marker marker-blue"></span>Be patient—count to 10+ before prompting</li>
         </ul>
       </div>
     </div>
