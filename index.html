@@ -1227,6 +1227,55 @@
       margin-top: 18px;
     }
 
+    /* Reference Styles */
+    .slide-references {
+      margin-top: 32px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border-light);
+      font-size: 12px;
+      color: var(--text-light);
+      line-height: 1.5;
+    }
+
+    .slide-references h4 {
+      font-family: 'Source Sans 3', sans-serif;
+      font-weight: 600;
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      color: var(--text-medium);
+      margin-bottom: 8px;
+    }
+
+    .slide-references ul {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+
+    .slide-references li {
+      margin: 4px 0;
+      padding-left: 12px;
+      position: relative;
+    }
+
+    .slide-references li::before {
+      content: '•';
+      position: absolute;
+      left: 0;
+      color: var(--green);
+    }
+
+    .slide-references a {
+      color: var(--text-light);
+      text-decoration: none;
+    }
+
+    .slide-references a:hover {
+      color: var(--green);
+      text-decoration: underline;
+    }
+
     /* Responsive */
     @media (max-width: 900px) {
       .slide {
@@ -1283,6 +1332,13 @@
         <blockquote>"Every person deserves a voice"</blockquote>
         <div class="divider"></div>
         <p>Communication is not a privilege to be earned—it is a fundamental human right that belongs to everyone, regardless of ability.</p>
+        <div class="slide-references" style="max-width: 700px; margin-left: auto; margin-right: auto;">
+          <h4>References</h4>
+          <ul>
+            <li>National Joint Committee for the Communication Needs of Persons with Severe Disabilities. (2016). Communication Bill of Rights. ASHA.</li>
+            <li>ASHA. "All people with a disability of any extent or severity have a basic right to affect, through communication, the conditions of their existence."</li>
+          </ul>
+        </div>
       </div>
     </div>
 
@@ -1317,6 +1373,15 @@
         </div>
 
         <p class="research-note" style="text-align: center; font-size: 17px;">AAC itself teaches these skills through meaningful use.</p>
+
+        <div class="slide-references">
+          <h4>References</h4>
+          <ul>
+            <li>ASHA National Joint Committee. "No individual should go without communication... systems chosen should not be restricted by perceptions of pre-requisite skill requirements."</li>
+            <li>Royal College of Speech and Language Therapists. (2024). Position Statement: AAC. "There are no pre-requisites to using AAC."</li>
+            <li>Romski, M., & Sevcik, R. A. (2005). Augmentative communication and early intervention: Myths and realities. Infants & Young Children, 18(3), 174-185.</li>
+          </ul>
+        </div>
       </div>
     </div>
 
@@ -1346,8 +1411,17 @@
           <div class="reality-card">
             <span class="badge reality-badge">Reality</span>
             <h3>AAC actually supports speech development</h3>
-            <p>It relieves pressure and provides a backup, often accelerating verbal communication</p>
+            <p>In research: 89% of AAC users showed gains in speech production, 11% showed no change, 0% showed decreases (Millar et al., 2006)</p>
           </div>
+        </div>
+
+        <div class="slide-references">
+          <h4>References</h4>
+          <ul>
+            <li>Millar, D. C., Light, J. C., & Schlosser, R. W. (2006). The impact of AAC intervention on speech production: A research review. Journal of Speech, Language, and Hearing Research, 49(2), 248-264.</li>
+            <li>Schlosser, R. W., & Wendt, O. (2008). Effects of AAC intervention on speech production in children with autism: A systematic review. American Journal of Speech-Language Pathology, 17(3), 212-230.</li>
+            <li>Of 27 cases examined, 89% demonstrated gains in speech production with AAC; none showed decreases.</li>
+          </ul>
         </div>
       </div>
     </div>
@@ -1385,6 +1459,15 @@
             </ul>
           </div>
         </div>
+
+        <div class="slide-references">
+          <h4>References</h4>
+          <ul>
+            <li>Romski, M. et al. (2010). Randomized comparison of augmented and nonaugmented language interventions. Journal of Speech, Language, and Hearing Research, 53(2), 350-364.</li>
+            <li>Research found interventions that included caregivers increased the caregiver's perceptions of success while decreasing perceptions of impaired language development.</li>
+            <li>Baumann Leech, E. R., & Cress, C. J. (2011). Indirect facilitation of speech in a late talking child by AAC. Communication Disorders Quarterly, 32(3), 139-149.</li>
+          </ul>
+        </div>
       </div>
     </div>
 
@@ -1402,7 +1485,7 @@
         </ul>
 
         <div class="info-box info-box-blue">
-          <h3>The 84-Year Reality</h3>
+          <h3>The 84-Year Reality (Korsten, 2011)</h3>
           <div style="display: flex; align-items: center; gap: 32px; flex-wrap: wrap; margin: 20px 0;">
             <div style="flex: 1; min-width: 200px;">
               <div style="text-align: center; padding: 24px; background: rgba(255,255,255,0.5); border-radius: 16px;">
@@ -1412,11 +1495,22 @@
               </div>
             </div>
             <div style="flex: 2; min-width: 300px;">
-              <p>An 18-month-old has experienced approximately <strong>4,380 hours</strong> of oral language. A child receiving AAC therapy twice weekly would need <strong>84 years</strong> to reach equivalent exposure.</p>
+              <p>An 18-month-old has experienced approximately <strong>4,380 hours</strong> of oral language (8 hours/day from birth). A child receiving AAC therapy twice weekly for 20-30 min would need <strong>84 years</strong> to reach equivalent exposure.</p>
+              <p style="margin-top: 12px; font-size: 14px; color: var(--text-light);">For language competency (9-12 years = ~36,500 waking hours), it would take <strong>701 years</strong> at typical therapy rates.</p>
               <p style="margin-top: 16px; font-weight: 600; color: var(--blue);">This is why all communication partners must model throughout the day.</p>
             </div>
           </div>
-          <p class="research-note">— Jane Korsten, SLP</p>
+          <p class="research-note">— Jane Korsten, M.A., CCC-SLP (QIAT ListServe, 2011)</p>
+        </div>
+
+        <div class="slide-references">
+          <h4>References</h4>
+          <ul>
+            <li>Korsten, J. (2011). Language exposure calculation. QIAT (Quality Indicators for Assistive Technology) ListServe, April 4, 2011.</li>
+            <li>ASHA Leader. (2017). AAC With Energy—Earlier: Research shows children with communication challenges do best when introduced to AAC as early as 12 months.</li>
+            <li>Cress, C. J., & Marvin, C. A. (2003). Common questions about AAC services in early intervention. AAC: Augmentative and Alternative Communication, 19(4), 254-272.</li>
+            <li>Light, J., & Drager, K. (2007). AAC technologies for young children with complex communication needs. AAC: Augmentative and Alternative Communication, 23(3), 204-216.</li>
+          </ul>
         </div>
       </div>
     </div>
@@ -1452,6 +1546,16 @@
             <li>Provide tools without prerequisites</li>
             <li>Listen to understand, not to test</li>
             <li>Include core vocabulary and robust language systems</li>
+          </ul>
+        </div>
+
+        <div class="slide-references">
+          <h4>References</h4>
+          <ul>
+            <li>Biklen, D., & Burke, J. (2006). Presuming competence. Equity & Excellence in Education, 39(2), 166-175.</li>
+            <li>Kliewer, C., Biklen, D., & Petersen, A. (2015). At the end of intellectual disability. Harvard Educational Review, 85(1), 1-28.</li>
+            <li>Donnellan, A. M. (1984). The criterion of the least dangerous assumption. Behavioral Disorders, 9(2), 141-150.</li>
+            <li>Calculator, S. N. (2009). AAC and inclusive education. Augmentative and Alternative Communication, 25(1), 1-3.</li>
           </ul>
         </div>
       </div>
@@ -1498,6 +1602,15 @@
         </div>
 
         <p class="text-center" style="font-size: 19px; font-weight: 500; color: var(--green); margin-top: 32px;">Creative solutions exist for every access need</p>
+
+        <div class="slide-references">
+          <h4>References</h4>
+          <ul>
+            <li>Fager, S. et al. (2019). New and emerging access technologies for adults with complex communication needs. Assistive Technology, 31(4), 189-198.</li>
+            <li>Light, J., & McNaughton, D. (2014). Communicative competence for individuals who require AAC. AAC: Augmentative and Alternative Communication, 30(1), 1-18.</li>
+            <li>ASHA Practice Portal. Augmentative and Alternative Communication: Access Methods.</li>
+          </ul>
+        </div>
       </div>
     </div>
 
@@ -1544,6 +1657,15 @@
             </ul>
           </div>
         </div>
+
+        <div class="slide-references">
+          <h4>References</h4>
+          <ul>
+            <li>Burkhart, L. (2006). Partner-assisted communication strategies for children who face multiple challenges. ISAAC Conference.</li>
+            <li>Porter, G. (2007). Pragmatic Organisation Dynamic Display (PODD) communication books. Cerebral Palsy Education Centre.</li>
+            <li>Light, J., Beukelman, D., & Reichle, J. (2003). Communicative competence for individuals who use AAC. Baltimore: Paul H. Brookes.</li>
+          </ul>
+        </div>
       </div>
     </div>
 
@@ -1564,6 +1686,15 @@
         <div class="device-card">
           <h3>TD Pilot</h3>
           <p>Portable, lightweight device designed for mobility</p>
+        </div>
+
+        <div class="slide-references">
+          <h4>References</h4>
+          <ul>
+            <li>Karlsson, P. et al. (2016). Eye gaze performance for children with severe physical impairments using gaze-based assistive technology—A longitudinal study. Assistive Technology, 28(2), 93-102.</li>
+            <li>Walker, V., & Wegner, J. (2021). Eye-gaze access and cortical visual impairment. ATIA Conference Proceedings.</li>
+            <li>Holmqvist, E. et al. (2017). Eye tracking in AAC assessment and intervention. PMC Eye Tracking Research.</li>
+          </ul>
         </div>
       </div>
     </div>
@@ -1586,6 +1717,15 @@
           <h3>TouchChat on iPad</h3>
           <p>App-based solution with customizable vocabulary options</p>
         </div>
+
+        <div class="slide-references">
+          <h4>References</h4>
+          <ul>
+            <li>Baker, B. (1982). Minspeak: A semantic compaction system that makes self-expression easier for communicatively disabled individuals. Byte, 7(9), 186-202.</li>
+            <li>Light, J. (1989). Toward a definition of communicative competence for individuals using AAC systems. AAC, 5(2), 137-144.</li>
+            <li>Hill, K. (2010). Advances in AAC technologies. ASHA Leader, 15(11), 22-24.</li>
+          </ul>
+        </div>
       </div>
     </div>
 
@@ -1606,6 +1746,15 @@
         <div class="device-card">
           <h3>Control Bionics</h3>
           <p>Advanced EMG access technology for complex motor needs</p>
+        </div>
+
+        <div class="slide-references">
+          <h4>References</h4>
+          <ul>
+            <li>Fager, S. K. et al. (2019). New and emerging access technologies for adults with CCN and severe motor impairments: State of the science. Assistive Technology, 31(4), 189-198.</li>
+            <li>Koester, H. et al. (2018). Effectiveness and usability of Scanning Wizard software. Assistive Technology, 30(4), 181-189.</li>
+            <li>Switch users improved text entry rates by an average of 71% with optimized settings (Scanning Wizard research).</li>
+          </ul>
         </div>
       </div>
     </div>
@@ -1643,6 +1792,16 @@
         </div>
 
         <p style="text-align: center; font-size: 18px; color: var(--green); font-weight: 600; margin-top: 32px;">Think of it like learning a new language — immersion works best!</p>
+
+        <div class="slide-references">
+          <h4>References</h4>
+          <ul>
+            <li>Cincinnati Children's Hospital. (2016). Best Evidence Statement (BESt 211): Aided Language Stimulation Leading to Functional Communication Gains.</li>
+            <li>Binger, C., & Light, J. (2007). The effect of aided AAC modeling on the expression of multi-symbol messages. AAC, 23(1), 30-43.</li>
+            <li>Sennott, S. C., Light, J., & McNaughton, D. (2016). AAC modeling intervention research review. Research and Practice for Persons with Severe Disabilities, 41(2), 101-115.</li>
+            <li>Goossens', C. (1989). Aided communication intervention before assessment. AAC, 5(1), 14-26.</li>
+          </ul>
+        </div>
       </div>
     </div>
 
@@ -1659,14 +1818,14 @@
 
         <div class="stats-highlight" style="margin-top: 40px;">
           <div class="stat-item" style="background: linear-gradient(135deg, var(--blue-pale) 0%, var(--bg-white) 100%);">
-            <span class="stat-number" style="color: var(--blue);">2-3×</span>
-            <div class="stat-label">More Words</div>
-            <div class="stat-description">When given adequate wait time</div>
+            <span class="stat-number" style="color: var(--blue);">10×</span>
+            <div class="stat-label">Slower Than Speech</div>
+            <div class="stat-description">~10-15 wpm vs. 135 wpm speech</div>
           </div>
           <div class="stat-item" style="background: linear-gradient(135deg, var(--blue-pale) 0%, var(--bg-white) 100%);">
-            <span class="stat-number" style="color: var(--blue);">45+</span>
-            <div class="stat-label">Seconds</div>
-            <div class="stat-description">Optimal wait time for complex messages</div>
+            <span class="stat-number" style="color: var(--blue);">5-45</span>
+            <div class="stat-label">Seconds Recommended</div>
+            <div class="stat-description">Research-based wait time range</div>
           </div>
         </div>
 
@@ -1677,6 +1836,16 @@
           <li><span class="list-marker marker-blue"></span>Create opportunities, not demands</li>
           <li><span class="list-marker marker-blue"></span>Be patient—count to 10+ before prompting</li>
         </ul>
+
+        <div class="slide-references">
+          <h4>References</h4>
+          <ul>
+            <li>Mathis, H. J. (2012). The effect of pause time upon the communicative interactions of young people who use AAC. Doctoral dissertation.</li>
+            <li>Sun, T. et al. (2023). Response time of young children with complex communication needs following a communication opportunity. Exceptional Children, 89(3), 276-295.</li>
+            <li>Research found median response time of 1.87 seconds with significant individual variability; extended wait time (up to 45 seconds) supports more words and conversation turns.</li>
+            <li>Communication via AAC can be 10x slower than speech (~10 wpm vs 135 wpm for spontaneous speech).</li>
+          </ul>
+        </div>
       </div>
     </div>
 
@@ -1709,6 +1878,15 @@
         </div>
 
         <p style="font-size: 24px; font-weight: 500; color: var(--green); margin-top: 20px;">All communication is valid and valued</p>
+
+        <div class="slide-references" style="max-width: 700px; margin-left: auto; margin-right: auto;">
+          <h4>References</h4>
+          <ul>
+            <li>Beukelman, D. R., & Mirenda, P. (2013). Augmentative and Alternative Communication (4th ed.). Baltimore: Paul H. Brookes.</li>
+            <li>Light, J. (1988). Interaction involving individuals using AAC: State of the art and future directions. AAC, 4(2), 66-82.</li>
+            <li>ASHA. "Communication happens in many ways—all forms of communication are valid and should be supported."</li>
+          </ul>
+        </div>
       </div>
     </div>
 
@@ -1732,6 +1910,15 @@
         <div class="referral-cta">
           When in doubt, refer early — 567-304-3306
         </div>
+
+        <div class="slide-references" style="margin-top: 24px;">
+          <h4>References</h4>
+          <ul>
+            <li>ASHA Practice Portal. (2024). Augmentative and Alternative Communication: Indicators for AAC Assessment.</li>
+            <li>Branson, D., & Demchak, M. (2009). The use of AAC with infants and toddlers with disabilities: A research review. AAC, 25(4), 274-286.</li>
+            <li>Beukelman, D. R. et al. (2008). AAC for adults with acquired neurological conditions: A review. AAC, 24(3), 197-209.</li>
+          </ul>
+        </div>
       </div>
     </div>
 
@@ -1748,6 +1935,16 @@
 
         <div class="info-box info-box-blue" style="margin-top: 40px;">
           <p style="font-size: 28px; font-weight: 600; text-align: center; margin: 0;">"There's no such thing as 'too early' for communication"</p>
+        </div>
+
+        <div class="slide-references">
+          <h4>References</h4>
+          <ul>
+            <li>ASHA Leader. (2017). "Research shows that children with communication challenges do best when introduced to AAC as early as 12 months."</li>
+            <li>Cress, C. J. (2004). Augmentative and alternative communication and language: Understanding and responding to parents' perspectives. Topics in Language Disorders, 24(1), 51-61.</li>
+            <li>Romski, M., & Sevcik, R. (2005). Augmentative communication and early intervention: Myths and realities. Infants & Young Children, 18(3), 174-185.</li>
+            <li>Light, J., & Drager, K. (2007). AAC technologies for young children: State of the science. AAC, 23(3), 204-216.</li>
+          </ul>
         </div>
       </div>
     </div>
@@ -1786,6 +1983,16 @@
 
         <p class="text-center" style="color: var(--text-light); font-style: italic; margin-top: 24px;">Timeline: typically 4–8 weeks depending on funding</p>
         <p class="text-center" style="font-size: 19px; font-weight: 500; color: var(--green); margin-top: 12px;">I partner with families every step of the way</p>
+
+        <div class="slide-references">
+          <h4>References</h4>
+          <ul>
+            <li>ASHA Practice Portal. (2024). AAC Assessment Guidelines and Best Practices.</li>
+            <li>Beukelman, D. R., & Mirenda, P. (2013). Augmentative and Alternative Communication: Supporting Children and Adults with Complex Communication Needs (4th ed.).</li>
+            <li>RESNA. (2020). Position on the Role of Family/Caregivers in AT Assessment.</li>
+            <li>Dietz, A. et al. (2012). AAC assessment and clinical decision making. Perspectives on AAC, 21(2), 35-44.</li>
+          </ul>
+        </div>
       </div>
     </div>
 
