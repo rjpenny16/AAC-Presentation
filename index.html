@@ -94,6 +94,10 @@
       box-sizing: border-box;
     }
 
+    html {
+      scroll-behavior: smooth;
+    }
+
     html, body {
       height: 100%;
       overflow: hidden;
@@ -105,6 +109,8 @@
       color: var(--text-dark);
       background: var(--bg-white);
       font-size: 17px;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
     }
 
     /* Slide Container */
@@ -154,7 +160,7 @@
       bottom: 20px;
       left: 50%;
       transform: translateX(-50%);
-      background: rgba(26, 26, 26, 0.9);
+      background: rgba(26, 26, 26, 0.92);
       backdrop-filter: blur(10px);
       -webkit-backdrop-filter: blur(10px);
       padding: 12px 24px;
@@ -164,6 +170,7 @@
       gap: 20px;
       z-index: 1000;
       box-shadow: var(--shadow-elevated);
+      border: 1px solid rgba(255, 255, 255, 0.1);
     }
 
     .slide-counter {
@@ -226,9 +233,9 @@
       color: var(--text-dark);
     }
 
-    h1 { font-size: clamp(36px, 5vw, 56px); margin-bottom: 20px; }
-    h2 { font-size: clamp(28px, 4vw, 42px); margin-bottom: 24px; }
-    h3 { font-size: clamp(20px, 2.5vw, 28px); margin-bottom: 16px; }
+    h1 { font-size: clamp(36px, 5vw, 56px); margin-bottom: 20px; letter-spacing: -0.5px; }
+    h2 { font-size: clamp(28px, 4vw, 42px); margin-bottom: 24px; letter-spacing: -0.3px; }
+    h3 { font-size: clamp(20px, 2.5vw, 28px); margin-bottom: 16px; letter-spacing: -0.2px; }
 
     /* Hero Slide */
     .hero-slide {
@@ -463,15 +470,16 @@
 
     .myth-card h3, .reality-card h3 {
       font-size: 20px;
-      margin-bottom: 8px;
+      margin-bottom: 12px;
       font-family: 'Source Sans 3', sans-serif;
       font-weight: 600;
+      line-height: 1.3;
     }
 
     .myth-card p, .reality-card p {
-      font-size: 16px;
+      font-size: 17px;
       color: var(--text-medium);
-      margin-top: 10px;
+      margin-top: 12px;
       line-height: 1.6;
     }
 
@@ -499,6 +507,13 @@
       align-items: flex-start;
       gap: 16px;
       border-bottom: 1px solid var(--border-light);
+      transition: var(--transition-fast);
+    }
+
+    .content-list li:hover {
+      padding-left: 8px;
+      background: linear-gradient(90deg, transparent 0%, var(--green-pale) 100%);
+      border-radius: 8px;
     }
 
     .content-list li:last-child {
@@ -528,6 +543,8 @@
       position: relative;
       overflow: hidden;
       border-left: 6px solid;
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
     }
 
     .info-box::before {
@@ -787,20 +804,37 @@
 
     /* Device Cards */
     .device-card {
-      background: var(--bg-off-white);
+      background: linear-gradient(135deg, var(--bg-off-white) 0%, var(--bg-white) 100%);
       padding: 24px 28px;
       border-radius: 12px;
       margin: 14px 0;
       border-left: 5px solid var(--green);
       box-shadow: var(--shadow-subtle);
       transition: var(--transition);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .device-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 5px;
+      height: 100%;
+      background: var(--green);
+      transition: var(--transition);
     }
 
     .device-card:hover {
-      background: var(--bg-white);
+      background: linear-gradient(135deg, var(--bg-white) 0%, var(--green-pale) 100%);
       border-left-width: 7px;
       box-shadow: var(--shadow-card);
       transform: translateX(8px);
+    }
+
+    .device-card:hover::before {
+      width: 7px;
     }
 
     .device-card h3 {
@@ -1185,18 +1219,38 @@
     .key-fact {
       background: linear-gradient(135deg, var(--peach) 0%, var(--peach-dark) 100%);
       color: white;
-      padding: 28px 36px;
+      padding: 32px 40px;
       border-radius: 16px;
       margin: 32px 0;
       text-align: center;
       box-shadow: var(--shadow-card);
       transition: var(--transition);
       border: 3px solid rgba(255,255,255,0.3);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .key-fact::before {
+      content: '';
+      position: absolute;
+      top: -50%;
+      right: -50%;
+      width: 200px;
+      height: 200px;
+      background: radial-gradient(circle, rgba(255,255,255,0.2) 0%, transparent 70%);
+      opacity: 0.5;
+      transition: var(--transition);
     }
 
     .key-fact:hover {
       transform: scale(1.03);
       box-shadow: var(--shadow-elevated);
+    }
+
+    .key-fact:hover::before {
+      top: -30%;
+      right: -30%;
+      opacity: 0.8;
     }
 
     .key-fact-title {
@@ -1266,13 +1320,13 @@
     Use ← → arrow keys or Spacebar to navigate
   </div>
 
-  <div class="slide-container">
+  <div class="slide-container" role="main">
     <!-- Slide 1: Hero -->
-    <div class="slide hero-slide active">
+    <div class="slide hero-slide active" role="region" aria-label="Slide 1 of 20">
       <div class="slide-content">
         <h1>Speech Generating Devices</h1>
         <p class="subtitle">Empowering Communication</p>
-        <p>Education and Implementation for Professionals and Families</p>
+        <p style="font-size: 21px; font-weight: 500; margin-top: 16px;">Education and Implementation for Professionals and Families</p>
         <p class="presenter">Ryan Penny M.A., CCC-SLP<br>myVoice LLC, Findlay, Ohio</p>
       </div>
     </div>
@@ -1290,7 +1344,7 @@
     <div class="slide">
       <div class="slide-content">
         <h2 class="text-center">No Prerequisites for AAC</h2>
-        <p style="font-size: 20px; color: var(--text-medium); margin-bottom: 36px; text-align: center; max-width: 850px; margin-left: auto; margin-right: auto;">Research consistently shows there are <strong style="color: var(--green);">no skills a child must have</strong> before starting AAC. Waiting for "readiness" only delays communication access.</p>
+        <p style="font-size: 20px; color: var(--text-medium); margin-bottom: 36px; text-align: center; max-width: 850px; margin-left: auto; margin-right: auto; line-height: 1.6;">Research consistently shows there are <strong style="color: var(--green);">no skills a child must have</strong> before starting AAC. Waiting for "readiness" only delays access to a fundamental human right.</p>
 
         <div class="stats-highlight">
           <div class="stat-item">
@@ -1393,12 +1447,12 @@
       <div class="slide-content">
         <h2>Why Early AAC Access Matters</h2>
         <ul class="content-list">
-          <li><span class="list-marker marker-green"></span>Reduces frustration and challenging behaviors</li>
-          <li><span class="list-marker marker-peach"></span>Supports language development at critical periods</li>
-          <li><span class="list-marker marker-blue"></span>Provides consistent communication across all environments</li>
-          <li><span class="list-marker marker-yellow"></span>Builds confidence, autonomy, and self-determination</li>
-          <li><span class="list-marker marker-green"></span><strong>Does NOT prevent speech development—may enhance it</strong></li>
-          <li><span class="list-marker marker-peach"></span>Earlier access consistently leads to better outcomes</li>
+          <li><span class="list-marker marker-green"></span><strong>Reduces frustration</strong> and challenging behaviors immediately</li>
+          <li><span class="list-marker marker-peach"></span><strong>Supports language development</strong> during critical learning periods</li>
+          <li><span class="list-marker marker-blue"></span><strong>Provides consistent communication</strong> across all environments</li>
+          <li><span class="list-marker marker-yellow"></span><strong>Builds confidence,</strong> autonomy, and self-determination</li>
+          <li><span class="list-marker marker-green"></span><strong>Does NOT prevent speech</strong>—often enhances verbal development</li>
+          <li><span class="list-marker marker-peach"></span><strong>Earlier access</strong> consistently leads to better long-term outcomes</li>
         </ul>
 
         <div class="info-box info-box-blue">
@@ -1447,11 +1501,11 @@
         <div class="info-box info-box-yellow">
           <h3>What this looks like in practice</h3>
           <ul>
-            <li>Offer age-appropriate vocabulary from the start</li>
-            <li>Respect ALL communication attempts</li>
-            <li>Provide tools without prerequisites</li>
-            <li>Listen to understand, not to test</li>
-            <li>Include core vocabulary and robust language systems</li>
+            <li><strong>Offer age-appropriate vocabulary</strong> from day one—never limit language</li>
+            <li><strong>Respect ALL communication</strong> attempts, every single time</li>
+            <li><strong>Provide comprehensive tools</strong> without waiting for "readiness"</li>
+            <li><strong>Listen to understand</strong> their message, not to test knowledge</li>
+            <li><strong>Include robust vocabulary</strong> systems with core words and flexible language</li>
           </ul>
         </div>
       </div>
@@ -1505,7 +1559,7 @@
     <div class="slide">
       <div class="slide-content">
         <h2 class="text-peach">Partner-Assisted Scanning</h2>
-        <p style="font-size: 18px; color: var(--text-medium); margin-bottom: 28px;">An essential access method for individuals with complex motor needs who benefit from a human partner who can adapt in real-time.</p>
+        <p style="font-size: 18px; color: var(--text-medium); margin-bottom: 28px; line-height: 1.6;">An essential access method for individuals with complex motor needs. A human partner provides flexible, real-time support that adapts to the communicator's abilities and context.</p>
 
         <div class="pas-grid">
           <div>
@@ -1634,11 +1688,11 @@
         <div class="info-box info-box-green">
           <h3>What is Modeling?</h3>
           <ul>
-            <li>Using the AAC system while talking naturally</li>
-            <li>Demonstrating language, not demanding performance</li>
-            <li>Following the communicator's lead and interests</li>
-            <li>Honoring ALL communication attempts</li>
-            <li>Providing extended wait time for responses</li>
+            <li><strong>Using the AAC system</strong> while talking naturally in everyday situations</li>
+            <li><strong>Demonstrating language,</strong> not demanding or testing performance</li>
+            <li><strong>Following the communicator's lead</strong> and genuine interests</li>
+            <li><strong>Honoring ALL communication</strong> attempts, regardless of method</li>
+            <li><strong>Providing extended wait time</strong> without pressure (10-45+ seconds)</li>
           </ul>
         </div>
 
@@ -1670,12 +1724,12 @@
           </div>
         </div>
 
-        <h3 style="margin-top: 40px; text-align: center;">How You Can Support</h3>
+        <h3 style="margin-top: 40px; text-align: center;">How You Can Support AAC Users</h3>
         <ul class="content-list">
-          <li><span class="list-marker marker-blue"></span>Honor ALL communication attempts</li>
-          <li><span class="list-marker marker-blue"></span>Presume competence in every interaction</li>
-          <li><span class="list-marker marker-blue"></span>Create opportunities, not demands</li>
-          <li><span class="list-marker marker-blue"></span>Be patient—count to 10+ before prompting</li>
+          <li><span class="list-marker marker-blue"></span><strong>Honor ALL communication attempts</strong>—every method is valid</li>
+          <li><span class="list-marker marker-blue"></span><strong>Presume competence</strong> in every single interaction</li>
+          <li><span class="list-marker marker-blue"></span><strong>Create opportunities,</strong> not demands or tests</li>
+          <li><span class="list-marker marker-blue"></span><strong>Be patient—</strong>count slowly to 10+ before prompting or assisting</li>
         </ul>
       </div>
     </div>
@@ -1708,7 +1762,9 @@
           </div>
         </div>
 
-        <p style="font-size: 24px; font-weight: 500; color: var(--green); margin-top: 20px;">All communication is valid and valued</p>
+        <div class="divider"></div>
+        <p style="font-size: 26px; font-weight: 600; color: var(--green); margin-top: 28px; line-height: 1.4;">All forms of communication are equally valid and valued</p>
+        <p style="font-size: 18px; color: var(--text-medium); margin-top: 16px;">Support multimodal communication—never force a single method</p>
       </div>
     </div>
 
@@ -1730,7 +1786,8 @@
         </ul>
 
         <div class="referral-cta">
-          When in doubt, refer early — 567-304-3306
+          <strong>When in doubt, refer early</strong><br>
+          <span style="font-size: 28px; margin-top: 8px; display: block;">567-304-3306</span>
         </div>
       </div>
     </div>
@@ -1784,22 +1841,24 @@
           </div>
         </div>
 
-        <p class="text-center" style="color: var(--text-light); font-style: italic; margin-top: 24px;">Timeline: typically 4–8 weeks depending on funding</p>
-        <p class="text-center" style="font-size: 19px; font-weight: 500; color: var(--green); margin-top: 12px;">I partner with families every step of the way</p>
+        <div class="info-box info-box-green" style="margin-top: 36px; text-align: center;">
+          <p style="font-size: 17px; color: var(--text-medium); font-style: italic; margin: 0 0 12px 0;"><strong>Timeline:</strong> Typically 4–8 weeks depending on funding approval</p>
+          <p style="font-size: 20px; font-weight: 600; color: var(--green); margin: 0;">I partner with families every step of the way</p>
+        </div>
       </div>
     </div>
 
     <!-- Slide 20: Contact -->
     <div class="slide contact-slide">
       <div class="slide-content">
-        <img src="logo_full.png" alt="myVoice LLC" class="logo">
-        <h2>Let's Connect</h2>
+        <img src="logo_full.png" alt="myVoice LLC Logo" class="logo">
+        <h2 style="margin-bottom: 16px;">Let's Connect</h2>
         <div class="divider"></div>
         <div class="contact-details">
-          <p class="name">Ryan Penny M.A., CCC-SLP</p>
-          <p><strong>Phone:</strong> 567-304-3306</p>
-          <p><strong>Email:</strong> ryan@myvoicespeechtherapy.com</p>
-          <p style="color: var(--text-light); margin-top: 12px;">1787 Tiffin Avenue, Findlay, Ohio 45840</p>
+          <p class="name" style="margin-bottom: 20px;">Ryan Penny M.A., CCC-SLP</p>
+          <p style="font-size: 22px; font-weight: 600; color: var(--green);"><strong>Phone:</strong> 567-304-3306</p>
+          <p style="font-size: 19px;"><strong>Email:</strong> ryan@myvoicespeechtherapy.com</p>
+          <p style="color: var(--text-light); margin-top: 16px; font-size: 17px;">1787 Tiffin Avenue, Findlay, Ohio 45840</p>
         </div>
         <div class="tagline">
           <p>Every voice matters</p>
@@ -1808,12 +1867,12 @@
     </div>
   </div>
 
-  <div class="slide-controls">
-    <button class="nav-button" id="prevBtn" onclick="changeSlide(-1)">◀</button>
-    <div class="slide-counter">
+  <div class="slide-controls" role="navigation" aria-label="Slide navigation">
+    <button class="nav-button" id="prevBtn" onclick="changeSlide(-1)" aria-label="Previous slide">◀</button>
+    <div class="slide-counter" aria-live="polite" aria-atomic="true">
       <span id="currentSlide">1</span> / <span id="totalSlides">20</span>
     </div>
-    <button class="nav-button" id="nextBtn" onclick="changeSlide(1)">▶</button>
+    <button class="nav-button" id="nextBtn" onclick="changeSlide(1)" aria-label="Next slide">▶</button>
   </div>
 
   <script>
