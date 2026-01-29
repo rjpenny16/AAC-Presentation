@@ -88,6 +88,55 @@
       }
     }
 
+    @keyframes staggerFadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(20px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes shimmer {
+      0% { background-position: -200% 0; }
+      100% { background-position: 200% 0; }
+    }
+
+    @keyframes gradientShift {
+      0%, 100% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+    }
+
+    @keyframes floatSlow {
+      0%, 100% { transform: translate(0, 0) rotate(0deg); }
+      25% { transform: translate(10px, -15px) rotate(2deg); }
+      50% { transform: translate(-5px, 10px) rotate(-1deg); }
+      75% { transform: translate(-15px, -5px) rotate(1deg); }
+    }
+
+    @keyframes scaleIn {
+      from {
+        opacity: 0;
+        transform: scale(0.9);
+      }
+      to {
+        opacity: 1;
+        transform: scale(1);
+      }
+    }
+
+    @keyframes ripple {
+      0% { transform: scale(1); opacity: 0.4; }
+      100% { transform: scale(2.5); opacity: 0; }
+    }
+
+    @keyframes borderGlow {
+      0%, 100% { box-shadow: 0 0 5px rgba(107, 188, 110, 0.3); }
+      50% { box-shadow: 0 0 20px rgba(107, 188, 110, 0.6); }
+    }
+
     * {
       margin: 0;
       padding: 0;
@@ -154,50 +203,81 @@
       bottom: 20px;
       left: 50%;
       transform: translateX(-50%);
-      background: rgba(26, 26, 26, 0.9);
-      backdrop-filter: blur(10px);
-      -webkit-backdrop-filter: blur(10px);
-      padding: 12px 24px;
-      border-radius: 30px;
+      background: linear-gradient(135deg, rgba(26, 26, 26, 0.95) 0%, rgba(40, 40, 40, 0.95) 100%);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      padding: 14px 28px;
+      border-radius: 40px;
       display: flex;
       align-items: center;
-      gap: 20px;
+      gap: 24px;
       z-index: 1000;
-      box-shadow: var(--shadow-elevated);
+      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3), 0 0 0 1px rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.05);
     }
 
     .slide-counter {
       color: white;
       font-weight: 600;
-      font-size: 14px;
-      min-width: 80px;
+      font-size: 15px;
+      min-width: 90px;
       text-align: center;
+      letter-spacing: 1px;
+    }
+
+    .slide-counter span:first-child {
+      color: var(--green-soft);
+      font-size: 18px;
     }
 
     .nav-button {
-      background: var(--green);
+      background: linear-gradient(135deg, var(--green) 0%, var(--green-dark) 100%);
       color: white;
       border: none;
-      width: 36px;
-      height: 36px;
+      width: 40px;
+      height: 40px;
       border-radius: 50%;
       cursor: pointer;
       display: flex;
       align-items: center;
       justify-content: center;
       transition: var(--transition);
-      font-size: 18px;
+      font-size: 16px;
       font-weight: bold;
+      box-shadow: 0 4px 12px rgba(107, 188, 110, 0.3);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .nav-button::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+      transition: left 0.5s ease;
+    }
+
+    .nav-button:hover:not(:disabled)::before {
+      left: 100%;
     }
 
     .nav-button:hover:not(:disabled) {
-      background: var(--green-dark);
-      transform: scale(1.1);
+      background: linear-gradient(135deg, var(--green-dark) 0%, #4A9B5F 100%);
+      transform: scale(1.15);
+      box-shadow: 0 6px 20px rgba(107, 188, 110, 0.5);
+    }
+
+    .nav-button:active:not(:disabled) {
+      transform: scale(1.05);
     }
 
     .nav-button:disabled {
       opacity: 0.3;
       cursor: not-allowed;
+      box-shadow: none;
     }
 
     .help-text {
@@ -218,6 +298,125 @@
       opacity: 1;
     }
 
+    /* Progress Bar */
+    .progress-bar-container {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 4px;
+      background: rgba(0, 0, 0, 0.1);
+      z-index: 1001;
+    }
+
+    .progress-bar {
+      height: 100%;
+      background: linear-gradient(90deg, var(--green) 0%, var(--blue) 50%, var(--peach) 100%);
+      background-size: 200% 100%;
+      animation: gradientShift 3s ease infinite;
+      transition: width 0.3s ease;
+      border-radius: 0 2px 2px 0;
+      box-shadow: 0 0 10px rgba(107, 188, 110, 0.5);
+    }
+
+    /* Decorative Background Elements */
+    .slide-bg-decoration {
+      position: absolute;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .bg-circle {
+      border-radius: 50%;
+      opacity: 0.05;
+    }
+
+    .bg-circle-1 {
+      width: 400px;
+      height: 400px;
+      background: radial-gradient(circle, var(--green) 0%, transparent 70%);
+      top: -150px;
+      right: -100px;
+      animation: floatSlow 25s ease-in-out infinite;
+    }
+
+    .bg-circle-2 {
+      width: 300px;
+      height: 300px;
+      background: radial-gradient(circle, var(--blue) 0%, transparent 70%);
+      bottom: -100px;
+      left: -50px;
+      animation: floatSlow 20s ease-in-out infinite reverse;
+    }
+
+    .bg-circle-3 {
+      width: 200px;
+      height: 200px;
+      background: radial-gradient(circle, var(--peach) 0%, transparent 70%);
+      top: 50%;
+      right: 5%;
+      animation: floatSlow 15s ease-in-out infinite;
+    }
+
+    /* Geometric decorations */
+    .bg-pattern {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      top: 0;
+      left: 0;
+      opacity: 0.03;
+      background-image:
+        radial-gradient(circle at 20% 80%, var(--green) 1px, transparent 1px),
+        radial-gradient(circle at 80% 20%, var(--blue) 1px, transparent 1px),
+        radial-gradient(circle at 40% 40%, var(--peach) 1px, transparent 1px);
+      background-size: 60px 60px, 80px 80px, 100px 100px;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* Corner decorations */
+    .corner-decoration {
+      position: absolute;
+      width: 150px;
+      height: 150px;
+      pointer-events: none;
+      opacity: 0.08;
+      z-index: 0;
+    }
+
+    .corner-top-left {
+      top: 0;
+      left: 0;
+      border-top: 3px solid var(--green);
+      border-left: 3px solid var(--green);
+      border-radius: 0 0 30px 0;
+    }
+
+    .corner-top-right {
+      top: 0;
+      right: 0;
+      border-top: 3px solid var(--blue);
+      border-right: 3px solid var(--blue);
+      border-radius: 0 0 0 30px;
+    }
+
+    .corner-bottom-left {
+      bottom: 80px;
+      left: 0;
+      border-bottom: 3px solid var(--peach);
+      border-left: 3px solid var(--peach);
+      border-radius: 0 30px 0 0;
+    }
+
+    .corner-bottom-right {
+      bottom: 80px;
+      right: 0;
+      border-bottom: 3px solid var(--yellow-dark);
+      border-right: 3px solid var(--yellow-dark);
+      border-radius: 30px 0 0 0;
+    }
+
     /* Typography */
     h1, h2, h3 {
       font-family: 'Libre Baskerville', Georgia, serif;
@@ -230,9 +429,183 @@
     h2 { font-size: clamp(28px, 4vw, 42px); margin-bottom: 24px; }
     h3 { font-size: clamp(20px, 2.5vw, 28px); margin-bottom: 16px; }
 
+    /* Gradient Text Effect */
+    .gradient-text {
+      background: linear-gradient(135deg, var(--green) 0%, var(--blue) 50%, var(--green) 100%);
+      background-size: 200% auto;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      animation: gradientShift 4s ease infinite;
+    }
+
+    .gradient-text-warm {
+      background: linear-gradient(135deg, var(--peach) 0%, var(--yellow-dark) 50%, var(--peach) 100%);
+      background-size: 200% auto;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      animation: gradientShift 4s ease infinite;
+    }
+
+    /* Staggered animations for lists */
+    .slide.active .content-list li {
+      opacity: 0;
+      animation: staggerFadeIn 0.5s ease forwards;
+    }
+    .slide.active .content-list li:nth-child(1) { animation-delay: 0.1s; }
+    .slide.active .content-list li:nth-child(2) { animation-delay: 0.2s; }
+    .slide.active .content-list li:nth-child(3) { animation-delay: 0.3s; }
+    .slide.active .content-list li:nth-child(4) { animation-delay: 0.4s; }
+    .slide.active .content-list li:nth-child(5) { animation-delay: 0.5s; }
+    .slide.active .content-list li:nth-child(6) { animation-delay: 0.6s; }
+    .slide.active .content-list li:nth-child(7) { animation-delay: 0.7s; }
+
+    .slide.active .myth-reality-grid {
+      opacity: 0;
+      animation: scaleIn 0.6s ease forwards;
+      animation-delay: 0.2s;
+    }
+
+    .slide.active .info-box {
+      opacity: 0;
+      animation: fadeInUp 0.6s ease forwards;
+      animation-delay: 0.3s;
+    }
+
+    .slide.active .highlight-box {
+      opacity: 0;
+      animation: fadeInUp 0.6s ease forwards;
+      animation-delay: 0.4s;
+    }
+
+    .slide.active .stats-highlight {
+      opacity: 0;
+      animation: scaleIn 0.6s ease forwards;
+      animation-delay: 0.2s;
+    }
+
+    .slide.active .access-grid {
+      opacity: 0;
+      animation: fadeIn 0.6s ease forwards;
+      animation-delay: 0.2s;
+    }
+
+    .slide.active .access-card {
+      opacity: 0;
+      animation: staggerFadeIn 0.5s ease forwards;
+    }
+    .slide.active .access-card:nth-child(1) { animation-delay: 0.2s; }
+    .slide.active .access-card:nth-child(2) { animation-delay: 0.3s; }
+    .slide.active .access-card:nth-child(3) { animation-delay: 0.4s; }
+    .slide.active .access-card:nth-child(4) { animation-delay: 0.5s; }
+
+    .slide.active .process-steps .step {
+      opacity: 0;
+      animation: staggerFadeIn 0.4s ease forwards;
+    }
+    .slide.active .process-steps .step:nth-child(1) { animation-delay: 0.1s; }
+    .slide.active .process-steps .step:nth-child(2) { animation-delay: 0.2s; }
+    .slide.active .process-steps .step:nth-child(3) { animation-delay: 0.3s; }
+    .slide.active .process-steps .step:nth-child(4) { animation-delay: 0.4s; }
+    .slide.active .process-steps .step:nth-child(5) { animation-delay: 0.5s; }
+    .slide.active .process-steps .step:nth-child(6) { animation-delay: 0.6s; }
+
+    .slide.active .indicators-list li {
+      opacity: 0;
+      animation: staggerFadeIn 0.4s ease forwards;
+    }
+    .slide.active .indicators-list li:nth-child(1) { animation-delay: 0.1s; }
+    .slide.active .indicators-list li:nth-child(2) { animation-delay: 0.15s; }
+    .slide.active .indicators-list li:nth-child(3) { animation-delay: 0.2s; }
+    .slide.active .indicators-list li:nth-child(4) { animation-delay: 0.25s; }
+    .slide.active .indicators-list li:nth-child(5) { animation-delay: 0.3s; }
+    .slide.active .indicators-list li:nth-child(6) { animation-delay: 0.35s; }
+    .slide.active .indicators-list li:nth-child(7) { animation-delay: 0.4s; }
+
+    /* Shimmer effect for important elements */
+    .shimmer-border {
+      position: relative;
+      overflow: hidden;
+    }
+
+    .shimmer-border::after {
+      content: '';
+      position: absolute;
+      top: -50%;
+      left: -50%;
+      width: 200%;
+      height: 200%;
+      background: linear-gradient(
+        45deg,
+        transparent 40%,
+        rgba(255, 255, 255, 0.3) 50%,
+        transparent 60%
+      );
+      animation: shimmer 3s infinite;
+      pointer-events: none;
+    }
+
+    /* Glowing accents */
+    .glow-green {
+      box-shadow: 0 0 20px rgba(107, 188, 110, 0.3), 0 0 40px rgba(107, 188, 110, 0.1);
+    }
+
+    .glow-blue {
+      box-shadow: 0 0 20px rgba(126, 188, 231, 0.3), 0 0 40px rgba(126, 188, 231, 0.1);
+    }
+
+    .glow-peach {
+      box-shadow: 0 0 20px rgba(249, 170, 120, 0.3), 0 0 40px rgba(249, 170, 120, 0.1);
+    }
+
+    /* Animated underline for headings */
+    .animated-underline {
+      position: relative;
+      display: inline-block;
+    }
+
+    .animated-underline::after {
+      content: '';
+      position: absolute;
+      bottom: -8px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 0;
+      height: 4px;
+      background: linear-gradient(90deg, var(--green), var(--blue));
+      border-radius: 2px;
+      transition: width 0.5s ease;
+    }
+
+    .slide.active .animated-underline::after {
+      width: 80px;
+    }
+
+    /* Icon pulse effect */
+    .icon-pulse {
+      position: relative;
+    }
+
+    .icon-pulse::before {
+      content: '';
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      transform: translate(-50%, -50%);
+      background: inherit;
+      opacity: 0;
+      animation: ripple 2s infinite;
+    }
+
     /* Hero Slide */
     .hero-slide {
       background: linear-gradient(135deg, #4A9B5F 0%, var(--green) 25%, var(--green-soft) 50%, var(--blue) 75%, var(--blue-soft) 100%);
+      background-size: 400% 400%;
+      animation: gradientShift 15s ease infinite;
       color: white;
       text-align: center;
       position: relative;
@@ -261,6 +634,40 @@
       background: radial-gradient(circle, rgba(255,255,255,0.12) 0%, transparent 70%);
       border-radius: 50%;
       animation: float 15s ease-in-out infinite reverse;
+    }
+
+    /* Additional hero decorations */
+    .hero-orb {
+      position: absolute;
+      border-radius: 50%;
+      pointer-events: none;
+    }
+
+    .hero-orb-1 {
+      width: 200px;
+      height: 200px;
+      background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, transparent 70%);
+      top: 20%;
+      left: 10%;
+      animation: floatSlow 18s ease-in-out infinite;
+    }
+
+    .hero-orb-2 {
+      width: 150px;
+      height: 150px;
+      background: radial-gradient(circle, rgba(255,255,255,0.08) 0%, transparent 70%);
+      bottom: 30%;
+      right: 15%;
+      animation: floatSlow 22s ease-in-out infinite reverse;
+    }
+
+    .hero-orb-3 {
+      width: 80px;
+      height: 80px;
+      background: radial-gradient(circle, rgba(255,255,255,0.12) 0%, transparent 70%);
+      top: 60%;
+      left: 20%;
+      animation: floatSlow 12s ease-in-out infinite;
     }
 
     @keyframes float {
@@ -1262,25 +1669,44 @@
   </style>
 </head>
 <body>
+  <!-- Progress Bar -->
+  <div class="progress-bar-container">
+    <div class="progress-bar" id="progressBar" style="width: 0%"></div>
+  </div>
+
   <div class="help-text" id="helpText">
     Use ← → arrow keys or Spacebar to navigate
   </div>
 
+  <!-- Global Background Decorations -->
+  <div class="bg-pattern"></div>
+  <div class="slide-bg-decoration bg-circle bg-circle-1"></div>
+  <div class="slide-bg-decoration bg-circle bg-circle-2"></div>
+  <div class="slide-bg-decoration bg-circle bg-circle-3"></div>
+  <div class="corner-decoration corner-top-left"></div>
+  <div class="corner-decoration corner-top-right"></div>
+  <div class="corner-decoration corner-bottom-left"></div>
+  <div class="corner-decoration corner-bottom-right"></div>
+
   <div class="slide-container">
     <!-- Slide 1: Hero -->
     <div class="slide hero-slide active">
+      <!-- Decorative orbs -->
+      <div class="hero-orb hero-orb-1"></div>
+      <div class="hero-orb hero-orb-2"></div>
+      <div class="hero-orb hero-orb-3"></div>
       <div class="slide-content">
-        <h1>Speech Generating Devices</h1>
-        <p class="subtitle">Empowering Communication</p>
-        <p>Education and Implementation for Professionals and Families</p>
-        <p class="presenter">Ryan Penny M.A., CCC-SLP<br>myVoice LLC, Findlay, Ohio</p>
+        <h1 style="text-shadow: 0 4px 20px rgba(0,0,0,0.2);">Speech Generating Devices</h1>
+        <p class="subtitle shimmer-border">Empowering Communication</p>
+        <p style="font-size: 22px; opacity: 0.95;">Education and Implementation for Professionals and Families</p>
+        <p class="presenter" style="background: rgba(255,255,255,0.1); padding: 20px 40px; border-radius: 16px; backdrop-filter: blur(10px);">Ryan Penny M.A., CCC-SLP<br><span style="opacity: 0.9;">myVoice LLC, Findlay, Ohio</span></p>
       </div>
     </div>
 
     <!-- Slide 2: Learning Objectives -->
     <div class="slide">
       <div class="slide-content">
-        <h2 class="text-center">Learning Objectives</h2>
+        <h2 class="text-center animated-underline">Learning Objectives</h2>
         <p style="font-size: 18px; color: var(--text-medium); margin-bottom: 32px; text-align: center;">By the end of this presentation, you will be able to:</p>
 
         <ul class="content-list">
@@ -1302,16 +1728,16 @@
     <!-- Slide 3: Quote -->
     <div class="slide quote-slide">
       <div class="slide-content">
-        <blockquote>"Every person deserves a voice"</blockquote>
-        <div class="divider"></div>
-        <p>Communication is not a privilege to be earned—it is a fundamental human right that belongs to everyone, regardless of ability.</p>
+        <blockquote class="gradient-text" style="-webkit-text-fill-color: var(--green); font-size: clamp(36px, 6vw, 58px);">"Every person deserves a voice"</blockquote>
+        <div class="divider" style="width: 150px; height: 6px;"></div>
+        <p style="font-size: 22px; line-height: 1.7;">Communication is not a privilege to be earned—it is a fundamental human right that belongs to everyone, regardless of ability.</p>
       </div>
     </div>
 
     <!-- Slide 3: No Prerequisites -->
     <div class="slide">
       <div class="slide-content">
-        <h2 class="text-center">No Prerequisites for AAC</h2>
+        <h2 class="text-center gradient-text" style="font-size: clamp(30px, 4.5vw, 46px);">No Prerequisites for AAC</h2>
         <p style="font-size: 20px; color: var(--text-medium); margin-bottom: 36px; text-align: center; max-width: 850px; margin-left: auto; margin-right: auto;">Research consistently shows there are <strong style="color: var(--green);">no skills a child must have</strong> before starting AAC. Waiting for "readiness" only delays communication access.</p>
 
         <div class="stats-highlight">
@@ -1346,7 +1772,7 @@
     <!-- Slide 4: Myth vs Reality - Pair 1 -->
     <div class="slide">
       <div class="slide-content">
-        <h2 class="text-center">Myth vs. Reality</h2>
+        <h2 class="text-center animated-underline">Myth vs. Reality</h2>
         <p class="text-center" style="font-size: 18px; color: var(--text-medium); margin-bottom: 32px;">Addressing common misconceptions</p>
 
         <div class="myth-reality-grid">
@@ -1524,7 +1950,7 @@
     <!-- Slide: Access Methods -->
     <div class="slide">
       <div class="slide-content">
-        <h2 class="text-center">How People Access AAC</h2>
+        <h2 class="text-center gradient-text" style="font-size: clamp(28px, 4vw, 42px);">How People Access AAC</h2>
         <p class="text-center" style="font-size: 18px; color: var(--text-medium); margin-bottom: 36px;">We match the access method to the individual—not the other way around</p>
 
         <div class="access-grid">
@@ -1677,10 +2103,10 @@
     <!-- Slide 13: Key Principle -->
     <div class="slide quote-slide">
       <div class="slide-content">
-        <h2>We Don't Force People to Fit Devices</h2>
-        <div class="divider"></div>
-        <p style="font-size: 32px; font-weight: 600; color: var(--green); margin-top: 20px;">We find the right device for each person</p>
-        <p style="font-size: 18px; color: var(--text-light); margin-top: 16px;">Comprehensive assessment determines the best match</p>
+        <h2 style="font-size: clamp(28px, 4.5vw, 44px);">We Don't Force People to Fit Devices</h2>
+        <div class="divider" style="width: 150px; height: 6px;"></div>
+        <p class="gradient-text" style="font-size: clamp(28px, 4vw, 40px); font-weight: 700; margin-top: 24px; -webkit-text-fill-color: var(--green);">We find the right device for each person</p>
+        <p style="font-size: 20px; color: var(--text-light); margin-top: 20px;">Comprehensive assessment determines the best match</p>
       </div>
     </div>
 
@@ -1906,7 +2332,7 @@
     <!-- Slide 19: Assessment Process -->
     <div class="slide">
       <div class="slide-content">
-        <h2 class="text-center">The myVoice Assessment Process</h2>
+        <h2 class="text-center animated-underline">The myVoice Assessment Process</h2>
 
         <div class="process-steps">
           <div class="step">
@@ -1985,16 +2411,16 @@
     <!-- Slide: Contact -->
     <div class="slide contact-slide">
       <div class="slide-content">
-        <img src="logo_full.png" alt="myVoice LLC" class="logo">
-        <h2>Let's Connect</h2>
-        <div class="divider"></div>
-        <div class="contact-details">
-          <p class="name">Ryan Penny M.A., CCC-SLP</p>
+        <img src="logo_full.png" alt="myVoice LLC" class="logo" style="filter: drop-shadow(0 4px 20px rgba(107, 188, 110, 0.3));">
+        <h2 class="gradient-text">Let's Connect</h2>
+        <div class="divider" style="width: 150px;"></div>
+        <div class="contact-details" style="background: linear-gradient(135deg, var(--bg-off-white) 0%, var(--green-pale) 100%); padding: 32px 48px; border-radius: 20px; box-shadow: var(--shadow-card);">
+          <p class="name" style="color: var(--green-dark);">Ryan Penny M.A., CCC-SLP</p>
           <p><strong>Phone:</strong> 567-304-3306</p>
           <p><strong>Email:</strong> ryan@myvoicespeechtherapy.com</p>
           <p style="color: var(--text-light); margin-top: 12px;">1787 Tiffin Avenue, Findlay, Ohio 45840</p>
         </div>
-        <div class="tagline">
+        <div class="tagline glow-green" style="margin-top: 32px;">
           <p>Every voice matters</p>
         </div>
       </div>
@@ -2003,11 +2429,11 @@
     <!-- Slide: Q&A and Resources -->
     <div class="slide quote-slide">
       <div class="slide-content">
-        <h2>Questions & Discussion</h2>
-        <div class="divider"></div>
+        <h2 class="gradient-text" style="font-size: clamp(32px, 5vw, 48px);">Questions & Discussion</h2>
+        <div class="divider" style="width: 150px; height: 6px;"></div>
 
         <div style="margin: 40px 0;">
-          <p style="font-size: 24px; color: var(--text-medium); margin-bottom: 32px;">What questions do you have about AAC?</p>
+          <p style="font-size: 26px; color: var(--text-medium); margin-bottom: 32px;">What questions do you have about AAC?</p>
         </div>
 
         <div class="info-box info-box-green" style="max-width: 700px; margin: 0 auto;">
@@ -2044,6 +2470,7 @@
     const slides = document.querySelectorAll('.slide');
     const totalSlides = slides.length;
     const helpText = document.getElementById('helpText');
+    const progressBar = document.getElementById('progressBar');
 
     // Show help text on load
     setTimeout(() => {
@@ -2053,9 +2480,15 @@
       }, 4000);
     }, 500);
 
+    function updateProgressBar() {
+      const progress = ((currentSlideIndex + 1) / totalSlides) * 100;
+      progressBar.style.width = progress + '%';
+    }
+
     function updateSlideCounter() {
       document.getElementById('currentSlide').textContent = currentSlideIndex + 1;
       document.getElementById('totalSlides').textContent = totalSlides;
+      updateProgressBar();
     }
 
     function updateButtons() {
@@ -2146,6 +2579,12 @@
     // Initialize
     updateSlideCounter();
     updateButtons();
+    updateProgressBar();
+
+    // Add entrance animation for first slide
+    setTimeout(() => {
+      document.querySelector('.slide.active .slide-content').style.opacity = '1';
+    }, 100);
   </script>
 </body>
 </html>
