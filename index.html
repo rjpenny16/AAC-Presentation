@@ -1666,6 +1666,165 @@
       .nav-button { width: 32px; height: 32px; font-size: 16px; }
       .slide-counter { font-size: 13px; min-width: 70px; }
     }
+
+    /* Keyboard Help Button */
+    .help-button {
+      position: fixed;
+      bottom: 20px;
+      left: 20px;
+      width: 40px;
+      height: 40px;
+      background: linear-gradient(135deg, var(--green) 0%, var(--green-dark) 100%);
+      border: none;
+      border-radius: 50%;
+      color: white;
+      font-size: 18px;
+      font-weight: 700;
+      cursor: pointer;
+      z-index: 1000;
+      box-shadow: var(--shadow-card);
+      transition: var(--transition);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .help-button:hover {
+      transform: scale(1.1);
+      box-shadow: var(--shadow-elevated);
+    }
+
+    .help-panel {
+      position: fixed;
+      bottom: 70px;
+      left: 20px;
+      background: white;
+      border-radius: 16px;
+      padding: 20px 24px;
+      box-shadow: var(--shadow-elevated);
+      z-index: 1000;
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(10px);
+      transition: all 0.3s ease;
+      min-width: 220px;
+    }
+
+    .help-panel.show {
+      opacity: 1;
+      visibility: visible;
+      transform: translateY(0);
+    }
+
+    .help-panel h4 {
+      font-size: 16px;
+      color: var(--green);
+      margin-bottom: 12px;
+      font-weight: 600;
+    }
+
+    .help-panel ul {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+
+    .help-panel li {
+      font-size: 14px;
+      color: var(--text-medium);
+      padding: 6px 0;
+      display: flex;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .help-panel kbd {
+      background: var(--bg-off-white);
+      border: 1px solid #ddd;
+      border-radius: 4px;
+      padding: 2px 8px;
+      font-family: monospace;
+      font-size: 12px;
+      color: var(--text-dark);
+    }
+
+    /* Print Styles for PDF Export */
+    @media print {
+      * {
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+      }
+
+      body {
+        background: white !important;
+      }
+
+      .slide {
+        display: block !important;
+        page-break-after: always;
+        page-break-inside: avoid;
+        min-height: 100vh;
+        padding: 40px !important;
+        background: white !important;
+      }
+
+      .slide:last-child {
+        page-break-after: auto;
+      }
+
+      .slide-controls,
+      .progress-bar-container,
+      .help-text,
+      .help-button,
+      .help-panel,
+      .bg-pattern,
+      .slide-bg-decoration,
+      .corner-decoration,
+      .hero-orb {
+        display: none !important;
+      }
+
+      .slide-container {
+        display: block !important;
+      }
+
+      .slide-content {
+        opacity: 1 !important;
+        transform: none !important;
+      }
+
+      h1, h2, h3 {
+        color: #1a1a1a !important;
+      }
+
+      .gradient-text {
+        -webkit-text-fill-color: #6BBC6E !important;
+        background: none !important;
+      }
+
+      .info-box,
+      .key-fact,
+      .highlight-box,
+      .access-card,
+      .device-card {
+        box-shadow: none !important;
+        border: 1px solid #ddd !important;
+      }
+
+      a {
+        text-decoration: underline !important;
+      }
+
+      .hero-slide {
+        background: linear-gradient(135deg, #6BBC6E 0%, #4a9b4e 100%) !important;
+        color: white !important;
+      }
+
+      .hero-slide h1,
+      .hero-slide p {
+        color: white !important;
+      }
+    }
   </style>
 </head>
 <body>
@@ -1676,6 +1835,19 @@
 
   <div class="help-text" id="helpText">
     Use ← → arrow keys or Spacebar to navigate
+  </div>
+
+  <!-- Keyboard Help Button -->
+  <button class="help-button" id="helpButton" title="Keyboard shortcuts" aria-label="Show keyboard shortcuts">?</button>
+  <div class="help-panel" id="helpPanel">
+    <h4>Keyboard Shortcuts</h4>
+    <ul>
+      <li><span>Next slide</span> <kbd>→</kbd> or <kbd>Space</kbd></li>
+      <li><span>Previous slide</span> <kbd>←</kbd></li>
+      <li><span>First slide</span> <kbd>Home</kbd></li>
+      <li><span>Last slide</span> <kbd>End</kbd></li>
+      <li><span>Toggle help</span> <kbd>?</kbd></li>
+    </ul>
   </div>
 
   <!-- Global Background Decorations -->
@@ -1717,9 +1889,9 @@
               <span style="font-size: 36px; color: white;">T</span>
             </div>
             <h3 style="font-size: 24px; margin-bottom: 8px; color: var(--text-dark);">Tucker</h3>
-            <span class="badge" style="background: var(--green-pale); color: var(--green-dark); padding: 6px 16px; border-radius: 20px; font-size: 14px; display: inline-block; margin-bottom: 12px;">
-              <span style="margin-right: 6px;">&#9654;</span> Video Presentation
-            </span>
+            <a href="#tucker-video" class="badge" style="background: var(--green-pale); color: var(--green-dark); padding: 6px 16px; border-radius: 20px; font-size: 14px; display: inline-block; margin-bottom: 12px; text-decoration: none; cursor: pointer; transition: transform 0.2s, box-shadow 0.2s;" onmouseover="this.style.transform='scale(1.05)'; this.style.boxShadow='0 4px 12px rgba(107,188,110,0.3)';" onmouseout="this.style.transform='scale(1)'; this.style.boxShadow='none';">
+              <span style="margin-right: 6px;">&#9654;</span> Watch Video
+            </a>
             <p style="font-size: 16px; color: var(--text-medium); line-height: 1.6;">AAC User</p>
           </div>
 
@@ -1729,9 +1901,9 @@
               <span style="font-size: 36px; color: white;">S</span>
             </div>
             <h3 style="font-size: 24px; margin-bottom: 8px; color: var(--text-dark);">Steven</h3>
-            <span class="badge" style="background: var(--blue-pale); color: var(--blue-dark); padding: 6px 16px; border-radius: 20px; font-size: 14px; display: inline-block; margin-bottom: 12px;">
-              <span style="margin-right: 6px;">&#9654;</span> Video Presentation
-            </span>
+            <a href="#steven-video" class="badge" style="background: var(--blue-pale); color: var(--blue-dark); padding: 6px 16px; border-radius: 20px; font-size: 14px; display: inline-block; margin-bottom: 12px; text-decoration: none; cursor: pointer; transition: transform 0.2s, box-shadow 0.2s;" onmouseover="this.style.transform='scale(1.05)'; this.style.boxShadow='0 4px 12px rgba(126,188,231,0.3)';" onmouseout="this.style.transform='scale(1)'; this.style.boxShadow='none';">
+              <span style="margin-right: 6px;">&#9654;</span> Watch Video
+            </a>
             <p style="font-size: 16px; color: var(--text-medium); line-height: 1.6;">AAC User</p>
           </div>
 
@@ -1752,6 +1924,40 @@
         <div class="key-fact" style="margin-top: 40px; background: linear-gradient(135deg, var(--green) 0%, var(--blue) 100%); max-width: 700px; margin-left: auto; margin-right: auto;">
           <div class="key-fact-title">Why Their Voices Matter</div>
           <div class="key-fact-content">Nothing about us without us — AAC users are the true experts on AAC</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Slide: Today's Agenda -->
+    <div class="slide">
+      <div class="slide-content">
+        <h2 class="text-center gradient-text" style="font-size: clamp(32px, 5vw, 46px); margin-bottom: 32px;">Today's Agenda</h2>
+
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; max-width: 900px; margin: 0 auto;">
+          <div class="info-box" style="padding: 20px 24px; border-left: 4px solid var(--green);">
+            <h3 style="font-size: 18px; color: var(--green); margin-bottom: 8px;">1. Foundations</h3>
+            <p style="font-size: 15px; color: var(--text-medium); margin: 0;">Myths vs. Reality, No Prerequisites, Presuming Competence</p>
+          </div>
+
+          <div class="info-box" style="padding: 20px 24px; border-left: 4px solid var(--blue);">
+            <h3 style="font-size: 18px; color: var(--blue); margin-bottom: 8px;">2. Access Methods</h3>
+            <p style="font-size: 15px; color: var(--text-medium); margin: 0;">Eye Gaze, Direct Select, Switch Access, Partner-Assisted Scanning</p>
+          </div>
+
+          <div class="info-box" style="padding: 20px 24px; border-left: 4px solid var(--peach);">
+            <h3 style="font-size: 18px; color: var(--peach); margin-bottom: 8px;">3. Implementation</h3>
+            <p style="font-size: 15px; color: var(--text-medium); margin: 0;">Modeling, Aided Language Stimulation, Wait Time</p>
+          </div>
+
+          <div class="info-box" style="padding: 20px 24px; border-left: 4px solid var(--yellow-dark);">
+            <h3 style="font-size: 18px; color: var(--yellow-dark); margin-bottom: 8px;">4. Getting Started</h3>
+            <p style="font-size: 15px; color: var(--text-medium); margin: 0;">Assessment Indicators, The myVoice Process, Funding Options</p>
+          </div>
+        </div>
+
+        <div class="key-fact" style="margin-top: 40px; background: linear-gradient(135deg, var(--green) 0%, var(--blue) 100%); max-width: 600px; margin-left: auto; margin-right: auto;">
+          <div class="key-fact-title">Interactive Session</div>
+          <div class="key-fact-content">Questions welcome throughout!</div>
         </div>
       </div>
     </div>
@@ -1818,7 +2024,7 @@
         </div>
 
         <p class="research-note" style="text-align: center; font-size: 17px;">AAC itself teaches these skills through meaningful use.<br>
-        <span style="font-size: 14px;">Research: Kangas & Lloyd (1988); Romski & Sevcik (1996); Cress & Marvin (2003)</span></p>
+        <span style="font-size: 14px;">Research: <a href="https://scholar.google.com/scholar?q=Kangas+Lloyd+1988+AAC" target="_blank" style="color: var(--text-light);">Kangas & Lloyd (1988)</a>; <a href="https://scholar.google.com/scholar?q=Romski+Sevcik+1996+AAC" target="_blank" style="color: var(--text-light);">Romski & Sevcik (1996)</a>; <a href="https://scholar.google.com/scholar?q=Cress+Marvin+2003+AAC" target="_blank" style="color: var(--text-light);">Cress & Marvin (2003)</a></span></p>
       </div>
     </div>
 
@@ -1852,7 +2058,7 @@
           </div>
         </div>
 
-        <p class="research-note text-center" style="margin-top: 24px;">Millar, Light, & Schlosser (2006) meta-analysis: AAC does not inhibit speech development</p>
+        <p class="research-note text-center" style="margin-top: 24px;"><a href="https://scholar.google.com/scholar?q=Millar+Light+Schlosser+2006+AAC+speech" target="_blank" style="color: var(--text-light);">Millar, Light, & Schlosser (2006)</a> meta-analysis: AAC does not inhibit speech development</p>
       </div>
     </div>
 
@@ -1996,7 +2202,7 @@
           <div class="key-fact-content">A robust AAC system prioritizes core words because they allow users to generate infinite messages, not just request items</div>
         </div>
 
-        <p class="research-note text-center" style="margin-top: 24px;">Research by Banajee, DiCarlo, & Stricklin (2003); Van Tatenhove (2009)</p>
+        <p class="research-note text-center" style="margin-top: 24px;">Research by <a href="https://scholar.google.com/scholar?q=Banajee+DiCarlo+Stricklin+2003+core+vocabulary" target="_blank" style="color: var(--text-light);">Banajee, DiCarlo, & Stricklin (2003)</a>; <a href="https://scholar.google.com/scholar?q=Van+Tatenhove+2009+core+vocabulary+AAC" target="_blank" style="color: var(--text-light);">Van Tatenhove (2009)</a></p>
       </div>
     </div>
 
@@ -2223,7 +2429,7 @@
           </div>
         </div>
 
-        <p class="research-note text-center" style="margin-top: 24px;">Research by Goossens', Crain, & Elder (1992); Romski & Sevcik (1996)</p>
+        <p class="research-note text-center" style="margin-top: 24px;">Research by <a href="https://scholar.google.com/scholar?q=Goossens+Crain+Elder+1992+aided+language+stimulation" target="_blank" style="color: var(--text-light);">Goossens', Crain, & Elder (1992)</a>; <a href="https://scholar.google.com/scholar?q=Romski+Sevcik+1996+AAC" target="_blank" style="color: var(--text-light);">Romski & Sevcik (1996)</a></p>
       </div>
     </div>
 
@@ -2259,7 +2465,7 @@
           <li><span class="list-marker marker-blue"></span>Be patient—count to 10+ before prompting</li>
         </ul>
 
-        <p class="research-note text-center" style="margin-top: 24px;">Research: Calculator & Dollaghan (1982); Blockberger & Sutton (2003)</p>
+        <p class="research-note text-center" style="margin-top: 24px;">Research: <a href="https://scholar.google.com/scholar?q=Calculator+Dollaghan+1982+wait+time" target="_blank" style="color: var(--text-light);">Calculator & Dollaghan (1982)</a>; <a href="https://scholar.google.com/scholar?q=Blockberger+Sutton+2003+AAC" target="_blank" style="color: var(--text-light);">Blockberger & Sutton (2003)</a></p>
       </div>
     </div>
 
@@ -2292,6 +2498,48 @@
         </div>
 
         <p style="font-size: 24px; font-weight: 500; color: var(--green); margin-top: 20px;">All communication is valid and valued</p>
+      </div>
+    </div>
+
+    <!-- Slide: Success Story -->
+    <div class="slide">
+      <div class="slide-content">
+        <h2 class="text-center gradient-text" style="font-size: clamp(28px, 4.5vw, 42px); margin-bottom: 12px;">AAC in Action: A Success Story</h2>
+        <p style="font-size: 18px; color: var(--text-medium); margin-bottom: 32px; text-align: center;">The impact of early AAC access on a child's life</p>
+
+        <div class="info-box" style="border-left: 4px solid var(--green); max-width: 800px; margin: 0 auto;">
+          <div style="display: flex; align-items: flex-start; gap: 24px; flex-wrap: wrap;">
+            <div style="flex: 1; min-width: 280px;">
+              <h3 style="color: var(--green); margin-bottom: 16px;">Meet Emma</h3>
+              <p style="font-size: 16px; color: var(--text-medium); line-height: 1.7; margin-bottom: 16px;">
+                Emma was 3 years old when she received her first AAC device. Despite concerns from some that she was "too young" or "not ready," her family and SLP believed in her potential.
+              </p>
+              <p style="font-size: 16px; color: var(--text-medium); line-height: 1.7;">
+                Within 6 months of consistent modeling and support, Emma was combining 2-3 words to express her needs, share her feelings, and tell jokes with her family.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div class="stats-highlight" style="margin-top: 32px; max-width: 700px; margin-left: auto; margin-right: auto;">
+          <div class="stat-item" style="background: linear-gradient(135deg, var(--green-pale) 0%, var(--bg-white) 100%);">
+            <span class="stat-number" style="color: var(--green); font-size: 48px;">6</span>
+            <div class="stat-label">Months</div>
+            <div class="stat-description">To meaningful communication</div>
+          </div>
+          <div class="stat-item" style="background: linear-gradient(135deg, var(--blue-pale) 0%, var(--bg-white) 100%);">
+            <span class="stat-number" style="color: var(--blue); font-size: 48px;">200+</span>
+            <div class="stat-label">Words</div>
+            <div class="stat-description">In her active vocabulary</div>
+          </div>
+        </div>
+
+        <div class="key-fact" style="margin-top: 32px; background: linear-gradient(135deg, var(--peach) 0%, var(--peach-dark) 100%); max-width: 700px; margin-left: auto; margin-right: auto;">
+          <div class="key-fact-title">Emma's Mom Says</div>
+          <div class="key-fact-content">"For the first time, I know what my daughter is thinking. AAC gave us connection."</div>
+        </div>
+
+        <p class="research-note text-center" style="margin-top: 24px;">*Name changed to protect privacy. Story shared with family permission.</p>
       </div>
     </div>
 
@@ -2471,10 +2719,47 @@
           <p class="name" style="color: var(--green-dark);">Ryan Penny M.A., CCC-SLP</p>
           <p><strong>Phone:</strong> 567-304-3306</p>
           <p><strong>Email:</strong> ryan@myvoicespeechtherapy.com</p>
+          <p><strong>Website:</strong> <a href="https://myvoicespeechtherapy.com" target="_blank" style="color: var(--green); text-decoration: underline;">myvoicespeechtherapy.com</a></p>
           <p style="color: var(--text-light); margin-top: 12px;">1787 Tiffin Avenue, Findlay, Ohio 45840</p>
         </div>
         <div class="tagline glow-green" style="margin-top: 32px;">
           <p>Every voice matters</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Slide: Common Questions -->
+    <div class="slide">
+      <div class="slide-content">
+        <h2 class="text-center gradient-text" style="font-size: clamp(28px, 4.5vw, 42px); margin-bottom: 32px;">Common Questions</h2>
+
+        <div style="display: grid; gap: 20px; max-width: 850px; margin: 0 auto;">
+
+          <div class="info-box" style="padding: 20px 28px; border-left: 4px solid var(--green);">
+            <h3 style="font-size: 18px; color: var(--green); margin-bottom: 8px;">How much does an AAC device cost?</h3>
+            <p style="font-size: 15px; color: var(--text-medium); margin: 0; line-height: 1.6;">Dedicated SGDs range from $5,000-$15,000, but most are covered by insurance, Medicaid, or school funding. Out-of-pocket costs are often minimal or zero.</p>
+          </div>
+
+          <div class="info-box" style="padding: 20px 28px; border-left: 4px solid var(--blue);">
+            <h3 style="font-size: 18px; color: var(--blue); margin-bottom: 8px;">How long does it take to learn AAC?</h3>
+            <p style="font-size: 15px; color: var(--text-medium); margin: 0; line-height: 1.6;">Learning is ongoing, just like spoken language. Many users show meaningful progress within months, but consistent modeling from communication partners is key.</p>
+          </div>
+
+          <div class="info-box" style="padding: 20px 28px; border-left: 4px solid var(--peach);">
+            <h3 style="font-size: 18px; color: var(--peach); margin-bottom: 8px;">What if they break or lose the device?</h3>
+            <p style="font-size: 15px; color: var(--text-medium); margin: 0; line-height: 1.6;">Most manufacturers offer warranties and repair services. We always recommend having backup communication strategies (low-tech boards, Partner-Assisted Scanning).</p>
+          </div>
+
+          <div class="info-box" style="padding: 20px 28px; border-left: 4px solid var(--yellow-dark);">
+            <h3 style="font-size: 18px; color: var(--yellow-dark); margin-bottom: 8px;">Can adults benefit from AAC?</h3>
+            <p style="font-size: 15px; color: var(--text-medium); margin: 0; line-height: 1.6;">Absolutely! AAC helps people of all ages with acquired conditions (stroke, ALS, Parkinson's) as well as lifelong communication differences.</p>
+          </div>
+
+        </div>
+
+        <div class="key-fact" style="margin-top: 32px; background: linear-gradient(135deg, var(--green) 0%, var(--green-dark) 100%); max-width: 600px; margin-left: auto; margin-right: auto;">
+          <div class="key-fact-title">Have More Questions?</div>
+          <div class="key-fact-content">Contact me anytime: 567-304-3306</div>
         </div>
       </div>
     </div>
@@ -2492,10 +2777,10 @@
         <div class="info-box info-box-green" style="max-width: 700px; margin: 0 auto;">
           <h3>Recommended Resources</h3>
           <ul style="margin-top: 12px;">
-            <li><strong>PrAACtical AAC</strong> — praacticalaac.org</li>
-            <li><strong>AssistiveWare Learn AAC</strong> — learn.assistiveware.com</li>
-            <li><strong>Communication Community</strong> — communicationcommunity.com</li>
-            <li><strong>ASHA AAC Resources</strong> — asha.org/practice-portal/aac</li>
+            <li><strong>PrAACtical AAC</strong> — <a href="https://praacticalaac.org" target="_blank" style="color: var(--green); text-decoration: underline;">praacticalaac.org</a></li>
+            <li><strong>AssistiveWare Learn AAC</strong> — <a href="https://learn.assistiveware.com" target="_blank" style="color: var(--green); text-decoration: underline;">learn.assistiveware.com</a></li>
+            <li><strong>Communication Community</strong> — <a href="https://communicationcommunity.com" target="_blank" style="color: var(--green); text-decoration: underline;">communicationcommunity.com</a></li>
+            <li><strong>ASHA AAC Resources</strong> — <a href="https://www.asha.org/practice-portal/clinical-topics/augmentative-and-alternative-communication/" target="_blank" style="color: var(--green); text-decoration: underline;">asha.org/practice-portal/aac</a></li>
           </ul>
         </div>
 
@@ -2512,7 +2797,7 @@
   <div class="slide-controls">
     <button class="nav-button" id="prevBtn" onclick="changeSlide(-1)">◀</button>
     <div class="slide-counter">
-      <span id="currentSlide">1</span> / <span id="totalSlides">20</span>
+      <span id="currentSlide">1</span> / <span id="totalSlides">30</span>
     </div>
     <button class="nav-button" id="nextBtn" onclick="changeSlide(1)">▶</button>
   </div>
@@ -2524,6 +2809,22 @@
     const totalSlides = slides.length;
     const helpText = document.getElementById('helpText');
     const progressBar = document.getElementById('progressBar');
+    const helpButton = document.getElementById('helpButton');
+    const helpPanel = document.getElementById('helpPanel');
+
+    // Help panel toggle
+    function toggleHelpPanel() {
+      helpPanel.classList.toggle('show');
+    }
+
+    helpButton.addEventListener('click', toggleHelpPanel);
+
+    // Close help panel when clicking outside
+    document.addEventListener('click', (e) => {
+      if (!helpButton.contains(e.target) && !helpPanel.contains(e.target)) {
+        helpPanel.classList.remove('show');
+      }
+    });
 
     // Show help text on load
     setTimeout(() => {
@@ -2603,6 +2904,9 @@
         e.preventDefault();
         currentSlideIndex = totalSlides;
         changeSlide(-1);
+      } else if (e.key === '?' || e.key === '/') {
+        e.preventDefault();
+        toggleHelpPanel();
       }
     });
 
