@@ -2070,6 +2070,12 @@
             </div>
             <div style="display: flex; align-items: center; gap: 12px; background: var(--bg-off-white); padding: 12px 20px; border-radius: 30px;">
               <div style="width: 36px; height: 36px; background: var(--peach); border-radius: 50%; display: flex; align-items: center; justify-content: center;">
+                <span style="color: white; font-weight: 600;">N</span>
+              </div>
+              <span style="font-weight: 500; color: var(--text-dark);">Nora</span>
+            </div>
+            <div style="display: flex; align-items: center; gap: 12px; background: var(--bg-off-white); padding: 12px 20px; border-radius: 30px;">
+              <div style="width: 36px; height: 36px; background: var(--peach); border-radius: 50%; display: flex; align-items: center; justify-content: center;">
                 <span style="color: white; font-weight: 600;">T</span>
               </div>
               <span style="font-weight: 500; color: var(--text-dark);">Tom</span>
@@ -2250,8 +2256,8 @@
 
     <div class="slide">
       <div class="slide-content">
-        <h2 class="text-center gradient-text" style="font-size: clamp(28px, 4.5vw, 42px); margin-bottom: 12px;">ALS & Degenerative Diseases</h2>
-        <p style="font-size: 18px; color: var(--text-medium); margin-bottom: 28px; text-align: center;">Communication support when speech and movement are affected</p>
+        <h2 class="text-center gradient-text" style="font-size: clamp(28px, 4.5vw, 42px); margin-bottom: 12px;">Who Benefits from AAC?</h2>
+        <p style="font-size: 18px; color: var(--text-medium); margin-bottom: 28px; text-align: center;">AAC supports people across many different diagnoses and conditions</p>
 
         <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; max-width: 950px; margin: 0 auto;">
           <div class="info-box" style="padding: 20px 24px; border-left: 4px solid var(--blue);">
@@ -2340,13 +2346,14 @@
       <div class="slide-content" style="display: flex; flex-direction: column; align-items: center; justify-content: center;">
         <h2 class="text-center gradient-text" style="font-size: clamp(32px, 5vw, 48px); margin-bottom: 40px;">What do you think this AAC User is saying?</h2>
         <div style="max-width: 500px; border-radius: 16px; overflow: hidden; box-shadow: var(--shadow-card);">
-          <img src="nora.jpg" alt="AAC User" style="width: 100%; height: auto; display: block;">
+          <img src="nora.jpg" alt="Nora" style="width: 100%; height: auto; display: block;">
         </div>
       </div>
     </div>
 
     <!-- Nora Video 1 -->
     <div class="slide video-slide" style="padding: 0; overflow: hidden; flex-direction: column;">
+      <div class="aac-user-badge peach">Nora</div>
       <div class="video-container" style="flex: 1; display: flex; align-items: center; justify-content: center; padding: 40px; box-sizing: border-box; height: 100%;">
         <video class="plyr-video" playsinline controls>
           <source src="nora1.mp4" type="video/mp4">
@@ -2357,6 +2364,7 @@
 
     <!-- Nora Video 2 -->
     <div class="slide video-slide" style="padding: 0; overflow: hidden; flex-direction: column;">
+      <div class="aac-user-badge peach">Nora</div>
       <div class="video-container" style="flex: 1; display: flex; align-items: center; justify-content: center; padding: 40px; box-sizing: border-box; height: 100%;">
         <video class="plyr-video" playsinline controls>
           <source src="nora2.mp4" type="video/mp4">
@@ -3388,7 +3396,7 @@
     <div class="slide-controls">
     <button class="nav-button" id="prevBtn" onclick="changeSlide(-1)">◀</button>
     <div class="slide-counter">
-      <span id="currentSlide">1</span> / <span id="totalSlides">43</span>
+      <span id="currentSlide">1</span> / <span id="totalSlides">46</span>
     </div>
     <button class="nav-button" id="nextBtn" onclick="changeSlide(1)">▶</button>
   </div>
