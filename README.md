@@ -24,7 +24,7 @@ Findlay, Ohio
 
 ## View the Presentation
 
-Visit: [GitHub Pages URL will go here once enabled]
+Visit: [https://rjpenny16.github.io/AAC-Presentation/](https://rjpenny16.github.io/AAC-Presentation/)
 
 ## Key Principles
 
