@@ -119,6 +119,46 @@
       background: linear-gradient(135deg, var(--peach) 0%, #D4856A 100%);
     }
 
+    /* Nameplate image: pre-made speech bubble with name (tucker.png, steven.png, etc.) */
+    .nameplate-img {
+      display: block;
+      object-fit: contain;
+      z-index: 10;
+      max-width: 220px;
+      max-height: 100px;
+      width: auto;
+      height: auto;
+    }
+    /* Video slide: reserved header so nameplate never covers the video */
+    .video-slide-header {
+      display: flex;
+      justify-content: flex-end;
+      align-items: center;
+      min-height: 88px;
+      flex-shrink: 0;
+      padding: 12px 24px;
+    }
+    .video-slide-header .nameplate-img {
+      position: static;
+    }
+    /* Fallback if nameplate is not in a header (e.g. old markup) */
+    .video-slide .nameplate-img {
+      position: absolute;
+      top: 20px;
+      right: 20px;
+      left: auto;
+    }
+    /* Standalone (e.g. Meet Tom slide): top-right, modest size so it doesn't dominate */
+    .nameplate-img.nameplate-standalone {
+      position: absolute;
+      top: 20px;
+      right: 20px;
+      left: auto;
+      margin: 0;
+      max-width: 200px;
+      max-height: 90px;
+    }
+
     /* Video slide styling */
     .video-slide .video-container {
       overflow: visible;
@@ -133,7 +173,8 @@
       width: auto;
       height: auto;
       max-width: 90%;
-      max-height: 85%;
+      max-height: 100%;
+      margin: 0 auto;
     }
 
     .video-slide .video-container .plyr--video {
@@ -148,20 +189,25 @@
       position: relative !important;
       overflow: hidden;
       border-radius: 16px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
     }
 
     .video-slide .video-container .plyr__video-embed,
     .video-slide .video-container video {
       width: auto !important;
       height: auto !important;
-      max-width: 85vw;
-      max-height: 70vh;
+      max-width: 85%;
+      max-height: 100%;
       object-fit: contain !important;
       position: relative !important;
       transform: none !important;
       top: auto !important;
       left: auto !important;
       border-radius: 16px;
+      margin: 0 auto;
+      display: block;
     }
 
     /* Ensure videos only appear on the active slide */
@@ -311,6 +357,7 @@
       display: none;
       overflow-y: auto;
       padding: 72px 56px 96px;
+      background: linear-gradient(180deg, var(--bg-white) 0%, var(--green-pale) 100%);
     }
 
     .slide.active {
@@ -610,6 +657,15 @@
       animation-delay: 0.3s;
     }
 
+    /* Prevent auto-animation for step-through items - they reveal on click */
+    .slide.step-through .info-box.step-item {
+      animation: none;
+    }
+
+    .slide.step-through .access-card.step-item {
+      animation: none;
+    }
+
     .slide.active .highlight-box {
       opacity: 0;
       animation: fadeInUp 0.6s ease forwards;
@@ -716,7 +772,7 @@
     }
 
     .slide.active .animated-underline::after {
-      width: 80px;
+      width: 100%;
     }
 
     /* Icon pulse effect */
@@ -738,73 +794,124 @@
       animation: ripple 2s infinite;
     }
 
-    /* Hero Slide */
+    /* Hero Slide - Refined Editorial Style */
     .hero-slide {
-      background: linear-gradient(135deg, #4A9B5F 0%, var(--green) 25%, var(--green-soft) 50%, var(--blue) 75%, var(--blue-soft) 100%);
+      background: linear-gradient(155deg, #1E4D2B 0%, #2B6A40 25%, #3D8256 50%, #4A9362 75%, #3A7B6A 100%);
       background-size: 400% 400%;
-      animation: gradientShift 15s ease infinite;
+      animation: gradientShift 25s ease infinite;
       color: white;
       text-align: center;
       position: relative;
       overflow: hidden;
     }
 
+    /* Subtle noise texture for depth */
     .hero-slide::before {
       content: '';
       position: absolute;
-      top: -50%;
-      right: -10%;
-      width: 600px;
-      height: 600px;
-      background: radial-gradient(circle, rgba(255,255,255,0.15) 0%, transparent 70%);
-      border-radius: 50%;
-      animation: float 20s ease-in-out infinite;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 400 400' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+      opacity: 0.03;
+      pointer-events: none;
+      mix-blend-mode: overlay;
     }
 
+    /* Dramatic diagonal light beam */
     .hero-slide::after {
       content: '';
       position: absolute;
-      bottom: -30%;
-      left: -5%;
-      width: 500px;
-      height: 500px;
-      background: radial-gradient(circle, rgba(255,255,255,0.12) 0%, transparent 70%);
-      border-radius: 50%;
-      animation: float 15s ease-in-out infinite reverse;
-    }
-
-    /* Additional hero decorations */
-    .hero-orb {
-      position: absolute;
-      border-radius: 50%;
+      top: -80%;
+      left: 30%;
+      width: 100%;
+      height: 300%;
+      background: linear-gradient(90deg, 
+        transparent 0%, 
+        rgba(255,255,255,0.015) 40%, 
+        rgba(255,255,255,0.05) 50%, 
+        rgba(255,255,255,0.015) 60%, 
+        transparent 100%);
+      transform: rotate(-25deg);
+      animation: lightPulse 10s ease-in-out infinite;
       pointer-events: none;
     }
 
+    @keyframes lightPulse {
+      0%, 100% { opacity: 0.8; }
+      50% { opacity: 1; }
+    }
+
+    /* Geometric ring decorations */
+    .hero-orb {
+      position: absolute;
+      pointer-events: none;
+      opacity: 0;
+      animation: fadeIn 1.5s ease 0.5s forwards;
+    }
+
     .hero-orb-1 {
-      width: 200px;
-      height: 200px;
-      background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, transparent 70%);
-      top: 20%;
-      left: 10%;
-      animation: floatSlow 18s ease-in-out infinite;
+      width: 550px;
+      height: 550px;
+      border: 1px solid rgba(255,255,255,0.07);
+      border-radius: 50%;
+      top: -18%;
+      left: -10%;
+      animation: fadeIn 1.5s ease 0.5s forwards, rotateRing 90s linear infinite;
+    }
+
+    .hero-orb-1::before {
+      content: '';
+      position: absolute;
+      inset: 60px;
+      border: 1px solid rgba(255,255,255,0.05);
+      border-radius: 50%;
+    }
+
+    .hero-orb-1::after {
+      content: '';
+      position: absolute;
+      inset: 120px;
+      border: 1px dashed rgba(255,255,255,0.03);
+      border-radius: 50%;
     }
 
     .hero-orb-2 {
-      width: 150px;
-      height: 150px;
-      background: radial-gradient(circle, rgba(255,255,255,0.08) 0%, transparent 70%);
-      bottom: 30%;
-      right: 15%;
-      animation: floatSlow 22s ease-in-out infinite reverse;
+      width: 400px;
+      height: 400px;
+      border: 1px solid rgba(255,255,255,0.06);
+      border-radius: 50%;
+      bottom: -10%;
+      right: -6%;
+      animation: fadeIn 1.5s ease 0.7s forwards, rotateRing 70s linear infinite reverse;
+    }
+
+    .hero-orb-2::before {
+      content: '';
+      position: absolute;
+      inset: 50px;
+      border: 1px solid rgba(255,255,255,0.04);
+      border-radius: 50%;
     }
 
     .hero-orb-3 {
       width: 80px;
       height: 80px;
-      background: radial-gradient(circle, rgba(255,255,255,0.12) 0%, transparent 70%);
-      top: 60%;
-      left: 20%;
-      animation: floatSlow 12s ease-in-out infinite;
+      background: linear-gradient(135deg, rgba(255,255,255,0.14) 0%, rgba(255,255,255,0.05) 100%);
+      border-radius: 18px;
+      top: 20%;
+      right: 10%;
+      transform: rotate(45deg);
+      animation: fadeIn 1.5s ease 0.9s forwards, floatDiamond 10s ease-in-out infinite;
+      box-shadow: 0 10px 40px rgba(0,0,0,0.12);
+    }
+
+    @keyframes rotateRing {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    @keyframes floatDiamond {
+      0%, 100% { transform: rotate(45deg) translate(0, 0); opacity: 0.7; }
+      50% { transform: rotate(45deg) translate(8px, -12px); opacity: 1; }
     }
 
     @keyframes float {
@@ -824,22 +931,25 @@
 
     .hero-slide h1 {
       color: white;
-      font-size: clamp(40px, 6vw, 64px);
+      font-size: clamp(44px, 7vw, 76px);
       margin-bottom: 20px;
-      text-shadow: 0 2px 12px rgba(0,0,0,0.15);
+      text-shadow: 0 4px 24px rgba(0,0,0,0.2);
+      letter-spacing: -1px;
     }
 
     .hero-slide .subtitle {
-      font-size: clamp(26px, 3.5vw, 36px);
+      font-size: clamp(24px, 3vw, 32px);
       margin-bottom: 24px;
-      font-weight: 600;
-      opacity: 0.98;
-      background: rgba(255,255,255,0.1);
-      padding: 12px 32px;
-      border-radius: 50px;
+      font-weight: 500;
+      color: rgba(255,255,255,0.95);
+      background: linear-gradient(135deg, rgba(255,255,255,0.15) 0%, rgba(255,255,255,0.08) 100%);
+      padding: 14px 40px;
+      border-radius: 60px;
       display: inline-block;
-      backdrop-filter: blur(10px);
-      -webkit-backdrop-filter: blur(10px);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(255,255,255,0.15);
+      box-shadow: 0 4px 24px rgba(0,0,0,0.1);
     }
 
     .hero-slide p {
@@ -857,6 +967,117 @@
       display: inline-block;
       opacity: 0.95;
       font-weight: 500;
+    }
+
+    /* Presenter Slide - Editorial Profile Style */
+    .presenter-slide {
+      background: linear-gradient(165deg, #FDFCFA 0%, #F7F5F2 50%, #F2F0ED 100%);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .presenter-slide::before {
+      content: '';
+      position: absolute;
+      top: -20%;
+      left: -10%;
+      width: 70%;
+      height: 70%;
+      background: radial-gradient(ellipse, rgba(107, 188, 110, 0.08) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .presenter-slide::after {
+      content: '';
+      position: absolute;
+      bottom: -20%;
+      right: -10%;
+      width: 60%;
+      height: 60%;
+      background: radial-gradient(ellipse, rgba(126, 188, 231, 0.06) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    /* Photo frame with artistic layered borders */
+    .presenter-photo-wrap {
+      position: relative;
+      display: inline-block;
+    }
+
+    .presenter-photo-wrap::before {
+      content: '';
+      position: absolute;
+      inset: -12px;
+      background: linear-gradient(135deg, var(--green-soft) 0%, var(--blue-soft) 100%);
+      border-radius: 32px;
+      opacity: 0.25;
+      transform: rotate(-4deg);
+      z-index: 0;
+    }
+
+    .presenter-photo-wrap::after {
+      content: '';
+      position: absolute;
+      inset: -6px;
+      background: linear-gradient(45deg, var(--peach-soft) 0%, var(--yellow) 100%);
+      border-radius: 28px;
+      opacity: 0.3;
+      transform: rotate(3deg);
+      z-index: 0;
+    }
+
+    .presenter-photo-inner {
+      position: relative;
+      z-index: 1;
+      border-radius: 24px;
+      overflow: hidden;
+      box-shadow: 0 25px 80px rgba(0,0,0,0.15), 0 10px 30px rgba(0,0,0,0.1);
+    }
+
+    /* Contact card with gradient top border */
+    .presenter-contact-card {
+      background: white;
+      border-radius: 20px;
+      padding: 0;
+      box-shadow: 0 8px 40px rgba(0,0,0,0.06), 0 2px 8px rgba(0,0,0,0.04);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .presenter-contact-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 4px;
+      background: linear-gradient(90deg, var(--green) 0%, var(--blue) 50%, var(--peach) 100%);
+    }
+
+    .presenter-contact-inner {
+      padding: 24px 32px;
+    }
+
+    /* Elegant disclaimer box */
+    .presenter-disclaimer {
+      background: linear-gradient(135deg, rgba(255,255,255,0.9) 0%, rgba(255,255,255,0.7) 100%);
+      border-radius: 20px;
+      padding: 32px 40px;
+      box-shadow: 0 4px 24px rgba(0,0,0,0.04);
+      border: 1px solid rgba(107, 188, 110, 0.12);
+      position: relative;
+      backdrop-filter: blur(8px);
+    }
+
+    .presenter-disclaimer::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 20%;
+      bottom: 20%;
+      width: 4px;
+      background: linear-gradient(180deg, var(--peach) 0%, var(--green) 100%);
+      border-radius: 4px;
     }
 
     /* Quote Slide */
@@ -904,6 +1125,32 @@
       max-width: 750px;
       margin: 0 auto;
       line-height: 1.6;
+    }
+
+    /* EDAV Slide - Navy Blue Theme */
+    .edav-slide {
+      text-align: center;
+      background: linear-gradient(135deg, #F8FAFC 0%, #EEF2F7 50%, #E8EDF4 100%);
+    }
+
+    .edav-image-container {
+      background: #FFFFFF;
+      padding: 24px;
+      border-radius: 20px;
+      box-shadow: 
+        0 4px 20px rgba(44, 62, 92, 0.12),
+        0 8px 40px rgba(44, 62, 92, 0.08);
+      max-width: 700px;
+      width: 90%;
+    }
+
+    .edav-slide p {
+      font-size: 22px;
+      color: #2C3E5C;
+      max-width: 750px;
+      margin: 32px auto 0;
+      line-height: 1.7;
+      font-style: italic;
     }
 
     .divider {
@@ -1621,7 +1868,7 @@
     /* Contact Slide */
     .contact-slide {
       text-align: center;
-      background: var(--bg-white);
+      background: linear-gradient(180deg, var(--bg-white) 0%, var(--green-pale) 100%);
     }
 
     .contact-slide .logo {
@@ -2020,19 +2267,125 @@
 
     <!-- Slide 1: Hero -->
     <div class="slide hero-slide active">
-      <!-- Decorative orbs -->
+      <!-- Geometric decorations -->
       <div class="hero-orb hero-orb-1"></div>
       <div class="hero-orb hero-orb-2"></div>
       <div class="hero-orb hero-orb-3"></div>
-      <div class="slide-content">
-        <h1 style="text-shadow: 0 4px 20px rgba(0,0,0,0.2);">Speech Generating Devices</h1>
-        <p class="subtitle shimmer-border">Empowering Communication</p>
-        <p style="font-size: 22px; opacity: 0.95;">Education and Implementation for Professionals and Families</p>
-        <p class="presenter" style="background: rgba(255,255,255,0.1); padding: 20px 40px; border-radius: 16px; backdrop-filter: blur(10px);">Ryan Penny M.A., CCC-SLP<br><span style="opacity: 0.9;">myVoice LLC, Findlay, Ohio</span></p>
+      
+      <!-- Additional floating accents -->
+      <div style="position: absolute; bottom: 18%; left: 8%; width: 40px; height: 40px; border: 2px solid rgba(255,255,255,0.08); border-radius: 8px; transform: rotate(15deg); animation: floatDiamond 12s ease-in-out infinite reverse;"></div>
+      <div style="position: absolute; top: 12%; right: 6%; width: 24px; height: 24px; background: rgba(255,255,255,0.06); border-radius: 50%; animation: pulse 4s ease-in-out infinite;"></div>
+      
+      
+      <div class="slide-content" style="padding-top: 20px;">
+        <!-- Tagline with refined typography -->
+        <p style="font-size: 15px; text-transform: uppercase; letter-spacing: 7px; opacity: 0.75; margin-bottom: 24px; font-weight: 600; font-family: 'Source Sans 3', sans-serif; animation: fadeInUp 0.8s ease 0.2s both;">Empowering Every Voice</p>
+        
+        <!-- Main title with dramatic sizing -->
+        <h1 style="text-shadow: 0 6px 40px rgba(0,0,0,0.25); font-size: clamp(52px, 8.5vw, 90px); line-height: 1.02; margin-bottom: 32px; font-weight: 700; letter-spacing: -2.5px; animation: fadeInUp 0.8s ease 0.4s both;">
+          Speech Generating<br>
+          <span style="background: linear-gradient(90deg, rgba(255,255,255,1) 0%, rgba(255,255,255,0.85) 100%); -webkit-background-clip: text; background-clip: text;">Devices</span>
+        </h1>
+        
+        <!-- Subtitle pill with enhanced styling -->
+        <p class="subtitle shimmer-border" style="font-size: clamp(21px, 2.8vw, 28px); margin-bottom: 28px; font-weight: 500; letter-spacing: 0.5px; animation: fadeInUp 0.8s ease 0.6s both;">From Assessment to Implementation</p>
+        
+        <!-- Description with better spacing -->
+        <p style="font-size: 20px; opacity: 0.9; max-width: 620px; margin: 0 auto 48px; line-height: 1.75; font-weight: 400; animation: fadeInUp 0.8s ease 0.8s both;">A practical guide for professionals and families supporting AAC users</p>
+        
+        <!-- Presenter card with refined glass effect -->
+        <div style="background: linear-gradient(135deg, rgba(255,255,255,0.16) 0%, rgba(255,255,255,0.08) 100%); padding: 32px 56px; border-radius: 28px; backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); border: 1px solid rgba(255,255,255,0.2); box-shadow: 0 12px 40px rgba(0,0,0,0.15), inset 0 1px 0 rgba(255,255,255,0.15); animation: fadeInUp 0.8s ease 1s both;">
+          <p style="font-size: 26px; font-weight: 600; margin: 0 0 10px; letter-spacing: 0.4px;">Ryan Penny <span style="font-weight: 400; opacity: 0.88; font-size: 21px; margin-left: 4px;">M.A., CCC-SLP</span></p>
+          <p style="font-size: 16px; opacity: 0.78; margin: 0; letter-spacing: 1.5px; text-transform: uppercase; font-weight: 500;">myVoice Speech Therapy · Findlay, Ohio</p>
+        </div>
       </div>
     </div>
 
-    <!-- Slide 2: Nothing About Us Without Us -->
+    <!-- Slide 2: About the Presenter -->
+    <div class="slide presenter-slide">
+      <div class="slide-content" style="display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 48px;">
+        
+        <!-- Small decorative elements -->
+        <div style="position: absolute; top: 60px; left: 60px; width: 80px; height: 80px; border: 2px solid var(--green-soft); border-radius: 50%; opacity: 0.2;"></div>
+        <div style="position: absolute; top: 80px; left: 80px; width: 40px; height: 40px; border: 2px solid var(--blue-soft); border-radius: 50%; opacity: 0.15;"></div>
+        <div style="position: absolute; bottom: 80px; right: 80px; width: 60px; height: 60px; border: 2px solid var(--peach-soft); border-radius: 12px; transform: rotate(15deg); opacity: 0.2;"></div>
+        
+        <div style="display: flex; align-items: center; gap: 72px; max-width: 1100px; margin: 0 auto; position: relative; z-index: 1;">
+          
+          <!-- Photo with artistic frame -->
+          <div style="flex-shrink: 0;">
+            <div class="presenter-photo-wrap">
+              <div class="presenter-photo-inner" style="width: 300px; height: 300px;">
+                <img src="ryan.png" alt="Ryan Penny" style="width: 100%; height: 100%; object-fit: cover; display: block;">
+              </div>
+            </div>
+          </div>
+          
+          <!-- Info section -->
+          <div style="flex: 1;">
+            <!-- Name with logo to the right -->
+            <div style="margin-bottom: 28px;">
+              <div style="display: flex; align-items: center; gap: 24px; margin-bottom: 6px;">
+                <h2 style="font-size: 48px; font-weight: 700; color: var(--text-dark); margin: 0; font-family: 'Libre Baskerville', serif; letter-spacing: -0.5px;">Ryan Penny</h2>
+                <img src="logo_full.png" alt="myVoice Logo" style="max-height: 60px; width: auto;">
+              </div>
+              <p style="font-size: 22px; color: var(--green-dark); font-weight: 600; margin: 0; display: inline-flex; align-items: center; gap: 12px;">
+                <span style="width: 40px; height: 2px; background: linear-gradient(90deg, var(--green) 0%, transparent 100%);"></span>
+                M.A., CCC-SLP
+              </p>
+            </div>
+            
+            <!-- Role & Location -->
+            <div style="margin-bottom: 32px;">
+              <div style="display: flex; align-items: center; gap: 14px; margin-bottom: 12px;">
+                <div style="width: 10px; height: 10px; background: linear-gradient(135deg, var(--green) 0%, var(--green-dark) 100%); border-radius: 50%; box-shadow: 0 2px 8px rgba(107,188,110,0.3);"></div>
+                <p style="font-size: 20px; color: var(--text-dark); margin: 0; font-weight: 500;">Owner, <span style="color: var(--green-dark);">myVoice Speech Therapy</span></p>
+              </div>
+              <div style="display: flex; align-items: center; gap: 14px;">
+                <div style="width: 10px; height: 10px; background: linear-gradient(135deg, var(--blue) 0%, var(--blue-dark) 100%); border-radius: 50%; box-shadow: 0 2px 8px rgba(126,188,231,0.3);"></div>
+                <p style="font-size: 20px; color: var(--text-medium); margin: 0;">Findlay, Ohio</p>
+              </div>
+            </div>
+            
+            <!-- Contact Card -->
+            <div class="presenter-contact-card">
+              <div class="presenter-contact-inner">
+                <div style="display: flex; flex-wrap: wrap; gap: 28px; font-size: 15px; color: var(--text-medium);">
+                  <div style="display: flex; align-items: center; gap: 10px;">
+                    <div style="width: 32px; height: 32px; background: var(--green-pale); border-radius: 8px; display: flex; align-items: center; justify-content: center;">
+                      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--green-dark)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
+                    </div>
+                    <span style="font-weight: 500;">ryan@myvoicespeechtherapy.com</span>
+                  </div>
+                  <div style="display: flex; align-items: center; gap: 10px;">
+                    <div style="width: 32px; height: 32px; background: var(--blue-pale); border-radius: 8px; display: flex; align-items: center; justify-content: center;">
+                      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--blue-dark)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
+                    </div>
+                    <span style="font-weight: 500;">567-304-3306</span>
+                  </div>
+                  <div style="display: flex; align-items: center; gap: 10px;">
+                    <div style="width: 32px; height: 32px; background: var(--peach-pale); border-radius: 8px; display: flex; align-items: center; justify-content: center;">
+                      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--peach-dark)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><line x1="2" y1="12" x2="22" y2="12"></line><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path></svg>
+                    </div>
+                    <span style="font-weight: 500;">www.myvoicespeechtherapy.com</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        
+        <!-- Disclaimer with elegant styling -->
+        <div class="presenter-disclaimer" style="max-width: 920px; margin-top: 48px;">
+          <p style="font-size: 16px; color: var(--text-medium); margin: 0; line-height: 1.8; padding-left: 20px;">
+            <strong style="color: var(--text-dark); font-weight: 600;">Disclosure:</strong> During this presentation, I may discuss various companies and products. I am <strong style="color: var(--green-dark);">not paid</strong> to promote any of these products. This presentation is sponsored by the <strong style="color: var(--text-dark);">Wood County Board of Developmental Disabilities</strong>.
+          </p>
+        </div>
+        
+      </div>
+    </div>
+
+    <!-- Slide 3: Nothing About Us Without Us -->
     <div class="slide">
       <div class="slide-content" style="display: flex; flex-direction: column; align-items: center; justify-content: center;">
 
@@ -2080,12 +2433,12 @@
       </div>
     </div>
 
-    <!-- Slide 3: Tucker's Video -->
+    <!-- Slide 4: Tucker's Video -->
     <div class="slide video-slide" style="padding: 0; overflow: hidden; flex-direction: column;">
-      <div class="aac-user-badge green">Tucker</div>
-
-      <!-- Video Container -->
-      <div class="video-container" style="flex: 1; display: flex; align-items: center; justify-content: center; padding: 40px; box-sizing: border-box; height: 100%;">
+      <div class="video-slide-header" style="min-height: 80px; padding: 12px 24px;">
+        <img src="tucker.png" alt="Tucker" class="nameplate-img" style="max-height: 90px;">
+      </div>
+      <div class="video-container" style="flex: 1; display: flex; align-items: center; justify-content: center; padding: 16px 24px; box-sizing: border-box; min-height: 0;">
         <video class="plyr-video" playsinline controls>
           <source src="tucker.mp4" type="video/mp4">
           Your browser does not support the video tag.
@@ -2093,25 +2446,33 @@
       </div>
     </div>
 
-    <!-- Slide 4: Steven's Video -->
-    <div class="slide video-slide" style="padding: 0; overflow: hidden; flex-direction: column;">
-      <div class="aac-user-badge blue">Steven</div>
+    <!-- Slide 5: Control Bionics NeuroNode Trilogy -->
+    <div class="slide">
+      <div class="slide-content" style="display: flex; flex-direction: column; align-items: center; justify-content: center;">
+        <img src="cb.png" alt="Control Bionics NeuroNode Trilogy" style="max-width: 70%; max-height: 60vh; object-fit: contain; margin-bottom: 32px; border-radius: 16px; box-shadow: var(--shadow-card);">
+        <h2 class="gradient-text" style="font-size: clamp(28px, 4vw, 42px); text-align: center;">Control Bionics NeuroNode Trilogy</h2>
+      </div>
+    </div>
 
-      <!-- Video Container -->
-      <div class="video-container" style="flex: 1; display: flex; align-items: center; justify-content: center; padding: 40px; box-sizing: border-box; height: 100%;">
+    <!-- Slide 6: Steven's Video -->
+    <div class="slide video-slide" style="padding: 0; overflow: hidden; flex-direction: column;">
+      <div class="video-slide-header">
+        <img src="steven.png" alt="Steven" class="nameplate-img">
+      </div>
+      <div class="video-container" style="flex: 1; display: flex; align-items: center; justify-content: center; padding: 40px; box-sizing: border-box; min-height: 0;">
         <video class="plyr-video" playsinline controls>
-          <source src="steven.mov" type="video/mp4">
+          <source src="steven.mp4" type="video/mp4">
           Your browser does not support the video tag.
         </video>
       </div>
     </div>
 
-    <!-- Slide 5: James's Video -->
+    <!-- Slide 6: James's Video -->
     <div class="slide video-slide" style="padding: 0; overflow: hidden; flex-direction: column;">
-      <div class="aac-user-badge yellow">James</div>
-
-      <!-- Video Container -->
-      <div class="video-container" style="flex: 1; display: flex; align-items: center; justify-content: center; padding: 40px; box-sizing: border-box; height: 100%;">
+      <div class="video-slide-header">
+        <img src="james.png" alt="James" class="nameplate-img">
+      </div>
+      <div class="video-container" style="flex: 1; display: flex; align-items: center; justify-content: center; padding: 40px; box-sizing: border-box; min-height: 0;">
         <video class="plyr-video" playsinline controls>
           <source src="james.mp4" type="video/mp4">
           Your browser does not support the video tag.
@@ -2119,34 +2480,64 @@
       </div>
     </div>
 
-    <!-- Slide 6: Meet Tom -->
+    <!-- Slide 7: Meet Tom -->
     <div class="slide">
-      <div class="slide-content" style="display: flex; align-items: center; justify-content: center; min-height: 70vh;">
-        <div style="display: flex; align-items: center; gap: 60px; max-width: 950px; margin: 0 auto;">
+      <div class="slide-content" style="display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: 70vh; position: relative;">
+        
+        <!-- Decorative background elements -->
+        <div style="position: absolute; top: -40px; left: -40px; width: 200px; height: 200px; background: radial-gradient(circle, var(--peach-pale) 0%, transparent 70%); border-radius: 50%; opacity: 0.8; pointer-events: none;"></div>
+        <div style="position: absolute; bottom: -60px; right: -60px; width: 300px; height: 300px; background: radial-gradient(circle, var(--green-pale) 0%, transparent 70%); border-radius: 50%; opacity: 0.7; pointer-events: none;"></div>
 
-          <!-- Tom's Photo -->
-          <div style="flex-shrink: 0; position: relative;">
-            <div style="width: 300px; height: 300px; border-radius: 24px; overflow: hidden; box-shadow: 0 20px 60px rgba(0,0,0,0.15); border: 3px solid var(--peach);">
-              <img src="tom.jpg" alt="Tom" style="width: 100%; height: 100%; object-fit: cover;">
-            </div>
-            <div style="position: absolute; bottom: -12px; left: 50%; transform: translateX(-50%); background: linear-gradient(135deg, var(--peach) 0%, var(--peach-dark) 100%); padding: 10px 28px; border-radius: 50px; box-shadow: 0 4px 16px rgba(0,0,0,0.2);">
-              <span style="color: white; font-weight: 700; font-size: 18px;">Live Presenter</span>
-            </div>
-          </div>
+        <!-- Main card container -->
+        <div style="background: white; border-radius: 32px; box-shadow: 0 25px 80px rgba(0,0,0,0.12), 0 8px 32px rgba(249,170,120,0.15); padding: 56px 72px; max-width: 1050px; width: 95%; position: relative; overflow: visible;">
+          
+          <!-- Nameplate with Tom's name - positioned at top right of card -->
+          <img src="tom.png" alt="Tom" style="position: absolute; top: -45px; right: 24px; max-width: 180px; max-height: 80px; width: auto; height: auto; object-fit: contain; z-index: 10;">
+          
+          <!-- Accent stripe at top -->
+          <div style="position: absolute; top: 0; left: 0; right: 0; height: 6px; background: linear-gradient(90deg, var(--peach) 0%, var(--peach-soft) 50%, var(--green) 100%);"></div>
+          
+          <div style="display: flex; align-items: center; gap: 64px;">
 
-          <!-- Info Section -->
-          <div style="flex: 1;">
-            <h2 class="gradient-text" style="font-size: clamp(42px, 5vw, 56px); margin-bottom: 20px; line-height: 1.1;">Meet Tom</h2>
-            <p style="font-size: 20px; color: var(--text-medium); line-height: 1.7; margin-bottom: 28px;">
-              Tom is here with us today to share his personal journey as an AAC user.
-            </p>
-            <div style="background: linear-gradient(135deg, rgba(232, 167, 140, 0.15) 0%, rgba(232, 167, 140, 0.05) 100%); border-left: 4px solid var(--peach); padding: 20px 24px; border-radius: 0 12px 12px 0;">
-              <p style="font-size: 18px; color: var(--text-dark); margin: 0; font-weight: 500;">
-                Coming up: Tom will share his story in his own words
+            <!-- Tom's Photo with decorative ring -->
+            <div style="flex-shrink: 0; position: relative;">
+              <!-- Decorative ring -->
+              <div style="position: absolute; top: -14px; left: -14px; right: -14px; bottom: -14px; border-radius: 50%; border: 3px dashed var(--peach-soft); opacity: 0.6;"></div>
+              
+              <div style="width: 340px; height: 340px; border-radius: 50%; overflow: hidden; box-shadow: 0 20px 60px rgba(249,170,120,0.3), 0 8px 24px rgba(0,0,0,0.1); border: 5px solid white; position: relative;">
+                <img src="tom.jpg" alt="Tom" style="width: 100%; height: 100%; object-fit: cover;">
+              </div>
+              
+              <!-- Live Presenter badge -->
+              <div style="position: absolute; bottom: 12px; left: 50%; transform: translateX(-50%); background: linear-gradient(135deg, var(--peach) 0%, var(--peach-dark) 100%); padding: 14px 36px; border-radius: 50px; box-shadow: 0 8px 24px rgba(249,170,120,0.4);">
+                <span style="color: white; font-weight: 700; font-size: 17px; letter-spacing: 0.5px; text-transform: uppercase;">Live Presenter</span>
+              </div>
+            </div>
+
+            <!-- Info Section -->
+            <div style="flex: 1;">
+              <div style="display: inline-block; background: var(--peach-pale); color: var(--peach-dark); font-size: 14px; font-weight: 600; padding: 8px 20px; border-radius: 20px; margin-bottom: 20px; letter-spacing: 0.5px; text-transform: uppercase;">Special Guest</div>
+              
+              <h2 class="gradient-text" style="font-size: clamp(42px, 5vw, 60px); margin-bottom: 20px; line-height: 1.1;">Meet Tom</h2>
+              
+              <p style="font-size: 22px; color: var(--text-medium); line-height: 1.8; margin-bottom: 32px;">
+                Tom is here with us today to share his personal journey as an AAC user.
               </p>
+              
+              <!-- Highlight box with icon -->
+              <div style="background: linear-gradient(135deg, rgba(249,170,120,0.12) 0%, rgba(249,170,120,0.04) 100%); border-left: 4px solid var(--peach); padding: 24px 28px; border-radius: 0 16px 16px 0; display: flex; align-items: center; gap: 18px;">
+                <div style="width: 52px; height: 52px; background: linear-gradient(135deg, var(--peach) 0%, var(--peach-dark) 100%); border-radius: 14px; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
+                  <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+                  </svg>
+                </div>
+                <p style="font-size: 20px; color: var(--text-dark); margin: 0; font-weight: 500; line-height: 1.5;">
+                  Coming up: Tom will share his story in his own words
+                </p>
+              </div>
             </div>
-          </div>
 
+          </div>
         </div>
       </div>
     </div>
@@ -2205,46 +2596,47 @@
       </div>
     </div>
 
-    <div class="slide quote-slide">
-      <div class="slide-content">
-        <blockquote class="gradient-text" style="-webkit-text-fill-color: var(--green); font-size: clamp(36px, 6vw, 58px);">"Every person deserves a voice"</blockquote>
-        <div class="divider" style="width: 150px; height: 6px;"></div>
-        <p style="font-size: 22px; line-height: 1.7;">Communication is not a privilege to be earned—it is a fundamental human right that belongs to everyone, regardless of ability.</p>
+    <div class="slide edav-slide">
+      <div class="slide-content" style="display: flex; flex-direction: column; justify-content: center; align-items: center;">
+        <div class="edav-image-container">
+          <img src="EDAV.png" alt="Everyone Deserves a Voice" style="max-width: 650px; width: 100%; height: auto; display: block;">
+        </div>
+        <p style="font-size: 22px; line-height: 1.7; margin-top: 32px; color: #2C3E5C; max-width: 750px;">Communication is not a privilege to be earned—it is a fundamental human right that belongs to everyone, regardless of ability.</p>
       </div>
     </div>
 
-    <div class="slide quote-slide">
-      <div class="slide-content">
-        <h2>Communication Happens in Many Ways</h2>
+    <div class="slide step-through">
+      <div class="slide-content" style="display: flex; flex-direction: column; align-items: center;">
+        <h2 class="text-center animated-underline">Communication Happens in Many Ways</h2>
 
         <div class="multimodal-grid">
-          <div class="multimodal-item">
+          <div class="multimodal-item step-item">
             <svg viewBox="0 0 24 24" fill="none" stroke="var(--green)" stroke-width="2"><path d="M12 18c-4 0-7-2-9-5 2-3 5-5 9-5s7 2 9 5c-2 3-5 5-9 5z"/><circle cx="12" cy="13" r="2"/></svg>
             <span>Eye Contact</span>
           </div>
-          <div class="multimodal-item">
+          <div class="multimodal-item step-item">
             <img src="gesture.png" alt="Gestures" style="width: 48px; height: 48px; object-fit: contain;">
             <span>Gestures</span>
           </div>
-          <div class="multimodal-item">
+          <div class="multimodal-item step-item">
             <svg viewBox="0 0 24 24" fill="none" stroke="var(--peach)" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M8 14s1.5 2 4 2 4-2 4-2"/><circle cx="9" cy="10" r="1" fill="var(--peach)"/><circle cx="15" cy="10" r="1" fill="var(--peach)"/></svg>
             <span>Expressions</span>
           </div>
-          <div class="multimodal-item">
-            <svg viewBox="0 0 24 24" fill="none" stroke="var(--yellow-dark)" stroke-width="2"><path d="M12 2a3 3 0 00-3 3v7a3 3 0 006 0V5a3 3 0 00-3-3z"/><path d="M19 10v2a7 7 0 01-14 0v-2m7 9v3"/></svg>
+          <div class="multimodal-item step-item">
+            <svg viewBox="0 0 24 24" fill="none" stroke="var(--peach)" stroke-width="2"><path d="M12 2a3 3 0 00-3 3v7a3 3 0 006 0V5a3 3 0 00-3-3z"/><path d="M19 10v2a7 7 0 01-14 0v-2m7 9v3"/></svg>
             <span>Vocalizations</span>
           </div>
-          <div class="multimodal-item">
+          <div class="multimodal-item step-item">
             <svg viewBox="0 0 24 24" fill="none" stroke="var(--green)" stroke-width="2"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M12 17h.01"/></svg>
             <span>AAC Device</span>
           </div>
-          <div class="multimodal-item">
+          <div class="multimodal-item step-item">
             <img src="envmanip.png" alt="Environment Manipulation" style="width: 48px; height: 48px; object-fit: contain;">
             <span>Environment Manipulation</span>
           </div>
         </div>
 
-        <p style="font-size: 24px; font-weight: 500; color: var(--green); margin-top: 20px;">All communication is valid and valued</p>
+        <p class="step-item" style="font-size: 24px; font-weight: 500; color: var(--green); margin-top: 20px; text-align: center;">All communication is valid and valued</p>
       </div>
     </div>
 
@@ -2305,26 +2697,25 @@
     <div class="slide step-through">
       <div class="slide-content">
         <h2 class="text-center animated-underline">Myth vs. Reality</h2>
-        <p class="text-center" style="font-size: 18px; color: var(--text-medium); margin-bottom: 32px;">Addressing common misconceptions</p>
 
-        <div class="myth-reality-grid step-item">
-          <div class="myth-card">
+        <div class="myth-reality-grid">
+          <div class="myth-card step-item">
             <span class="badge myth-badge">Myth</span>
             <h3>"They need to fail at speech therapy first"</h3>
           </div>
-          <div class="reality-card">
+          <div class="reality-card step-item">
             <span class="badge reality-badge">Reality</span>
             <h3>AAC supports speech development from day one</h3>
             <p>Research shows AAC enhances all communication skills</p>
           </div>
         </div>
 
-        <div class="myth-reality-grid step-item">
-          <div class="myth-card">
+        <div class="myth-reality-grid">
+          <div class="myth-card step-item">
             <span class="badge myth-badge">Myth</span>
             <h3>"AAC will stop them from learning to speak"</h3>
           </div>
-          <div class="reality-card">
+          <div class="reality-card step-item">
             <span class="badge reality-badge">Reality</span>
             <h3>AAC actually supports speech development</h3>
             <p>It relieves pressure and provides a backup, often accelerating verbal communication</p>
@@ -2337,9 +2728,9 @@
 
     <!-- Nora Introduction Slide -->
     <div class="slide">
-      <div class="slide-content" style="display: flex; flex-direction: column; align-items: center; justify-content: center;">
-        <h2 class="text-center gradient-text" style="font-size: clamp(32px, 5vw, 48px); margin-bottom: 40px;">What do you think this AAC User is saying?</h2>
-        <div style="max-width: 500px; border-radius: 16px; overflow: hidden; box-shadow: var(--shadow-card);">
+      <div class="slide-content" style="display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 40px;">
+        <h2 class="text-center gradient-text" style="font-size: clamp(32px, 5vw, 48px); margin-bottom: 32px;">What do you think this AAC User is saying?</h2>
+        <div style="max-width: 750px; width: 90%; border-radius: 20px; overflow: hidden; box-shadow: var(--shadow-elevated);">
           <img src="nora.jpg" alt="AAC User" style="width: 100%; height: auto; display: block;">
         </div>
       </div>
@@ -2357,37 +2748,37 @@
 
     <!-- Nora Video 2 -->
     <div class="slide video-slide" style="padding: 0; overflow: hidden; flex-direction: column;">
-      <div class="video-container" style="flex: 1; display: flex; align-items: center; justify-content: center; padding: 40px; box-sizing: border-box; height: 100%;">
+      <div class="video-container" style="flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 40px; box-sizing: border-box; height: 100%; gap: 24px;">
         <video class="plyr-video" playsinline controls>
           <source src="nora2.mp4" type="video/mp4">
           Your browser does not support the video tag.
         </video>
+        <p style="font-size: 22px; font-weight: 600; color: var(--green); text-align: center; margin: 0; max-width: 700px;">All it took was one model of the correct wording on the device</p>
       </div>
     </div>
 
     <div class="slide step-through">
       <div class="slide-content">
         <h2 class="text-center">Myth vs. Reality</h2>
-        <p class="text-center" style="font-size: 18px; color: var(--text-medium); margin-bottom: 32px;">More misconceptions debunked</p>
 
-        <div class="myth-reality-grid step-item">
-          <div class="myth-card">
+        <div class="myth-reality-grid">
+          <div class="myth-card step-item">
             <span class="badge myth-badge">Myth</span>
             <h3>"AAC is only for people who will never talk"</h3>
           </div>
-          <div class="reality-card">
+          <div class="reality-card step-item">
             <span class="badge reality-badge">Reality</span>
             <h3>Many AAC users develop speech alongside device use</h3>
             <p>AAC provides communication now while supporting long-term goals</p>
           </div>
         </div>
 
-        <div class="myth-reality-grid step-item">
-          <div class="myth-card">
+        <div class="myth-reality-grid">
+          <div class="myth-card step-item">
             <span class="badge myth-badge">Myth</span>
             <h3>"Learning AAC is too overwhelming"</h3>
           </div>
-          <div class="reality-card">
+          <div class="reality-card step-item">
             <span class="badge reality-badge">Reality</span>
             <h3>Support systems exist at every step</h3>
             <ul>
@@ -2400,120 +2791,100 @@
       </div>
     </div>
 
-    <div class="slide">
-      <div class="slide-content">
-        <h2>Why Early AAC Access Matters</h2>
-        <ul class="content-list">
-          <li><span class="list-marker marker-green"></span>Reduces frustration and challenging behaviors</li>
-          <li><span class="list-marker marker-peach"></span>Supports language development at critical periods</li>
-          <li><span class="list-marker marker-blue"></span>Provides consistent communication across all environments</li>
-          <li><span class="list-marker marker-yellow"></span>Builds confidence, autonomy, and self-determination</li>
-          <li><span class="list-marker marker-green"></span><strong>Does NOT prevent speech development—may enhance it</strong></li>
-          <li><span class="list-marker marker-peach"></span>Earlier access consistently leads to better outcomes</li>
-        </ul>
+    <div class="slide step-through">
+      <div class="slide-content" style="padding: 32px 48px; max-height: 100%; overflow-y: auto;">
+        <h2 class="text-center gradient-text" style="font-size: clamp(26px, 4vw, 38px); margin-bottom: 20px;">Why Early AAC Access Matters</h2>
 
-        <div class="info-box info-box-blue">
-          <h3>The 84-Year Reality</h3>
-          <div style="display: flex; align-items: center; gap: 32px; flex-wrap: wrap; margin: 20px 0;">
-            <div style="flex: 1; min-width: 200px;">
-              <div style="text-align: center; padding: 24px; background: rgba(255,255,255,0.5); border-radius: 16px;">
-                <div style="font-size: 48px; font-weight: 700; color: var(--blue); font-family: 'Libre Baskerville', serif;">84</div>
-                <div style="font-size: 16px; color: var(--text-medium); font-weight: 600; margin-top: 8px;">YEARS</div>
-                <div style="font-size: 13px; color: var(--text-light); margin-top: 4px;">of therapy sessions needed</div>
-              </div>
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 24px; max-width: 1000px; margin: 0 auto;">
+          <!-- Left Column: Key Benefits -->
+          <div style="display: flex; flex-direction: column; gap: 12px;">
+            <div class="step-item" style="background: var(--green-pale); padding: 14px 18px; border-radius: 12px; border-left: 4px solid var(--green);">
+              <p style="margin: 0; font-size: 15px; color: var(--text-dark);"><strong style="color: var(--green);">Reduces frustration</strong> and challenging behaviors</p>
             </div>
-            <div style="flex: 2; min-width: 300px;">
-              <p>An 18-month-old has experienced approximately <strong>4,380 hours</strong> of oral language. A child receiving AAC therapy twice weekly would need <strong>84 years</strong> to reach equivalent exposure.</p>
-              <p style="margin-top: 16px; font-weight: 600; color: var(--blue);">This is why all communication partners must model throughout the day.</p>
+            <div class="step-item" style="background: var(--peach-pale); padding: 14px 18px; border-radius: 12px; border-left: 4px solid var(--peach);">
+              <p style="margin: 0; font-size: 15px; color: var(--text-dark);"><strong style="color: var(--peach);">Supports language</strong> development at critical periods</p>
+            </div>
+            <div class="step-item" style="background: var(--blue-pale); padding: 14px 18px; border-radius: 12px; border-left: 4px solid var(--blue);">
+              <p style="margin: 0; font-size: 15px; color: var(--text-dark);"><strong style="color: var(--blue);">Consistent communication</strong> across all environments</p>
+            </div>
+            <div class="step-item" style="background: var(--yellow-pale); padding: 14px 18px; border-radius: 12px; border-left: 4px solid var(--yellow-dark);">
+              <p style="margin: 0; font-size: 15px; color: var(--text-dark);"><strong style="color: var(--yellow-dark);">Builds confidence</strong>, autonomy, and self-determination</p>
+            </div>
+            <div class="step-item" style="background: linear-gradient(135deg, var(--green-pale) 0%, var(--blue-pale) 100%); padding: 14px 18px; border-radius: 12px; border-left: 4px solid var(--green);">
+              <p style="margin: 0; font-size: 15px; color: var(--text-dark);"><strong>Does NOT prevent speech</strong>—may enhance it</p>
             </div>
           </div>
-          <p class="research-note">— Jane Korsten, SLP</p>
+
+          <!-- Right Column: 84 Years Fact -->
+          <div class="step-item" style="background: linear-gradient(135deg, var(--blue-pale) 0%, #fff 100%); border-radius: 16px; padding: 20px; border: 2px solid var(--blue); display: flex; flex-direction: column; justify-content: center;">
+            <p style="font-size: 14px; color: var(--text-medium); margin: 0 0 12px 0; text-align: center;">An 18-month-old has experienced <strong>4,380 hours</strong> of oral language. How many years of twice-weekly therapy to match?</p>
+            <div style="text-align: center; padding: 16px; background: rgba(255,255,255,0.8); border-radius: 12px; margin: 8px 0;">
+              <div style="font-size: 56px; font-weight: 700; color: var(--blue); font-family: 'Libre Baskerville', serif; line-height: 1;">84</div>
+              <div style="font-size: 16px; color: var(--text-medium); font-weight: 700;">YEARS</div>
+            </div>
+            <p style="font-size: 15px; font-weight: 600; color: var(--blue); text-align: center; margin: 8px 0 0 0;">This is why all partners must model throughout the day.</p>
+            <p style="font-size: 12px; color: var(--text-light); text-align: center; margin: 8px 0 0 0;">— Jane Korsten, SLP</p>
+          </div>
         </div>
       </div>
     </div>
 
-    <div class="slide">
+    <div class="slide step-through">
       <div class="slide-content">
         <h2 class="text-center gradient-text" style="font-size: clamp(36px, 5vw, 52px); margin-bottom: 16px;">Presuming Competence</h2>
-        <p style="font-size: 22px; color: var(--yellow-dark); font-weight: 600; text-align: center; margin-bottom: 40px;">"Assume ability, provide access"</p>
+        <p style="font-size: 22px; color: var(--green); font-weight: 600; text-align: center; margin-bottom: 40px;">"Assume ability, provide access"</p>
 
         <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px; max-width: 850px; margin: 0 auto;">
-          <div class="info-box" style="padding: 24px 28px; border-left: 5px solid var(--yellow-dark); border-radius: 12px;">
-            <h3 style="font-size: 18px; color: var(--yellow-dark); margin-bottom: 12px; font-weight: 700;">Offer Full Access</h3>
+          <div class="info-box step-item" style="padding: 24px 28px; border-left: 5px solid var(--green); border-radius: 12px;">
+            <h3 style="font-size: 18px; color: var(--green); margin-bottom: 12px; font-weight: 700;">Offer Full Access</h3>
             <p style="font-size: 16px; color: var(--text-medium); margin: 0; line-height: 1.6;">Provide age-appropriate vocabulary and robust language systems from the start</p>
           </div>
 
-          <div class="info-box" style="padding: 24px 28px; border-left: 5px solid var(--yellow-dark); border-radius: 12px;">
-            <h3 style="font-size: 18px; color: var(--yellow-dark); margin-bottom: 12px; font-weight: 700;">No Prerequisites</h3>
+          <div class="info-box step-item" style="padding: 24px 28px; border-left: 5px solid var(--blue); border-radius: 12px;">
+            <h3 style="font-size: 18px; color: var(--blue); margin-bottom: 12px; font-weight: 700;">No Prerequisites</h3>
             <p style="font-size: 16px; color: var(--text-medium); margin: 0; line-height: 1.6;">Don't require proof of ability before providing communication tools</p>
           </div>
 
-          <div class="info-box" style="padding: 24px 28px; border-left: 5px solid var(--yellow-dark); border-radius: 12px;">
-            <h3 style="font-size: 18px; color: var(--yellow-dark); margin-bottom: 12px; font-weight: 700;">Listen to Understand</h3>
+          <div class="info-box step-item" style="padding: 24px 28px; border-left: 5px solid var(--peach); border-radius: 12px;">
+            <h3 style="font-size: 18px; color: var(--peach-dark); margin-bottom: 12px; font-weight: 700;">Listen to Understand</h3>
             <p style="font-size: 16px; color: var(--text-medium); margin: 0; line-height: 1.6;">Focus on understanding the message, not testing the communicator</p>
           </div>
 
-          <div class="info-box" style="padding: 24px 28px; border-left: 5px solid var(--yellow-dark); border-radius: 12px;">
-            <h3 style="font-size: 18px; color: var(--yellow-dark); margin-bottom: 12px; font-weight: 700;">Honor Every Attempt</h3>
+          <div class="info-box step-item" style="padding: 24px 28px; border-left: 5px solid var(--green-dark); border-radius: 12px;">
+            <h3 style="font-size: 18px; color: var(--green-dark); margin-bottom: 12px; font-weight: 700;">Honor Every Attempt</h3>
             <p style="font-size: 16px; color: var(--text-medium); margin: 0; line-height: 1.6;">Respect and respond to all communication attempts meaningfully</p>
           </div>
         </div>
       </div>
     </div>
 
+    <!-- Activity: Fringe Vocabulary -->
     <div class="slide">
-      <div class="slide-content">
-        <h2 class="text-center gradient-text" style="font-size: clamp(28px, 4.5vw, 42px); margin-bottom: 12px;">AAC Across the Lifespan</h2>
-        <p style="font-size: 18px; color: var(--text-medium); margin-bottom: 28px; text-align: center;">Communication needs evolve — AAC grows with the individual</p>
-
-        <div class="access-grid">
-          <div class="access-card" style="text-align: left;">
-            <div class="access-icon icon-peach">
-              <svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M12 14c-6 0-8 3-8 6v2h16v-2c0-3-2-6-8-6z"/></svg>
-            </div>
-            <h3 style="text-align: center;">Early Childhood (0-5)</h3>
-            <p style="font-size: 15px;">Building vocabulary, requesting, labeling. Focus on core words and play-based learning.</p>
-          </div>
-
-          <div class="access-card" style="text-align: left;">
-            <div class="access-icon icon-blue">
-              <svg viewBox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
-            </div>
-            <h3 style="text-align: center;">School Age (6-17)</h3>
-            <p style="font-size: 15px;">Academic participation, social connections, self-advocacy. Vocabulary expands with curriculum.</p>
-          </div>
-
-          <div class="access-card" style="text-align: left;">
-            <div class="access-icon icon-green">
-              <svg viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
-            </div>
-            <h3 style="text-align: center;">Adulthood (18-64)</h3>
-            <p style="font-size: 15px;">Employment, relationships, independence. AAC supports professional and personal communication.</p>
-          </div>
-
-          <div class="access-card" style="text-align: left;">
-            <div class="access-icon icon-yellow">
-              <svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 00-3-3.87M9 21v-2a4 4 0 013-3.87m-6 0A4 4 0 019 12m6 0a4 4 0 013 3.13"/><circle cx="12" cy="7" r="4"/></svg>
-            </div>
-            <h3 style="text-align: center;">Aging (65+)</h3>
-            <p style="font-size: 15px;">Acquired conditions, cognitive changes. AAC adapts to changing abilities and needs.</p>
-          </div>
-        </div>
-
-        <div class="key-fact" style="margin-top: 32px; background: linear-gradient(135deg, var(--blue) 0%, var(--blue-dark) 100%); max-width: 700px; margin-left: auto; margin-right: auto;">
-          <div class="key-fact-title">Key Insight</div>
-          <div class="key-fact-content">AAC isn't just for children — it supports communication at every stage of life</div>
+      <div class="slide-content" style="display: flex; flex-direction: column; align-items: center; justify-content: center;">
+        <h2 class="text-center gradient-text" style="font-size: clamp(28px, 4.5vw, 42px); margin-bottom: 16px;">Have a conversation with the people around you using <strong>only</strong> the words below.</h2>
+        <div style="max-width: 900px; border-radius: 16px; overflow: hidden; box-shadow: var(--shadow-card);">
+          <img src="fringe.png" alt="Fringe Vocabulary Words" style="width: 100%; height: auto; display: block;">
         </div>
       </div>
     </div>
 
+    <!-- Activity: Core Vocabulary -->
     <div class="slide">
+      <div class="slide-content" style="display: flex; flex-direction: column; align-items: center; justify-content: center;">
+        <h2 class="text-center gradient-text" style="font-size: clamp(28px, 4.5vw, 42px); margin-bottom: 16px;">Now try again using <strong>only</strong> the words below.</h2>
+        <div style="max-width: 900px; border-radius: 16px; overflow: hidden; box-shadow: var(--shadow-card);">
+          <img src="core.png" alt="Core Vocabulary Words" style="width: 100%; height: auto; display: block;">
+        </div>
+      </div>
+    </div>
+
+    <div class="slide step-through">
       <div class="slide-content">
         <h2 class="text-center">Core Vocabulary: The Foundation of AAC</h2>
         <p style="font-size: 18px; color: var(--text-medium); margin-bottom: 32px; text-align: center;">Understanding the difference between core and fringe vocabulary is essential for effective AAC implementation</p>
 
         <div class="myth-reality-grid">
-          <div class="info-box info-box-green" style="margin: 0;">
+          <div class="info-box info-box-green step-item" style="margin: 0;">
             <h3 style="color: var(--green);">Core Vocabulary</h3>
             <p><strong>~400 words</strong> make up <strong>80%</strong> of what we say</p>
             <ul style="margin-top: 16px;">
@@ -2524,7 +2895,7 @@
             </ul>
           </div>
 
-          <div class="info-box info-box-blue" style="margin: 0;">
+          <div class="info-box info-box-blue step-item" style="margin: 0;">
             <h3 style="color: var(--blue);">Fringe Vocabulary</h3>
             <p><strong>Thousands of words</strong> make up <strong>20%</strong> of what we say</p>
             <ul style="margin-top: 16px;">
@@ -2536,66 +2907,77 @@
           </div>
         </div>
 
-        <div class="key-fact" style="background: linear-gradient(135deg, var(--green) 0%, var(--green-dark) 100%); margin-top: 32px;">
+        <div class="key-fact step-item" style="background: linear-gradient(135deg, var(--green) 0%, var(--green-dark) 100%); margin-top: 32px;">
           <div class="key-fact-title">Why This Matters</div>
           <div class="key-fact-content">A robust AAC system prioritizes core words because they allow users to generate infinite messages, not just request items</div>
         </div>
 
-        <p class="research-note text-center" style="margin-top: 24px;">Research by <a href="https://scholar.google.com/scholar?q=Banajee+DiCarlo+Stricklin+2003+core+vocabulary" target="_blank" style="color: var(--text-light);">Banajee, DiCarlo, & Stricklin (2003)</a>; <a href="https://scholar.google.com/scholar?q=Van+Tatenhove+2009+core+vocabulary+AAC" target="_blank" style="color: var(--text-light);">Van Tatenhove (2009)</a></p>
+        <p class="research-note text-center step-item" style="margin-top: 24px;">Research by <a href="https://scholar.google.com/scholar?q=Banajee+DiCarlo+Stricklin+2003+core+vocabulary" target="_blank" style="color: var(--text-light);">Banajee, DiCarlo, & Stricklin (2003)</a>; <a href="https://scholar.google.com/scholar?q=Van+Tatenhove+2009+core+vocabulary+AAC" target="_blank" style="color: var(--text-light);">Van Tatenhove (2009)</a></p>
       </div>
     </div>
 
-    <div class="slide">
+    <div class="slide step-through">
       <div class="slide-content">
         <h2 class="text-center gradient-text" style="font-size: clamp(28px, 4.5vw, 42px); margin-bottom: 12px;">The AAC Continuum</h2>
-        <p style="font-size: 18px; color: var(--text-medium); margin-bottom: 28px; text-align: center;">From simple to sophisticated — the right tool depends on the person</p>
+        <p style="font-size: 18px; color: var(--text-medium); margin-bottom: 32px; text-align: center;">The right tool depends on the person</p>
 
-        <div style="display: flex; flex-direction: column; gap: 20px; max-width: 900px; margin: 0 auto;">
-          <div class="info-box info-box-yellow" style="display: flex; align-items: center; gap: 24px;">
-            <div style="flex-shrink: 0; width: 80px; height: 80px; background: var(--yellow-dark); border-radius: 16px; display: flex; align-items: center; justify-content: center;">
-              <svg viewBox="0 0 24 24" width="40" height="40" fill="white"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="8" y1="8" x2="16" y2="8"/><line x1="8" y1="12" x2="16" y2="12"/><line x1="8" y1="16" x2="12" y2="16"/></svg>
+        <!-- Visual Continuum Bar -->
+        <div style="max-width: 950px; margin: 0 auto;">
+          <div class="step-item" style="display: flex; align-items: stretch; gap: 4px; margin-bottom: 24px;">
+            <div style="flex: 1; background: linear-gradient(135deg, var(--yellow) 0%, var(--yellow-dark) 100%); border-radius: 12px 0 0 12px; padding: 16px; text-align: center; min-height: 70px; display: flex; align-items: center; justify-content: center;">
+              <span style="font-weight: 700; color: #5a5000; font-size: 15px;">No-Tech / Low-Tech</span>
             </div>
-            <div style="flex: 1;">
-              <h3 style="color: var(--yellow-dark); margin-bottom: 4px;">No-Tech & Low-Tech</h3>
-              <p style="font-size: 15px; color: var(--text-medium); margin: 0;">Gestures, sign language, communication boards, picture cards, PECS, alphabet boards. No batteries required!</p>
+            <div style="flex: 1; background: linear-gradient(135deg, var(--peach-soft) 0%, var(--peach) 100%); padding: 16px; text-align: center; min-height: 70px; display: flex; align-items: center; justify-content: center;">
+              <span style="font-weight: 700; color: #8a5530; font-size: 15px;">Mid-Tech</span>
+            </div>
+            <div style="flex: 1; background: linear-gradient(135deg, var(--green-soft) 0%, var(--green) 100%); border-radius: 0 12px 12px 0; padding: 16px; text-align: center; min-height: 70px; display: flex; align-items: center; justify-content: center;">
+              <span style="font-weight: 700; color: #2d5a2f; font-size: 15px;">High-Tech SGDs</span>
             </div>
           </div>
 
-          <div class="info-box info-box-peach" style="display: flex; align-items: center; gap: 24px;">
-            <div style="flex-shrink: 0; width: 80px; height: 80px; background: var(--peach); border-radius: 16px; display: flex; align-items: center; justify-content: center;">
-              <svg viewBox="0 0 24 24" width="40" height="40" fill="white"><rect x="5" y="2" width="14" height="20" rx="2"/><circle cx="12" cy="18" r="1"/></svg>
+          <!-- Three Column Details -->
+          <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px;">
+            <div class="step-item" style="background: var(--yellow-pale); border-radius: 12px; padding: 20px; border-top: 4px solid var(--yellow-dark);">
+              <ul style="margin: 0; padding-left: 18px; font-size: 14px; color: var(--text-medium); line-height: 1.7;">
+                <li>Gestures & Sign Language</li>
+                <li>Picture Cards / PECS</li>
+                <li>Communication Boards</li>
+                <li>Alphabet Boards</li>
+              </ul>
             </div>
-            <div style="flex: 1;">
-              <h3 style="color: var(--peach-dark); margin-bottom: 4px;">Mid-Tech</h3>
-              <p style="font-size: 15px; color: var(--text-medium); margin: 0;">Simple voice output devices, single-message buttons (BIGmack), sequential message devices. Easy to program.</p>
+            <div class="step-item" style="background: var(--peach-pale); border-radius: 12px; padding: 20px; border-top: 4px solid var(--peach);">
+              <ul style="margin: 0; padding-left: 18px; font-size: 14px; color: var(--text-medium); line-height: 1.7;">
+                <li>Single-Message Buttons</li>
+                <li>BIGmack / LITTLEmack</li>
+                <li>Sequential Message Devices</li>
+                <li>Go Talk Communicators</li>
+              </ul>
             </div>
-          </div>
-
-          <div class="info-box info-box-green" style="display: flex; align-items: center; gap: 24px;">
-            <div style="flex-shrink: 0; width: 80px; height: 80px; background: var(--green); border-radius: 16px; display: flex; align-items: center; justify-content: center;">
-              <svg viewBox="0 0 24 24" width="40" height="40" fill="white"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
-            </div>
-            <div style="flex: 1;">
-              <h3 style="color: var(--green-dark); margin-bottom: 4px;">High-Tech SGDs</h3>
-              <p style="font-size: 15px; color: var(--text-medium); margin: 0;">Dedicated devices (Tobii Dynavox, PRC-Saltillo), iPad apps (TouchChat, LAMP Words for Life). Robust vocabulary systems.</p>
+            <div class="step-item" style="background: var(--green-pale); border-radius: 12px; padding: 20px; border-top: 4px solid var(--green);">
+              <ul style="margin: 0; padding-left: 18px; font-size: 14px; color: var(--text-medium); line-height: 1.7;">
+                <li>Tobii Dynavox Devices</li>
+                <li>PRC-Saltillo Devices</li>
+                <li>TouchChat / LAMP Apps</li>
+                <li>Proloquo2Go</li>
+              </ul>
             </div>
           </div>
         </div>
 
-        <div class="key-fact" style="margin-top: 32px; background: linear-gradient(135deg, var(--green) 0%, var(--peach) 100%); max-width: 700px; margin-left: auto; margin-right: auto;">
+        <div class="key-fact step-item" style="margin-top: 28px; background: var(--green); max-width: 650px; margin-left: auto; margin-right: auto;">
           <div class="key-fact-title">Best Practice</div>
           <div class="key-fact-content">Most AAC users benefit from a combination — high-tech for home, low-tech backup for the pool!</div>
         </div>
       </div>
     </div>
 
-    <div class="slide">
+    <div class="slide step-through">
       <div class="slide-content">
         <h2 class="text-center gradient-text" style="font-size: clamp(28px, 4vw, 42px);">How People Access AAC</h2>
         <p class="text-center" style="font-size: 18px; color: var(--text-medium); margin-bottom: 36px;">We match the access method to the individual—not the other way around</p>
 
         <div class="access-grid">
-          <div class="access-card">
+          <div class="access-card step-item">
             <div class="access-icon icon-blue">
               <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 5c-7 0-10 7-10 7s3 7 10 7 10-7 10-7-3-7-10-7z"/></svg>
             </div>
@@ -2603,7 +2985,7 @@
             <p>Infrared camera tracks where eyes look on screen to select messages</p>
           </div>
 
-          <div class="access-card">
+          <div class="access-card step-item">
             <div class="access-icon icon-green">
               <svg viewBox="0 0 24 24"><path d="M12 11V3m0 0L8 7m4-4l4 4"/><path d="M19 14v3a2 2 0 01-2 2H7a2 2 0 01-2-2v-3"/></svg>
             </div>
@@ -2611,7 +2993,7 @@
             <p>Touching screen, keyboard, or keyguard directly to make selections</p>
           </div>
 
-          <div class="access-card">
+          <div class="access-card step-item">
             <div class="access-icon icon-peach">
               <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3" fill="white"/></svg>
             </div>
@@ -2619,7 +3001,7 @@
             <p>Using switches activated by hand, head, foot, or breath to scan and select</p>
           </div>
 
-          <div class="access-card">
+          <div class="access-card step-item">
             <div class="access-icon icon-yellow">
               <svg viewBox="0 0 24 24"><path d="M17 8h2a2 2 0 012 2v6a2 2 0 01-2 2h-2"/><path d="M3 8h2v10H3a2 2 0 01-2-2v-6a2 2 0 012-2z"/><rect x="5" y="4" width="12" height="16" rx="1"/></svg>
             </div>
@@ -2628,69 +3010,51 @@
           </div>
         </div>
 
-        <p class="text-center" style="font-size: 19px; font-weight: 500; color: var(--green); margin-top: 32px;">Creative solutions exist for every access need</p>
+        <p class="text-center step-item" style="font-size: 19px; font-weight: 500; color: var(--green); margin-top: 32px;">Creative solutions exist for every access need</p>
       </div>
     </div>
 
+
+    <!-- Keyguards Slide -->
     <div class="slide">
-      <div class="slide-content">
-        <h2 class="text-blue">Eye Gaze Access</h2>
-        <div class="info-box info-box-blue">
-          <h3>How it works</h3>
-          <p>Infrared camera tracks eye movements—selection happens by dwelling on a target. Natural and intuitive for users with physical differences affecting hand use.</p>
-        </div>
+      <div class="slide-content" style="padding: 32px 48px;">
+        <h2 class="text-center gradient-text" style="font-size: clamp(28px, 4.5vw, 42px); margin-bottom: 12px;">Keyguards: Enhancing Direct Selection</h2>
+        <p style="font-size: 17px; color: var(--text-medium); margin-bottom: 24px; text-align: center; max-width: 800px; margin-left: auto; margin-right: auto;">
+          Physical overlays that fit over a device's screen, providing stability and preventing accidental selections
+        </p>
 
-        <h3 style="margin-top: 32px;">Tobii Dynavox Eye Gaze Range</h3>
-        <div class="device-card">
-          <h3>TD I-Series</h3>
-          <p>Robust communication device with environmental control capabilities</p>
-        </div>
-        <div class="device-card">
-          <h3>TD Pilot</h3>
-          <p>Portable, lightweight device designed for mobility</p>
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 32px; max-width: 1000px; margin: 0 auto; align-items: center;">
+          <!-- GIF Demo - Larger -->
+          <div style="background: linear-gradient(135deg, var(--green-pale) 0%, #fff 100%); border-radius: 20px; padding: 16px; box-shadow: var(--shadow-card);">
+            <img src="keyguard_slow.gif" alt="Keyguard demonstration" class="keyguard-gif" style="width: 100%; border-radius: 12px;">
+          </div>
+
+          <!-- Benefits & Info Combined -->
+          <div style="display: flex; flex-direction: column; gap: 16px;">
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px;">
+              <div style="background: var(--green-pale); padding: 16px; border-radius: 12px; border-left: 4px solid var(--green);">
+                <p style="margin: 0; font-size: 14px; color: var(--text-dark);"><strong style="color: var(--green);">Isolates keys</strong> for precise selection</p>
+              </div>
+              <div style="background: var(--blue-pale); padding: 16px; border-radius: 12px; border-left: 4px solid var(--blue);">
+                <p style="margin: 0; font-size: 14px; color: var(--text-dark);"><strong style="color: var(--blue);">Reduces</strong> accidental touches</p>
+              </div>
+              <div style="background: var(--peach-pale); padding: 16px; border-radius: 12px; border-left: 4px solid var(--peach);">
+                <p style="margin: 0; font-size: 14px; color: var(--text-dark);"><strong style="color: var(--peach-dark);">Resting place</strong> for hands</p>
+              </div>
+              <div style="background: var(--yellow-pale); padding: 16px; border-radius: 12px; border-left: 4px solid var(--yellow-dark);">
+                <p style="margin: 0; font-size: 14px; color: var(--text-dark);"><strong style="color: var(--yellow-dark);">Custom fit</strong> for any device</p>
+              </div>
+            </div>
+
+            <div style="background: linear-gradient(135deg, var(--green) 0%, var(--green-dark) 100%); border-radius: 16px; padding: 20px; color: white;">
+              <h3 style="margin: 0 0 8px 0; font-size: 16px; color: white;">Who benefits?</h3>
+              <p style="margin: 0; font-size: 14px; line-height: 1.6; opacity: 0.95;">Individuals with tremors, limited fine motor control, or those who need support maintaining hand position while using AAC devices.</p>
+            </div>
+          </div>
         </div>
       </div>
     </div>
 
-    <div class="slide">
-      <div class="slide-content">
-        <h2 class="text-green">Direct Select Access</h2>
-        <div class="info-box info-box-green">
-          <h3>How it works</h3>
-          <p>Touching screen, keyguard, or keyboard directly. Accommodates a wide range of motor profiles with options like keyguards for added stability.</p>
-        </div>
-
-        <h3 style="margin-top: 32px;">PRC-Saltillo Direct Select Range</h3>
-        <div class="device-card">
-          <h3>Accent Devices</h3>
-          <p>Dedicated devices with LAMP and Unity vocabulary systems</p>
-        </div>
-        <div class="device-card">
-          <h3>TouchChat on iPad</h3>
-          <p>App-based solution with customizable vocabulary options</p>
-        </div>
-      </div>
-    </div>
-
-    <div class="slide">
-      <div class="slide-content">
-        <h2 class="text-peach">Switch Access and Specialized Solutions</h2>
-        <div class="info-box info-box-peach">
-          <h3>How it works</h3>
-          <p>One or more switches scan through options; user activates switch to select. Switches can be activated by hand, head, foot, cheek, breath, and more.</p>
-        </div>
-
-        <h3 style="margin-top: 32px;">Specialized Solutions</h3>
-        <div class="device-card">
-          <h3>Ablenet</h3>
-          <p>Switches, mounting systems, and simple communication devices</p>
-        </div>
-        <div class="device-card">
-          <h3>Control Bionics</h3>
-          <p>Advanced EMG access technology for complex motor needs</p>
-        </div>
-      </div>
-    </div>
 
     <div class="slide">
       <div class="slide-content">
@@ -2772,39 +3136,47 @@
     </div>
 
     <div class="slide">
-      <div class="slide-content">
-        <h2 class="text-center text-blue">Learning Language Naturally</h2>
-        <p style="font-size: 19px; color: var(--text-medium); margin-bottom: 28px; text-align: center; max-width: 850px; margin-left: auto; margin-right: auto;">AAC users learn to communicate the same way babies do—through immersion, not demands</p>
+      <div class="slide-content" style="padding: 24px 40px; max-height: 100%; overflow-y: auto;">
+        <h2 class="text-center text-blue" style="font-size: clamp(32px, 5vw, 48px); margin-bottom: 16px;">Learning Language Naturally</h2>
+        <p style="font-size: 20px; color: var(--text-medium); margin-bottom: 28px; text-align: center;">AAC users learn the same way babies do—through immersion, not demands</p>
 
-        <div class="key-fact" style="background: linear-gradient(135deg, var(--blue) 0%, var(--blue-dark) 100%);">
-          <div class="key-fact-title">Think About This</div>
-          <div class="key-fact-content">We speak thousands of words to babies without ever expecting them to say anything back</div>
-        </div>
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 28px; max-width: 1200px; margin: 0 auto;">
+          <!-- Left Column -->
+          <div style="display: flex; flex-direction: column; gap: 20px;">
+            <div style="background: linear-gradient(135deg, var(--blue) 0%, var(--blue-dark) 100%); border-radius: 16px; padding: 24px; color: white;">
+              <p style="margin: 0; font-size: 19px; font-weight: 600; line-height: 1.5;">We speak thousands of words to babies without ever expecting them to say anything back</p>
+            </div>
+            
+            <div style="background: var(--blue-pale); border-radius: 16px; padding: 24px; border-left: 5px solid var(--blue);">
+              <h3 style="color: var(--blue); margin: 0 0 12px 0; font-size: 20px;">How Babies Learn</h3>
+              <p style="margin: 0; font-size: 17px; color: var(--text-medium); line-height: 1.6;">Babies babble, caregivers respond with joy, baby repeats. This cycle of "I make this sound → I get this positive response" is how language is reinforced.</p>
+            </div>
 
-        <div class="info-box info-box-blue" style="margin-top: 28px;">
-          <h3>How Babies Actually Learn "Mama" and "Dada"</h3>
-          <p>Babies don't start by saying "mama" or "dada" intentionally—they're <strong>babbling</strong>. When a baby makes sounds like "ma-ma-ma," caregivers get excited and respond with joy. The baby likes that reaction, so they do it again. And again. And again.</p>
-          <p style="margin-top: 12px;"><strong>This cycle of "I make this sound → I get this positive response" is how language is reinforced.</strong></p>
-        </div>
-
-        <div class="pas-grid" style="margin-top: 28px;">
-          <div>
-            <h3 style="color: var(--green);">The Same Applies to AAC</h3>
-            <ul class="content-list" style="margin: 12px 0;">
-              <li><span class="list-marker marker-green"></span>When the user explores the device, respond positively</li>
-              <li><span class="list-marker marker-green"></span>"I press this → something happens" builds motivation</li>
-              <li><span class="list-marker marker-green"></span>Model constantly without expecting anything back</li>
-              <li><span class="list-marker marker-green"></span>Use highly preferred items and activities to create motivation</li>
-            </ul>
+            <div style="background: var(--green-pale); border-radius: 16px; padding: 24px; border-left: 5px solid var(--green);">
+              <h3 style="color: var(--green); margin: 0 0 12px 0; font-size: 20px;">The Same Applies to AAC</h3>
+              <ul style="margin: 0; padding-left: 20px; font-size: 17px; color: var(--text-medium); line-height: 1.7;">
+                <li>Respond positively when user explores device</li>
+                <li>Model constantly without expecting anything back</li>
+                <li>Use preferred activities to create motivation</li>
+              </ul>
+            </div>
           </div>
-          <div>
-            <h3 style="color: #E57373;">Never Use Physical Prompting</h3>
-            <ul class="content-list" style="margin: 12px 0;">
-              <li><span class="list-marker" style="background: #E57373;"></span>Hand-over-hand guidance takes away autonomy</li>
-              <li><span class="list-marker" style="background: #E57373;"></span>It teaches dependence, not communication</li>
-              <li><span class="list-marker" style="background: #E57373;"></span>The user must own their message</li>
-              <li><span class="list-marker" style="background: #E57373;"></span>Forced communication isn't real communication</li>
-            </ul>
+
+          <!-- Right Column -->
+          <div style="display: flex; flex-direction: column; gap: 20px;">
+            <div style="background: linear-gradient(135deg, #FFEBEE 0%, #fff 100%); border-radius: 16px; padding: 24px; border-left: 5px solid #E57373;">
+              <h3 style="color: #E57373; margin: 0 0 12px 0; font-size: 20px;">Never Use Physical Prompting</h3>
+              <ul style="margin: 0; padding-left: 20px; font-size: 17px; color: var(--text-medium); line-height: 1.7;">
+                <li>Hand-over-hand takes away autonomy</li>
+                <li>It teaches dependence, not communication</li>
+                <li>The user must own their message</li>
+                <li>Forced communication isn't real communication</li>
+              </ul>
+            </div>
+
+            <div style="background: linear-gradient(135deg, var(--green) 0%, var(--blue) 100%); border-radius: 16px; padding: 28px; color: white; flex: 1; display: flex; align-items: center; justify-content: center;">
+              <p style="margin: 0; font-size: 22px; font-weight: 600; text-align: center;">"I press this → something happens" builds motivation</p>
+            </div>
           </div>
         </div>
       </div>
@@ -2848,18 +3220,18 @@
     </div>
 
     <div class="slide">
-      <div class="slide-content">
-        <h2 class="text-center text-green">Motivation Matters</h2>
-        <p style="font-size: 19px; color: var(--text-medium); margin-bottom: 28px; text-align: center; max-width: 850px; margin-left: auto; margin-right: auto;">Using highly preferred activities and objects is essential for AAC success</p>
+      <div class="slide-content" style="padding: 24px 48px;">
+        <h2 class="text-center text-green" style="margin-bottom: 8px;">Motivation Matters</h2>
+        <p style="font-size: 17px; color: var(--text-medium); margin-bottom: 16px; text-align: center; max-width: 850px; margin-left: auto; margin-right: auto;">Using highly preferred activities and objects is essential for AAC success</p>
 
-        <div class="key-fact" style="background: linear-gradient(135deg, var(--green) 0%, var(--green-dark) 100%);">
-          <div class="key-fact-title">Why It Works</div>
-          <div class="key-fact-content">When communication leads to something the person WANTS, they're motivated to communicate again</div>
+        <div class="key-fact" style="background: linear-gradient(135deg, var(--green) 0%, var(--green-dark) 100%); padding: 16px 24px;">
+          <div class="key-fact-title" style="font-size: 14px;">Why It Works</div>
+          <div class="key-fact-content" style="font-size: 18px;">When communication leads to something the person WANTS, they're motivated to communicate again</div>
         </div>
 
-        <div class="info-box info-box-green" style="margin-top: 28px;">
-          <h3>Start with What They Love</h3>
-          <ul class="content-list" style="margin: 12px 0;">
+        <div class="info-box info-box-green" style="margin-top: 16px; padding: 16px 20px;">
+          <h3 style="margin-bottom: 8px;">Start with What They Love</h3>
+          <ul class="content-list" style="margin: 8px 0; font-size: 15px;">
             <li><span class="list-marker marker-green"></span><strong>Favorite foods and snacks</strong> — Model "more," "want," "eat"</li>
             <li><span class="list-marker marker-green"></span><strong>Beloved toys and games</strong> — Model "play," "my turn," "again"</li>
             <li><span class="list-marker marker-green"></span><strong>Preferred people</strong> — Model names, "come," "help"</li>
@@ -2867,14 +3239,14 @@
           </ul>
         </div>
 
-        <div class="pas-grid" style="margin-top: 28px;">
-          <div class="info-box" style="padding: 20px; border-left: 4px solid var(--peach);">
-            <h3 style="color: var(--peach); margin-bottom: 12px;">The Connection</h3>
-            <p style="margin: 0; font-size: 16px; color: var(--text-medium);">"I use the device → I get the cookie" creates the same reinforcement cycle we see in natural language development. Repeated success builds confidence and desire to communicate.</p>
+        <div class="pas-grid" style="margin-top: 16px; gap: 16px;">
+          <div class="info-box" style="padding: 14px 16px; border-left: 4px solid var(--peach);">
+            <h3 style="color: var(--peach); margin-bottom: 8px; font-size: 16px;">The Connection</h3>
+            <p style="margin: 0; font-size: 14px; color: var(--text-medium);">"I use the device → I get the cookie" creates the same reinforcement cycle we see in natural language development. Repeated success builds confidence and desire to communicate.</p>
           </div>
-          <div class="info-box" style="padding: 20px; border-left: 4px solid var(--blue);">
-            <h3 style="color: var(--blue); margin-bottom: 12px;">Remember</h3>
-            <p style="margin: 0; font-size: 16px; color: var(--text-medium);">AAC implementation during non-preferred activities leads to frustration, not learning. Meet the user where their motivation is.</p>
+          <div class="info-box" style="padding: 14px 16px; border-left: 4px solid var(--blue);">
+            <h3 style="color: var(--blue); margin-bottom: 8px; font-size: 16px;">Remember</h3>
+            <p style="margin: 0; font-size: 14px; color: var(--text-medium);">AAC implementation during non-preferred activities leads to frustration, not learning. Meet the user where their motivation is.</p>
           </div>
         </div>
       </div>
@@ -2889,37 +3261,37 @@
     </div>
 
     <div class="slide">
-      <div class="slide-content">
-        <h2 class="text-center text-blue">The Power of Wait Time</h2>
+      <div class="slide-content" style="padding: 24px 48px;">
+        <h2 class="text-center text-blue" style="margin-bottom: 12px;">The Power of Wait Time</h2>
 
-        <div class="wait-time-feature">
-          <h3>Extended Wait Time</h3>
-          <span class="wait-time-number">10–45</span>
-          <p><strong>seconds</strong> supports AAC users in expressing more words and taking more conversation turns</p>
+        <div class="wait-time-feature" style="padding: 16px 24px; margin-bottom: 0;">
+          <h3 style="margin-bottom: 4px;">Extended Wait Time</h3>
+          <span class="wait-time-number" style="font-size: clamp(36px, 6vw, 56px);">10–45</span>
+          <p style="margin-top: 4px;"><strong>seconds</strong> supports AAC users in expressing more words and taking more conversation turns</p>
         </div>
 
-        <div class="stats-highlight" style="margin-top: 40px;">
-          <div class="stat-item" style="background: linear-gradient(135deg, var(--blue-pale) 0%, var(--bg-white) 100%);">
-            <span class="stat-number" style="color: var(--blue);">2-3×</span>
+        <div class="stats-highlight" style="margin-top: 20px; gap: 16px;">
+          <div class="stat-item" style="background: linear-gradient(135deg, var(--blue-pale) 0%, var(--bg-white) 100%); padding: 16px;">
+            <span class="stat-number" style="color: var(--blue); font-size: clamp(28px, 4vw, 40px);">2-3×</span>
             <div class="stat-label">More Words</div>
-            <div class="stat-description">When given adequate wait time</div>
+            <div class="stat-description" style="font-size: 13px;">When given adequate wait time</div>
           </div>
-          <div class="stat-item" style="background: linear-gradient(135deg, var(--blue-pale) 0%, var(--bg-white) 100%);">
-            <span class="stat-number" style="color: var(--blue);">45+</span>
+          <div class="stat-item" style="background: linear-gradient(135deg, var(--blue-pale) 0%, var(--bg-white) 100%); padding: 16px;">
+            <span class="stat-number" style="color: var(--blue); font-size: clamp(28px, 4vw, 40px);">45+</span>
             <div class="stat-label">Seconds</div>
-            <div class="stat-description">Optimal wait time for complex messages</div>
+            <div class="stat-description" style="font-size: 13px;">Optimal wait time for complex messages</div>
           </div>
         </div>
 
-        <h3 style="margin-top: 40px; text-align: center;">How You Can Support</h3>
-        <ul class="content-list">
+        <h3 style="margin-top: 20px; margin-bottom: 10px; text-align: center;">How You Can Support</h3>
+        <ul class="content-list" style="font-size: 15px;">
           <li><span class="list-marker marker-blue"></span>Honor ALL communication attempts</li>
           <li><span class="list-marker marker-blue"></span>Presume competence in every interaction</li>
           <li><span class="list-marker marker-blue"></span>Create opportunities, not demands</li>
           <li><span class="list-marker marker-blue"></span>Be patient—count to 10+ before prompting</li>
         </ul>
 
-        <p class="research-note text-center" style="margin-top: 24px;">Research: <a href="https://scholar.google.com/scholar?q=Calculator+Dollaghan+1982+wait+time" target="_blank" style="color: var(--text-light);">Calculator & Dollaghan (1982)</a>; <a href="https://scholar.google.com/scholar?q=Blockberger+Sutton+2003+AAC" target="_blank" style="color: var(--text-light);">Blockberger & Sutton (2003)</a></p>
+        <p class="research-note text-center" style="margin-top: 16px;">Research: <a href="https://scholar.google.com/scholar?q=Calculator+Dollaghan+1982+wait+time" target="_blank" style="color: var(--text-light);">Calculator & Dollaghan (1982)</a>; <a href="https://scholar.google.com/scholar?q=Blockberger+Sutton+2003+AAC" target="_blank" style="color: var(--text-light);">Blockberger & Sutton (2003)</a></p>
       </div>
     </div>
 
@@ -3137,6 +3509,50 @@
       </div>
     </div>
 
+    <!-- Comprehensive Assessment Slide -->
+    <div class="slide">
+      <div class="slide-content">
+        <h2 class="text-center gradient-text" style="font-size: clamp(28px, 4vw, 42px);">Comprehensive AAC Assessment</h2>
+        <p class="text-center" style="font-size: 18px; color: var(--text-medium); margin-bottom: 36px;">Feature matching: Finding the right fit for each individual</p>
+
+        <div class="access-grid">
+          <div class="access-card">
+            <div class="access-icon icon-green">
+              <svg viewBox="0 0 24 24"><path d="M18 4a3 3 0 00-3 3v8a3 3 0 006 0V7a3 3 0 00-3-3zM6 7v8"/><circle cx="6" cy="18" r="3"/><path d="M6 7a3 3 0 016 0v8a3 3 0 01-6 0"/></svg>
+            </div>
+            <h3>Motor & Access</h3>
+            <p>Physical abilities, range of motion, fatigue, and positioning needs</p>
+          </div>
+
+          <div class="access-card">
+            <div class="access-icon icon-blue">
+              <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 5c-7 0-10 7-10 7s3 7 10 7 10-7 10-7-3-7-10-7z"/></svg>
+            </div>
+            <h3>Vision & Hearing</h3>
+            <p>Visual acuity, field of vision, auditory processing</p>
+          </div>
+
+          <div class="access-card">
+            <div class="access-icon icon-peach">
+              <svg viewBox="0 0 24 24"><path d="M12 2a4 4 0 014 4v2H8V6a4 4 0 014-4z"/><path d="M19 10H5a2 2 0 00-2 2v8a2 2 0 002 2h14a2 2 0 002-2v-8a2 2 0 00-2-2z"/></svg>
+            </div>
+            <h3>Language & Cognition</h3>
+            <p>Receptive/expressive language, literacy, and learning style</p>
+          </div>
+
+          <div class="access-card">
+            <div class="access-icon icon-yellow">
+              <svg viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2V9z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+            </div>
+            <h3>Environment</h3>
+            <p>Home, school, work settings and communication partners</p>
+          </div>
+        </div>
+
+        <p class="text-center" style="font-size: 19px; font-weight: 500; color: var(--green); margin-top: 32px;">Every assessment is individualized—no two look the same</p>
+      </div>
+    </div>
+
     <div class="slide">
       <div class="slide-content">
         <h2 class="text-center animated-underline">The myVoice Assessment Process</h2>
@@ -3256,11 +3672,9 @@
 
         <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 32px; align-items: start; max-width: 950px; margin: 0 auto;">
 
-          <!-- Promo Image Placeholder -->
-          <div style="background: linear-gradient(135deg, var(--green-pale) 0%, var(--blue-pale) 100%); border: 3px dashed var(--green); border-radius: 16px; padding: 40px; display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: 280px;">
-            <div style="font-size: 48px; color: var(--green); margin-bottom: 12px;">📷</div>
-            <p style="color: var(--green-dark); font-weight: 600; font-size: 16px; text-align: center;">Stepping Into AAC<br>Promo Image</p>
-            <p style="color: var(--text-light); font-size: 13px; margin-top: 8px;">[Add image here]</p>
+          <!-- Stepping Into AAC Image -->
+          <div style="border-radius: 16px; overflow: hidden; box-shadow: 0 8px 24px rgba(0,0,0,0.12);">
+            <img src="stepping.jpg" alt="Stepping Into AAC Guide" style="width: 100%; height: auto; display: block;">
           </div>
 
           <!-- Content Side -->
