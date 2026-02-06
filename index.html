@@ -234,17 +234,19 @@
       background: linear-gradient(135deg, var(--green) 0%, var(--green-dark) 100%);
       color: white;
       border: none;
-      width: 40px;
-      height: 40px;
+      width: 46px;
+      height: 46px;
       border-radius: 50%;
       cursor: pointer;
       display: flex;
       align-items: center;
       justify-content: center;
       transition: var(--transition);
-      font-size: 16px;
+      font-size: 17px;
       font-weight: bold;
-      box-shadow: 0 4px 12px rgba(107, 188, 110, 0.3);
+      box-shadow: 
+        0 4px 12px rgba(107, 188, 110, 0.35),
+        0 0 0 3px rgba(107, 188, 110, 0);
       position: relative;
       overflow: hidden;
     }
@@ -256,7 +258,7 @@
       left: -100%;
       width: 100%;
       height: 100%;
-      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
       transition: left 0.5s ease;
     }
 
@@ -266,18 +268,97 @@
 
     .nav-button:hover:not(:disabled) {
       background: linear-gradient(135deg, var(--green-dark) 0%, #4A9B5F 100%);
-      transform: scale(1.15);
-      box-shadow: 0 6px 20px rgba(107, 188, 110, 0.5);
+      transform: scale(1.12);
+      box-shadow: 
+        0 8px 24px rgba(107, 188, 110, 0.5),
+        0 0 0 4px rgba(107, 188, 110, 0.2);
+    }
+
+    .nav-button:focus:not(:disabled) {
+      outline: none;
+      box-shadow: 
+        0 4px 12px rgba(107, 188, 110, 0.35),
+        0 0 0 4px rgba(107, 188, 110, 0.4);
+    }
+
+    .nav-button:focus-visible:not(:disabled) {
+      box-shadow: 
+        0 4px 12px rgba(107, 188, 110, 0.35),
+        0 0 0 4px rgba(107, 188, 110, 0.5),
+        0 0 0 6px rgba(255, 255, 255, 0.8);
     }
 
     .nav-button:active:not(:disabled) {
-      transform: scale(1.05);
+      transform: scale(0.98);
+      box-shadow: 0 2px 8px rgba(107, 188, 110, 0.4);
     }
 
     .nav-button:disabled {
-      opacity: 0.3;
+      opacity: 0.25;
       cursor: not-allowed;
       box-shadow: none;
+      background: linear-gradient(135deg, #888 0%, #666 100%);
+    }
+
+    .nav-button .nav-arrow {
+      transition: transform 0.2s ease;
+    }
+
+    .nav-button:hover:not(:disabled) .nav-arrow {
+      transform: scale(1.1);
+    }
+
+    /* Slide Indicator Dots */
+    .slide-dots {
+      display: flex;
+      gap: 6px;
+      align-items: center;
+      justify-content: center;
+      padding: 0 12px;
+      max-width: 200px;
+      overflow: hidden;
+    }
+
+    .slide-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.3);
+      cursor: pointer;
+      transition: var(--transition-fast);
+      flex-shrink: 0;
+      border: none;
+      padding: 0;
+    }
+
+    .slide-dot:hover {
+      background: rgba(255, 255, 255, 0.6);
+      transform: scale(1.2);
+    }
+
+    .slide-dot.active {
+      background: var(--green-soft);
+      width: 24px;
+      border-radius: 4px;
+      box-shadow: 0 0 8px rgba(143, 205, 145, 0.6);
+    }
+
+    .slide-dot:focus {
+      outline: none;
+      box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.5);
+    }
+
+    /* Slide dots container shows subset around current slide */
+    .slide-dots-wrapper {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .dots-overflow-indicator {
+      color: rgba(255, 255, 255, 0.4);
+      font-size: 12px;
+      padding: 0 4px;
     }
 
     .help-text {
@@ -304,19 +385,42 @@
       top: 0;
       left: 0;
       width: 100%;
-      height: 4px;
-      background: rgba(0, 0, 0, 0.1);
+      height: 6px;
+      background: linear-gradient(90deg, rgba(0,0,0,0.08) 0%, rgba(0,0,0,0.12) 100%);
       z-index: 1001;
+      backdrop-filter: blur(4px);
+      -webkit-backdrop-filter: blur(4px);
     }
 
     .progress-bar {
       height: 100%;
-      background: linear-gradient(90deg, var(--green) 0%, var(--blue) 50%, var(--peach) 100%);
-      background-size: 200% 100%;
-      animation: gradientShift 3s ease infinite;
-      transition: width 0.3s ease;
-      border-radius: 0 2px 2px 0;
-      box-shadow: 0 0 10px rgba(107, 188, 110, 0.5);
+      background: linear-gradient(90deg, var(--green) 0%, var(--blue) 35%, var(--peach) 70%, var(--yellow-dark) 100%);
+      background-size: 300% 100%;
+      animation: gradientShift 4s ease infinite;
+      transition: width 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+      border-radius: 0 4px 4px 0;
+      box-shadow: 
+        0 0 12px rgba(107, 188, 110, 0.6),
+        0 0 24px rgba(126, 188, 231, 0.4),
+        0 2px 8px rgba(0,0,0,0.15);
+      position: relative;
+    }
+
+    .progress-bar::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      right: 0;
+      width: 60px;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.4));
+      border-radius: 0 4px 4px 0;
+      animation: shimmer-progress 2s ease-in-out infinite;
+    }
+
+    @keyframes shimmer-progress {
+      0%, 100% { opacity: 0.3; }
+      50% { opacity: 0.8; }
     }
 
     /* Decorative Background Elements */
@@ -725,7 +829,33 @@
     /* Quote Slide */
     .quote-slide {
       text-align: center;
-      background: linear-gradient(180deg, var(--bg-white) 0%, var(--green-pale) 100%);
+      background: linear-gradient(180deg, var(--bg-white) 0%, var(--green-pale) 50%, var(--blue-pale) 100%);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .quote-slide::before {
+      content: '';
+      position: absolute;
+      top: 10%;
+      left: 5%;
+      width: 200px;
+      height: 200px;
+      background: radial-gradient(circle, rgba(107, 188, 110, 0.1) 0%, transparent 70%);
+      border-radius: 50%;
+      animation: floatSlow 20s ease-in-out infinite;
+    }
+
+    .quote-slide::after {
+      content: '';
+      position: absolute;
+      bottom: 15%;
+      right: 8%;
+      width: 150px;
+      height: 150px;
+      background: radial-gradient(circle, rgba(126, 188, 231, 0.1) 0%, transparent 70%);
+      border-radius: 50%;
+      animation: floatSlow 15s ease-in-out infinite reverse;
     }
 
     .quote-slide blockquote {
@@ -738,27 +868,38 @@
       font-style: italic;
       line-height: 1.3;
       position: relative;
-      padding: 0 40px;
+      padding: 40px 60px;
     }
 
     .quote-slide blockquote::before,
     .quote-slide blockquote::after {
       content: '"';
-      font-size: 120px;
+      font-size: 180px;
       position: absolute;
-      opacity: 0.15;
       font-family: Georgia, serif;
-      color: var(--green);
+      line-height: 1;
+      background: linear-gradient(135deg, var(--green) 0%, var(--blue) 50%, var(--peach) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      opacity: 0.25;
+      transition: var(--transition);
     }
 
     .quote-slide blockquote::before {
-      top: -40px;
-      left: -20px;
+      top: -20px;
+      left: -10px;
     }
 
     .quote-slide blockquote::after {
-      bottom: -80px;
-      right: -20px;
+      content: '"';
+      bottom: -100px;
+      right: -10px;
+    }
+
+    .quote-slide:hover blockquote::before,
+    .quote-slide:hover blockquote::after {
+      opacity: 0.35;
     }
 
     .quote-slide p {
@@ -767,6 +908,13 @@
       max-width: 750px;
       margin: 0 auto;
       line-height: 1.6;
+      position: relative;
+      z-index: 1;
+    }
+
+    .quote-slide .slide-content {
+      position: relative;
+      z-index: 1;
     }
 
     .divider {
@@ -1748,6 +1896,147 @@
       color: var(--text-dark);
     }
 
+    /* Video Placeholder Styling */
+    .video-placeholder {
+      width: 100%;
+      max-width: 720px;
+      aspect-ratio: 16/9;
+      border-radius: 20px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+      cursor: pointer;
+      transition: var(--transition);
+      box-shadow: var(--shadow-card);
+    }
+
+    .video-placeholder::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: linear-gradient(135deg, rgba(0,0,0,0.02) 0%, rgba(0,0,0,0.08) 100%);
+      z-index: 1;
+      transition: var(--transition);
+    }
+
+    .video-placeholder:hover {
+      transform: translateY(-8px) scale(1.02);
+      box-shadow: var(--shadow-elevated);
+    }
+
+    .video-placeholder:hover::before {
+      background: linear-gradient(135deg, rgba(0,0,0,0.05) 0%, rgba(0,0,0,0.15) 100%);
+    }
+
+    .video-placeholder-green {
+      background: linear-gradient(135deg, var(--green-pale) 0%, #D4EED6 50%, var(--bg-off-white) 100%);
+      border: 3px solid var(--green);
+    }
+
+    .video-placeholder-blue {
+      background: linear-gradient(135deg, var(--blue-pale) 0%, #D9EEFA 50%, var(--bg-off-white) 100%);
+      border: 3px solid var(--blue);
+    }
+
+    .video-placeholder-yellow {
+      background: linear-gradient(135deg, var(--yellow-pale) 0%, #FFFACD 50%, var(--bg-off-white) 100%);
+      border: 3px solid var(--yellow-dark);
+    }
+
+    .video-placeholder-peach {
+      background: linear-gradient(135deg, var(--peach-pale) 0%, #FFEEE0 50%, var(--bg-off-white) 100%);
+      border: 3px solid var(--peach);
+    }
+
+    .play-button {
+      width: 90px;
+      height: 90px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 20px;
+      position: relative;
+      z-index: 2;
+      transition: var(--transition);
+      box-shadow: 0 8px 24px rgba(0,0,0,0.2);
+    }
+
+    .play-button::after {
+      content: '';
+      position: absolute;
+      top: -8px;
+      left: -8px;
+      right: -8px;
+      bottom: -8px;
+      border-radius: 50%;
+      border: 3px solid;
+      opacity: 0.3;
+      animation: pulse-ring 2s ease-out infinite;
+    }
+
+    @keyframes pulse-ring {
+      0% { transform: scale(1); opacity: 0.3; }
+      50% { transform: scale(1.15); opacity: 0.15; }
+      100% { transform: scale(1); opacity: 0.3; }
+    }
+
+    .play-button-green {
+      background: linear-gradient(135deg, var(--green) 0%, var(--green-dark) 100%);
+    }
+    .play-button-green::after { border-color: var(--green); }
+
+    .play-button-blue {
+      background: linear-gradient(135deg, var(--blue) 0%, var(--blue-dark) 100%);
+    }
+    .play-button-blue::after { border-color: var(--blue); }
+
+    .play-button-yellow {
+      background: linear-gradient(135deg, var(--yellow) 0%, var(--yellow-dark) 100%);
+    }
+    .play-button-yellow::after { border-color: var(--yellow-dark); }
+
+    .play-button-peach {
+      background: linear-gradient(135deg, var(--peach) 0%, var(--peach-dark) 100%);
+    }
+    .play-button-peach::after { border-color: var(--peach); }
+
+    .video-placeholder:hover .play-button {
+      transform: scale(1.1);
+      box-shadow: 0 12px 32px rgba(0,0,0,0.3);
+    }
+
+    .play-icon {
+      width: 0;
+      height: 0;
+      border-style: solid;
+      border-width: 16px 0 16px 28px;
+      border-color: transparent transparent transparent white;
+      margin-left: 6px;
+    }
+
+    .video-placeholder-title {
+      font-size: 22px;
+      font-weight: 600;
+      position: relative;
+      z-index: 2;
+      margin-bottom: 8px;
+    }
+
+    .video-placeholder-subtitle {
+      font-size: 14px;
+      color: var(--text-light);
+      position: relative;
+      z-index: 2;
+      opacity: 0.8;
+    }
+
     /* Print Styles for PDF Export */
     @media print {
       * {
@@ -1947,12 +2236,12 @@
         <div style="display: flex; flex-direction: column; align-items: center; gap: 32px; max-width: 900px; margin: 0 auto;">
 
           <!-- Video Placeholder -->
-          <div style="width: 100%; max-width: 720px; aspect-ratio: 16/9; background: linear-gradient(135deg, var(--green-pale) 0%, var(--bg-off-white) 100%); border-radius: 16px; display: flex; flex-direction: column; align-items: center; justify-content: center; border: 3px dashed var(--green); position: relative;">
-            <div style="width: 80px; height: 80px; background: var(--green); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin-bottom: 16px;">
-              <span style="font-size: 40px; color: white;">&#9654;</span>
+          <div class="video-placeholder video-placeholder-green">
+            <div class="play-button play-button-green">
+              <div class="play-icon"></div>
             </div>
-            <p style="font-size: 20px; color: var(--green-dark); font-weight: 600;">Tucker's Video</p>
-            <p style="font-size: 14px; color: var(--text-light); margin-top: 8px;">Insert video here</p>
+            <p class="video-placeholder-title" style="color: var(--green-dark);">Tucker's Video</p>
+            <p class="video-placeholder-subtitle">Click to play video</p>
           </div>
 
           <!-- Info Section -->
@@ -1973,12 +2262,12 @@
         <div style="display: flex; flex-direction: column; align-items: center; gap: 32px; max-width: 900px; margin: 0 auto;">
 
           <!-- Video Placeholder -->
-          <div style="width: 100%; max-width: 720px; aspect-ratio: 16/9; background: linear-gradient(135deg, var(--blue-pale) 0%, var(--bg-off-white) 100%); border-radius: 16px; display: flex; flex-direction: column; align-items: center; justify-content: center; border: 3px dashed var(--blue); position: relative;">
-            <div style="width: 80px; height: 80px; background: var(--blue); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin-bottom: 16px;">
-              <span style="font-size: 40px; color: white;">&#9654;</span>
+          <div class="video-placeholder video-placeholder-blue">
+            <div class="play-button play-button-blue">
+              <div class="play-icon"></div>
             </div>
-            <p style="font-size: 20px; color: var(--blue-dark); font-weight: 600;">Steven's Video</p>
-            <p style="font-size: 14px; color: var(--text-light); margin-top: 8px;">Insert video here</p>
+            <p class="video-placeholder-title" style="color: var(--blue-dark);">Steven's Video</p>
+            <p class="video-placeholder-subtitle">Click to play video</p>
           </div>
 
           <!-- Info Section -->
@@ -1999,12 +2288,12 @@
         <div style="display: flex; flex-direction: column; align-items: center; gap: 32px; max-width: 900px; margin: 0 auto;">
 
           <!-- Video Placeholder -->
-          <div style="width: 100%; max-width: 720px; aspect-ratio: 16/9; background: linear-gradient(135deg, var(--yellow-pale) 0%, var(--bg-off-white) 100%); border-radius: 16px; display: flex; flex-direction: column; align-items: center; justify-content: center; border: 3px dashed var(--yellow-dark); position: relative;">
-            <div style="width: 80px; height: 80px; background: linear-gradient(135deg, var(--yellow) 0%, var(--yellow-dark) 100%); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin-bottom: 16px;">
-              <span style="font-size: 40px; color: white;">&#9654;</span>
+          <div class="video-placeholder video-placeholder-yellow">
+            <div class="play-button play-button-yellow">
+              <div class="play-icon"></div>
             </div>
-            <p style="font-size: 20px; color: var(--yellow-dark); font-weight: 600;">James's Video</p>
-            <p style="font-size: 14px; color: var(--text-light); margin-top: 8px;">Insert video here</p>
+            <p class="video-placeholder-title" style="color: var(--yellow-dark);">James's Video</p>
+            <p class="video-placeholder-subtitle">Click to play video</p>
           </div>
 
           <!-- Info Section -->
@@ -3275,11 +3564,16 @@
     </div>
 
     <div class="slide-controls">
-    <button class="nav-button" id="prevBtn" onclick="changeSlide(-1)">◀</button>
+    <button class="nav-button" id="prevBtn" onclick="changeSlide(-1)" aria-label="Previous slide">◀</button>
+    <div class="slide-dots-wrapper">
+      <span class="dots-overflow-indicator" id="dotsLeftIndicator" style="display: none;">...</span>
+      <div class="slide-dots" id="slideDots"></div>
+      <span class="dots-overflow-indicator" id="dotsRightIndicator" style="display: none;">...</span>
+    </div>
     <div class="slide-counter">
       <span id="currentSlide">1</span> / <span id="totalSlides">43</span>
     </div>
-    <button class="nav-button" id="nextBtn" onclick="changeSlide(1)">▶</button>
+    <button class="nav-button" id="nextBtn" onclick="changeSlide(1)" aria-label="Next slide">▶</button>
   </div>
 
   <script>
@@ -3354,6 +3648,7 @@
 
       updateSlideCounter();
       updateButtons();
+      updateDots();
 
       setTimeout(() => {
         isAnimating = false;
@@ -3413,7 +3708,80 @@
       }
     }
 
+    // Slide dots
+    const slideDots = document.getElementById('slideDots');
+    const dotsLeftIndicator = document.getElementById('dotsLeftIndicator');
+    const dotsRightIndicator = document.getElementById('dotsRightIndicator');
+    const maxVisibleDots = 7;
+
+    function createDots() {
+      slideDots.innerHTML = '';
+      for (let i = 0; i < totalSlides; i++) {
+        const dot = document.createElement('button');
+        dot.className = 'slide-dot' + (i === 0 ? ' active' : '');
+        dot.setAttribute('aria-label', `Go to slide ${i + 1}`);
+        dot.onclick = () => goToSlideDirectly(i);
+        slideDots.appendChild(dot);
+      }
+      updateDotsVisibility();
+    }
+
+    function updateDots() {
+      const dots = slideDots.querySelectorAll('.slide-dot');
+      dots.forEach((dot, index) => {
+        dot.classList.toggle('active', index === currentSlideIndex);
+      });
+      updateDotsVisibility();
+    }
+
+    function updateDotsVisibility() {
+      const dots = Array.from(slideDots.querySelectorAll('.slide-dot'));
+      const halfVisible = Math.floor(maxVisibleDots / 2);
+      
+      let startIndex = Math.max(0, currentSlideIndex - halfVisible);
+      let endIndex = Math.min(totalSlides - 1, startIndex + maxVisibleDots - 1);
+      
+      // Adjust start if we're near the end
+      if (endIndex === totalSlides - 1) {
+        startIndex = Math.max(0, endIndex - maxVisibleDots + 1);
+      }
+
+      dots.forEach((dot, index) => {
+        if (index >= startIndex && index <= endIndex) {
+          dot.style.display = 'block';
+        } else {
+          dot.style.display = 'none';
+        }
+      });
+
+      // Show/hide overflow indicators
+      dotsLeftIndicator.style.display = startIndex > 0 ? 'inline' : 'none';
+      dotsRightIndicator.style.display = endIndex < totalSlides - 1 ? 'inline' : 'none';
+    }
+
+    function goToSlideDirectly(index) {
+      if (isAnimating || index === currentSlideIndex) return;
+      if (index < 0 || index >= totalSlides) return;
+
+      isAnimating = true;
+      const direction = index > currentSlideIndex ? 1 : -1;
+
+      slides[currentSlideIndex].classList.remove('active', 'slide-forward', 'slide-backward');
+      currentSlideIndex = index;
+      slides[currentSlideIndex].classList.add('active');
+      slides[currentSlideIndex].classList.add(direction > 0 ? 'slide-forward' : 'slide-backward');
+
+      updateSlideCounter();
+      updateButtons();
+      updateDots();
+
+      setTimeout(() => {
+        isAnimating = false;
+      }, 400);
+    }
+
     // Initialize
+    createDots();
     updateSlideCounter();
     updateButtons();
     updateProgressBar();
