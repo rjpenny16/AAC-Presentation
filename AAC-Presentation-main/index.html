@@ -3182,6 +3182,84 @@
       </div>
     </div>
 
+    <!-- Prompting Hierarchy Slide -->
+    <div class="slide">
+      <div class="slide-content" style="display: flex; flex-direction: column; align-items: center; justify-content: center;">
+        <h2 class="text-center" style="font-size: clamp(32px, 5vw, 48px); margin-bottom: 8px; color: var(--text-dark);">Giving Optimal Support</h2>
+        <p style="font-size: 20px; color: var(--text-medium); margin-bottom: 36px; font-style: italic;">Least to Most Prompting Hierarchy</p>
+
+        <div style="display: flex; align-items: stretch; gap: 24px; max-width: 900px; width: 100%;">
+          <!-- Prompting Hierarchy Bars -->
+          <div style="flex: 1; display: flex; flex-direction: column; gap: 8px;">
+            <!-- Level 1: Tempt + Pause - Most Independent -->
+            <div style="background: linear-gradient(90deg, #4CAF50 0%, #66BB6A 100%); padding: 20px 28px; border-radius: 12px; box-shadow: 0 2px 8px rgba(76, 175, 80, 0.3);">
+              <span style="font-size: 18px; font-weight: 600; color: white; text-shadow: 0 1px 2px rgba(0,0,0,0.2);">Tempt + Pause</span>
+            </div>
+
+            <!-- Level 2: Use body language -->
+            <div style="background: linear-gradient(90deg, #66BB6A 0%, #81C784 100%); padding: 20px 28px; border-radius: 12px; box-shadow: 0 2px 8px rgba(102, 187, 106, 0.3);">
+              <span style="font-size: 18px; font-weight: 600; color: white; text-shadow: 0 1px 2px rgba(0,0,0,0.2);">Use body language</span>
+            </div>
+
+            <!-- Level 3: Open-ended question -->
+            <div style="background: linear-gradient(90deg, #A5D6A7 0%, #C8E6C9 100%); padding: 20px 28px; border-radius: 12px; box-shadow: 0 2px 8px rgba(165, 214, 167, 0.3);">
+              <span style="font-size: 18px; font-weight: 600; color: #2E7D32; text-shadow: 0 1px 2px rgba(255,255,255,0.5);">Open-ended question</span>
+            </div>
+
+            <!-- Level 4: Ask for a response -->
+            <div style="background: linear-gradient(90deg, #FFF9C4 0%, #FFF59D 100%); padding: 20px 28px; border-radius: 12px; box-shadow: 0 2px 8px rgba(255, 245, 157, 0.4);">
+              <span style="font-size: 18px; font-weight: 600; color: #827717;">Ask for a response</span>
+            </div>
+
+            <!-- Level 5: Point to device or symbol -->
+            <div style="background: linear-gradient(90deg, #FFCCBC 0%, #FFAB91 100%); padding: 20px 28px; border-radius: 12px; box-shadow: 0 2px 8px rgba(255, 171, 145, 0.3);">
+              <span style="font-size: 18px; font-weight: 600; color: #BF360C;">Point to device or symbol</span>
+            </div>
+
+            <!-- Level 6: Model on the device -->
+            <div style="background: linear-gradient(90deg, #EF9A9A 0%, #E57373 100%); padding: 20px 28px; border-radius: 12px; box-shadow: 0 2px 8px rgba(229, 115, 115, 0.3);">
+              <span style="font-size: 18px; font-weight: 600; color: white; text-shadow: 0 1px 2px rgba(0,0,0,0.2);">Model on the device</span>
+            </div>
+
+            <!-- Level 7: Physical touch - Least Independent -->
+            <div style="background: linear-gradient(90deg, #E57373 0%, #EF5350 100%); padding: 20px 28px; border-radius: 12px; box-shadow: 0 2px 8px rgba(239, 83, 80, 0.3);">
+              <span style="font-size: 18px; font-weight: 600; color: white; text-shadow: 0 1px 2px rgba(0,0,0,0.2);">Physical touch</span>
+            </div>
+          </div>
+
+          <!-- Independence Arrow -->
+          <div style="display: flex; flex-direction: column; align-items: center; justify-content: space-between; padding: 16px 0; min-width: 80px;">
+            <div style="text-align: center;">
+              <span style="font-size: 13px; color: var(--text-light); writing-mode: vertical-rl; text-orientation: mixed; letter-spacing: 2px;">more</span>
+              <span style="font-size: 13px; color: #4CAF50; font-weight: 600; writing-mode: vertical-rl; text-orientation: mixed; letter-spacing: 1px; margin-top: 4px;">independent</span>
+            </div>
+
+            <div style="flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; margin: 12px 0;">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" style="transform: rotate(-90deg);">
+                <path d="M12 4L20 12L12 20" stroke="#9E9E9E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M4 12H20" stroke="#9E9E9E" stroke-width="2" stroke-linecap="round"/>
+              </svg>
+              <div style="width: 2px; flex: 1; background: linear-gradient(to bottom, #4CAF50 0%, #FFF59D 50%, #EF5350 100%); border-radius: 2px; margin: 8px 0;"></div>
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" style="transform: rotate(90deg);">
+                <path d="M12 4L20 12L12 20" stroke="#9E9E9E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M4 12H20" stroke="#9E9E9E" stroke-width="2" stroke-linecap="round"/>
+              </svg>
+            </div>
+
+            <div style="text-align: center;">
+              <span style="font-size: 13px; color: var(--text-light); writing-mode: vertical-rl; text-orientation: mixed; letter-spacing: 2px;">less</span>
+              <span style="font-size: 13px; color: #EF5350; font-weight: 600; writing-mode: vertical-rl; text-orientation: mixed; letter-spacing: 1px; margin-top: 4px;">independent</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="key-fact" style="margin-top: 36px; background: linear-gradient(135deg, var(--green) 0%, var(--green-dark) 100%); max-width: 700px;">
+          <div class="key-fact-title">Best Practice</div>
+          <div class="key-fact-content">Always start with the least intrusive prompt and only move down the hierarchy if needed</div>
+        </div>
+      </div>
+    </div>
+
     <div class="slide">
       <div class="slide-content">
         <h2 class="text-center text-peach">Aided Language Stimulation (ALgS)</h2>
